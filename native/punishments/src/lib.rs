@@ -285,8 +285,20 @@ fn anvil_renames_stack(
 
 #[mod_api::horizon_mod]
 impl Hooks for Mod {
+    fn register(&self, r: &mut dyn mod_api::Registrar, _: &mod_api::RegistrationContext) {
+        r.register_command_argument("template", command::TemplateArgument);
+    }
+
     fn permission_gather_nodes(&self, event: &mut mod_api::PermissionGatherNodesEvent<'_>) {
         perm::declare(event.nodes);
+    }
+
+    fn register_commands(
+        &self,
+        _host: &mut dyn ServerHost,
+        event: &mut mod_api::RegisterCommandsEvent<'_>,
+    ) {
+        command::help_usages(event.commands);
     }
 
     fn register_node_commands(
@@ -701,6 +713,9 @@ mod tests {
             window: 3,
             target: 8,
             name: "Alex".into(),
+            page: 0,
+            count: 0,
+            shown: Vec::new(),
         };
         store::with(|s| s.menus.insert(7, menu));
         let mut logout = mod_api::PlayerLoggedOutEvent {

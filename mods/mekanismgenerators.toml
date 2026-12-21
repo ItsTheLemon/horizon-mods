@@ -33,6 +33,70 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.23"
+published = "2026-12-19"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "71170c617a711c5560a172fa891ccd4c6d453a5ee9bc0f121f0df692b58a3845"
+changelog = """Turbine blade take-back and rotor drops: sneak-use takes one turbine_blade back with empty hand/blade, use installs up to cap, corrupt counts clamp; rotor drops one ItemDrop of housed blades on break and pickaxe tag added to seven turbine blocks (defect fix); 180 tests, 0 warnings; hosted run 50538872968 default e2e PASS EXIT:0 and SELFTEST=turbine-blade-removal EXIT:1. Package built twice byte-identical (270,226 B, sha256 71170c617a711c5560a172fa891ccd4c6d453a5ee9bc0f121f0df692b58a3845), check/fits EXIT:0; 6 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-19"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "1849278f56363534680ff3da0d6a17c37946b8076c1c7406a7a9ef53717c697f"
+changelog = """Turbine Blades item and rotor installation: src lib/runtime/turbine rotor cell with housed blades, blade_install, validator summing saved counts, TurbineRotorPart use_item_on, rotor block entity and registration; content blade item model texture lang horizon item declaration; e2e blade phase; 177 tests. In game empty rotor refuses with jars no blades, saved data {blades:1} -> {blades:2}, turbine formed at blades 1 recurrence matched 112 ticks and blades 2 113 ticks, third use left blades 2; default PASS + EXIT:0, inverted SELFTEST=turbine-blades EXIT:1 naming blade installed on rotor saved blades 2 and turbine formed. Red 50485716769 E0425 blade_install x4 and E0559 Rotor no field blades EXIT:101; green final package 50499049027: 177 passed, clippy 0 warnings, package x2 byte-identical 268,141 B sha256 1849278f56363534680ff3da0d6a17c37946b8076c1c7406a7a9ef53717c697f, check/fits EXIT:0; 6 frames read-open."""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-17"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "4d16908de2dd1fc6c38e0d4f26cbac5c6caec34d3e1eea7d7e446f7a6cb44418"
+changelog = """Add the fission reactor port's output modes: heated coolant and waste out of fission_reactor_port, with the mode property and its tank read/write paths.
+
+Proven hosted in run 50216429973 at 7ec3f5b: 162 unit tests pass, clippy 0 warnings, fmt clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST=port FAIL/EXIT:1. Package 251,597 B sha256 4d16908de2dd1fc6c38e0d4f26cbac5c6caec34d3e1eea7d7e446f7a6cb44418."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-17"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "921ce42962f3c4eb7180cfe65c4ce5e0812e48047f31c30c3bfcb3c4a71b478f"
+changelog = """- Slice 17: the Fusion Reactor multiblock — upstream `v1.21.1-10.7.19.85` re-derived (`FusionReactorValidator` 5×5×5 per-face wall grid, controller at top-face centre; `FusionReactorMultiblockData` burns D-T above 100,000,000 K and runs plasma→case→water/FE heat loop).
+- Implemented 5×5×5 formation scan with jar wall grid/controller rules, plasma/case burn + heat-transfer recurrence with queued-heat capacitor, port real `horizon:fluids` tank water boiling into steam, thermocouple FE buffer emitted to adjacent acceptors, and `/mekanismgenerators fusion info|laser|rate|fuel|ignite|water`; four blocks carried (controller, frame, port, laser focus matrix) with models, textures, lang, 26.3 loot, recipes, tag, creative tab.
+- Hosted proof run 50139590295: three formation refusals with jar reasons, formed 5×5×5 reactor, unignited control, exact 2 GJ laser reply (200,000,300 K), ignition above 100M K, tick-exact plasma/case/fuel/energy recurrence (69 ticks, MATCH), 2,000,000 mB water = steam + tanks with case 431,216 K below dry expectation, energy cube 32,000 → 468,000 FE; inverted `SELFTEST=fusion` `EXIT:1` with `(selftest: must fail)`.
+- Package 0.2.16: 241,263 B, sha256 `921ce42962f3c4eb7180cfe65c4ce5e0812e48047f31c30c3bfcb3c4a71b478f`, built twice byte-identical, check/fits 0, verify-sdk 1/1.
+- Gates all exit 0: check-slice, check-e2e-logs 24/24, check-skills notes/vision/ci, verify-sdk-package.
+- Next slice: fission reactor's port output modes, then turbine disperser plane if parent carries `mekanism:pressure_disperser`."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-17"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "a027e76a97e1ff2a8c6dd43709b69d98809610599e65b421527eecb1ab28a874"
+changelog = """MekanismGenerators 0.2.15 industrial turbine multiblock slice 16 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.10 (0.2.14+0.2.13+0.2.12+0.2.11 on PR #2695): runtime TurbineCell full TurbineValidator scan/postcheck odd width/length centred complex contiguous rotor stack connected coils vents Turbine jar exact tick (10/28)x min(blades, coils x4) FE/mB over vent-capped flow scaled by tank fill 18 new unit tests 134 total; in game run 50066731330 formed 5x5x5 2 blades 1 coil 1 vent 8 dispersers lower volume 25 volume 98 1,600,000 mB steam tank 1,568,000,000 FE capacity parsed steam/FE replayed tick by tick matched at 117 ticks steam/energy 62824 669390 adjacent energy cube 60,000->520,000 FE PASS EXIT:0 inverted SELFTEST=turbine FAIL selftest must fail EXIT:1. Red first run 50040725452 tests-only unit EXIT:101 missing turbine symbols; two intermediate hosted attempts harness defects held item blocked click failed formation reports clicked casing fixed e2e. CI: backend=github (ROUTE_DECISION backend=github kind=full ...); single backend: no other backend tried. Visual: screenshots read-open 3 frame(s) sha256 07276882 bdf08bce 700f34d8 verdict recorded PNGs deleted. Package 210,362 B sha a027e76a97e1ff2a8c6dd43709b69d98809610599e65b421527eecb1ab28a874 verify-sdk 1/1; gates slice strict0 e2e24/24 strict skills PASS vision PASS ci PASS brief PASS. Deviations no disperser plane parent block unregistrable namespace rotor counts full blades no condensers/vent water FE buffer controller. Next fusion reactor last reactor gap 11 re-derive FusionReactorValidator/FusionReactorMultiblockData carry controller/frame/port/laser focus matrix formed reactor igniting D-T fuel into plasma making FE SELFTEST=fusion inversion."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-16"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "5002450779a78026218519b6448ddce0cf3b084d1431b2d36e5d7849de323a22"
+changelog = """MekanismGenerators 0.2.10 bio generator @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.9 no recut: jar rules upstream v1.21.1-10.7.19.85 bioGeneration 350 FE/t tank 24,000 mB buffer 160,000 FE 200 mB per c:fuels/bio item (1800 block) 1 mB burned a tick front emit 700 FE/t active light 13 comparator floor(15*tank/24000); runtime pure rule + 8 tests red first 44 errors, bio_generator glue + 4 tests shared signal.rs 81 tests pass clippy/fmt0; carried composite block model two textures blockstate facing x open x active item model/definition lang loot jar recipe pickaxe tag creative tab light 13. Circle route workflow 6f1efac3 ladder green e2e failed on tag fixture recorded -> GH run 49841852602 success branch 2ff8b54: native-7ec3f5b-117c3e677797 e2e PASS EXIT:0 inverted SELFTEST=bio EXIT:1 the bio generator made 38500 FE at 350 FE/t as it should; in-game producing 350 FE/t tick-stamped 38500 FE = 350 x 110 ticks comparator 3 at 4,993 mB non-tagged never converts full buffer 0 no tank burn active idle/burning correct. Notes: fuel tag from harness world datapack no mod ships fuel item/no tag declared; tank saved int no fluid capability yet; no energy slot/GUI/particles/hum. Package 130,465 B sha 50024507 x2 check/fits0; gates slice strict0 e2e12/12 strict skills PASS. Next gas-burning generator fed by bioethanol int SELFTEST=gas."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-16"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "3167ef53ab41300d0f9aa462f360f51aa2fda7e513ffd19c779a38dcb804a856"
+changelog = """MekanismGenerators 0.2.9 recut + heat-generator remainder @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49804926787 SUCCESS route github (Circle route recorded when picked failed for lack of sibling staging then GH override): gate notes-tail Next slice heat-generator remainder verbatim not pin-gated licence0 dispatch0 merge #1927 0.2.7 MERGED main0.2.7 repo PUBLIC manifest0.2.8 at retired11cd443 recut 0.2.9 at pin mixins unchanged SDK staged no pin breakage first hosted ladder new pin same69 tests; dead 0.2.8 session ladder green but e2e EXIT:127 wrong path only sources/tests adopted no e2e claim. Evidence fmt0 69 passed clippy0 three-mod game native-7de2e4134038 built selected0 package x2 byte-identical 3167ef53 check0 0.2.9 115498B fits made-for0 e2e default PASS EXIT0 inverted SELFTEST=heat-remainder FAIL temp carried320.5->308.5K EXIT1 harness fixes recorded scenario fixes not product weakening pump energy hex ctl light survival tp SNBT spacing carried-heat comparison SHOT_DIR. Screenshots mirrored both frames read-opened opened container screen power bar visibly differs near-empty vs half-full matching parsed assertion hashes recorded PNGs deleted. Package115498B 3167ef53ab41300d0f9aa462f360f51aa2fda7e513ffd19c779a38dcb804a856 version0.2.9 inside local rebuild equals hosted sha verify1of1. Gates slice strict0 problems0 e2e33/33 strict ok skills strict PASS. Cleanup 2 PNGs hashes kept target693M clone1.4M tmp deleted. Next bio generator jar-constant in-game assertion SELFTEST=bio. Report var/migration/slice-mekanismgenerators-topup.md."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-11"
 game = "26.3"

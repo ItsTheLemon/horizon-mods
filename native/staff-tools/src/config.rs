@@ -9,6 +9,17 @@ pub struct Config {
     pub staff_mode: StaffMode,
     pub reports: Reports,
     pub purge: Purge,
+    pub socialspy: SocialSpy,
+    pub xray: Xray,
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct SocialSpy {
+    /// Opt-in: append private messages (`/msg`, `/tell`, `/w`) to `whispers.log` in the mod's
+    /// data folder (`0600` on Unix, structured JSONL with timestamp, sender, recipient and
+    /// message — no player IPs). Off by default.
+    pub log_whispers: bool,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -86,6 +97,30 @@ impl Default for Purge {
             ]
             .map(str::to_owned)
             .to_vec(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct Xray {
+    /// Whether live Buried-Vein Wald CUSUM detection is active.
+    pub enabled: bool,
+    /// CUSUM threshold that triggers the first silent staff alert.
+    pub alert_threshold: f64,
+    /// Additional CUSUM increase required before repeating a staff alert.
+    pub repeat_step: f64,
+    /// Minimum seconds between alerts for the same player and dimension.
+    pub cooldown_seconds: i64,
+}
+
+impl Default for Xray {
+    fn default() -> Self {
+        Self {
+            enabled: true,
+            alert_threshold: 15.0,
+            repeat_step: 15.0,
+            cooldown_seconds: 60,
         }
     }
 }

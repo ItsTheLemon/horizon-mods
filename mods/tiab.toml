@@ -28,6 +28,38 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "time", "acceleration"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-19"
+game = "26.3"
+file = "tiab.hmod"
+sha256 = "b4c2167829ca30dc771491926999b1b7aa5a1021137d0ededc0b6ae3e9aff9f0"
+changelog = """In-face text padding: runtime::text_padding, Face::anchor(height,text) shifts face horizontal axis, anchor_readout and fakeanchor= in /tiab info (distinct anchors in face then line order, first entry first face line); harness asserts Up face seconds line at 0.3100,1.0100,-0.2063 and x2 rate line at 0.3900,1.0100,0.0625 0.08 apart; SELFTEST=11 fails padded value. Red 50440647133 failed 67 passed 3 failed exactly three new tests; default leg 50447356775 70 tests, clippy 0 warnings, e2e PASS + EXIT:0; inverted leg 50448943553 FAIL first face line anchor expected 0.3900... EXIT:1; package x2 byte-identical 55,064 B sha256 b4c2167829ca30dc771491926999b1b7aa5a1021137d0ededc0b6ae3e9aff9f0, check/fits EXIT:0; 8 frames read-open."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-19"
+game = "26.3"
+file = "tiab.hmod"
+sha256 = "d213e5da26f1dda8deadbccc175c3b0db1e773b049bca24a02d05b95522c09b3"
+changelog = """Floating text upstream 0.02 scale: TEXT_SCALE 0.02 / TEXT_SCALE_VECTOR and serializer 39 + scale wire/index-12 on every fake text, fakescale readout in /tiab info. In game fakescale=0.02,0.02,0.02 on placed faces, none on exhausted block; red 50429864978 65 passed 2 failed exactly scale tests; green 50435765482 (groundbox): 67 tests, clippy 0 warnings, package x2 byte-identical 53,832 B sha256 d213e5da26f1dda8deadbccc175c3b0db1e773b049bca24a02d05b95522c09b3, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST=10 EXIT:1; 5 frames read-open."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-17"
+game = "26.3"
+file = "tiab.hmod"
+sha256 = "b12168a9f93e1d3afbe0dc697a4633c18ab7019c70c5cd0a7fd3f146e7235f68"
+changelog = """TIAB 0.2.13 off-hand bottle @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.8 (0.2.12+0.2.11+0.2.10+0.2.9 on PR #2676): §Deviations 7 pin gate ItemPlace::PlayerSlot documents off hand as -106 item_place.rs:24-26 inventory_tick fires for every carried stack armour and off hand included hooks/inventory_tick.rs:5-9 notes.rs:3050 ctl readout 504 harness number not SDK; product runtime::OFF_HAND_SLOT/account_slots() + glue::first_bottle_slot scan 36 main slots then off hand so off-hand-only bottle accrues ticks and /tiab time reaches it main bottle still wins. TDD red GH run 49990399079 64 passed 1 failed left 36 right 37; green GH run 49994420655 ROUTE_DECISION backend=github kind=full 65 passed e2e PASS EXIT:0 phase O add landed exactly 100 ticks off-hand bottle main control 100 priority reads main bottle inverted SELFTEST=9 FAIL expected 101 selftest must fail EXIT:1. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: see report Visual line. Package 53,062 B sha b12168a9f93e1d3afbe0dc697a4633c18ab7019c70c5cd0a7fd3f146e7235f68 0.2.13 x2 cmp-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e18/18 strict skills PASS vision PASS ci PASS. Next re-gate vanilla-BE-tick family next pin (0 tick_block_entity handles attach_block_entity_part refuses minecraft id) or text-scale residue (§Deviations 5 pin refuses text-display VECTOR3 scale entry face glyphs default size vs upstream 0.02; future pin accepts set scale twelve fake texts per accelerator screenshot read-open vs parsed faketext window). No workable slice at current pin."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-16"
+game = "26.3"
+file = "tiab.hmod"
+sha256 = "e593eb5f64e245e2e72e9f2ac214e2650bb73d40f36d7c5719816289343c61ef"
+changelog = """TimeInABottle 0.2.8 server config file @7ec3f5b rank0 dispatch0 OURS-on-main Update hosted GREEN Circle f635dab6 route circle kind full on test branch @9a72c8c (RED hosted Circle faa510c9 unit EXIT101 39 baseline intact 12 failed Settings defaults/derived parser custom rules): gate notes-tail Next slice config-file family verbatim licence0 dispatch0 manifest0.2.7 at pin package40488B 59b8c95f=registry main PR #2427 merged no open PR no recut no gate bump repo resolves nothing inflight pin config surface register_configs config_loading/reloading/unloading Config/ConfigKind ConfigFiles service expressible. TDD red hosted first -> green 51 passed 0 failed clippy0 fmt clean native0 package0. In game phase L default cost exactly600 with 600-tick budget control then writing each_use_duration=10 max_rate_multi=7 max_stored_time=100000 into config/tiab-server.toml live readout cfg_use=200 cfg_maxrate=64 cfg_maxstored=100000 running accelerator kept budget next use exactly200 200-tick budget restore read600/128 back default PASS EXIT0 SELFTEST inverts phase L now failed naming reloaded use budget200 expected201 EXIT1 phase L before G so G inversion no longer reached its assertion still runs default leg. Package45082B e593eb5f x2 cmp-identical deployed root version0.2.8 inside check0 fits --build0 (nightly no longer resolves tag moved past pin). Gates slice strict0 e2e10/10 strict0 skills strict PASS. Gaps malformed config keeps last good change applies next use not running accelerator vanilla-BE-tick families blocked. Cleanup target798M scratch Cargo.lock screenshot PNGs read-opened hashes recorded deleted. Next blocked-family re-gate grep cites in notes. Report var/migration/slice-time_in_a_bottle-topup.md."""
+
+[[versions]]
 version = "0.2.7"
 published = "2026-12-15"
 game = "26.3"

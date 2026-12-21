@@ -14,12 +14,12 @@ A port of [EnderStorage](https://github.com/chicken-bones/EnderStorage) for Hori
 
 **Not yet ported**
 
-- **The tank does not store fluid at this pin.** The block entity can declare fluid tanks, but a bucket emptied into one does not keep the fluid: the engine's own bucket path consumes the item before any mod hook can refuse it, and a `FluidTanks::insert` over `horizon:fluids` loses the write (a 1000 mB insert leaves 0 after the tick; 500 mB is kept once and the next 500 mB refused; 250 mB is not kept at all; and cancelling the bucket event — which the mod must do so a full tank never pours into the world — takes the write back with the event's transaction). So the tank accepts the click, reads empty, and never pours into the world; the in-game leg asserts exactly that, so a pin that keeps the fluid makes it fail. The measured table and the SDK symbols are in the port's `notes.md` under *Gap: the declared tank at 0b14f8a*.
+- **The tank does not store fluid at this pin.** The block entity can declare fluid tanks, but a bucket emptied into one does not keep the fluid: the engine's own bucket path consumes the item before any mod hook can refuse it, and a `FluidTanks::insert` over `horizon:fluids` loses the write (a 1000 mB insert leaves 0 after the tick; 500 mB is kept once and the next 500 mB refused; 250 mB is not kept at all; and cancelling the bucket event — which the mod must do so a full tank never pours into the world — takes the write back with the event's transaction). So the tank accepts the click, reads empty, and never pours into the world; the in-game leg asserts exactly that, so a pin that keeps the fluid makes it fail. The measured table and the SDK symbols are in the port's `notes.md` under *Gap: the declared tank at 7ec3f5b46c2cd06bff377e8080bffef3e7edff19*.
 - **The pouch is deferred.** A pouch opens the same inventory from an item; a mod item has no menu route at this pin.
 - Personal (owned) frequencies, the lid animation and the custom renderer are not carried.
 - A slot whose *item* is replaced on two chests in the same tick is a genuine tie: one slot holds one item, so the later edit wins and the other stack remains in its own chest.
 
-MIT: the original copyright (`Copyright (c) 2020 covers1624, ChickenBones, Christopher R. Thompson (Ecu)`) and licence travel inside the bundle, not only in the source repository. Pinned to Horizon `0b14f8a` and horizon-mixins `e59da90`.
+MIT: the original copyright (`Copyright (c) 2020 covers1624, ChickenBones, Christopher R. Thompson (Ecu)`) and licence travel inside the bundle, not only in the source repository. Pinned to Horizon `7ec3f5b46c2cd06bff377e8080bffef3e7edff19` and horizon-mixins `e59da90`.
 """
 authors = ["chicken-bones", "AdLf0208"]
 owners = ["AdLf0208"]
@@ -29,6 +29,22 @@ source = "https://github.com/AdLf0208/ender_storage_1_8"
 icon = "icons/enderstorage.png"
 categories = ["utility"]
 tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-18"
+game = "26.3"
+file = "enderstorage.hmod"
+sha256 = "b31f9e326afb4aee9963bb85ac12b2397346f6a9fa806ef0243c5c2d2ed48446"
+changelog = """Add the chest lid animation: runtime::lid_step / lid_x_rot_at (vanilla ChestLidController 0.1/tick + cubic angle from upstream TileEnderChest.getRadianLidAngle), support LidAnim/lid_angle via BlockEntityDrawContext animation_time/partial, mod_container_viewers -> chest open property via set_block_property, e2e lid leg with panorama world views and tealbox classifier, 3 new tests. Lid leg: open=true while menu open / open=false after, teal box closed n=19850 h=187 | open n=29990 h=197 | closed again n=19850 h=187.\n\nProven hosted: red 50368119050 unit EXIT:101 E0425 lid_step x4 + lid_x_rot_at x4; green 50374247222 and final package run 50378946570 at 7ec3f5b: 92 unit tests pass (was 89), fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0, inverted SELFTEST FAIL/EXIT:1. Package 92,897 B sha256 b31f9e326afb4aee9963bb85ac12b2397346f6a9fa806ef0243c5c2d2ed48446."""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-17"
+game = "26.3"
+file = "enderstorage.hmod"
+sha256 = "4931ecea13fcb7992373b6e708b778dae768283c2687fb46d7eef66dd93e6f36"
+changelog = """EnderStorage 0.2.17 chest renderer and frequency bands @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.12 (0.2.16+0.2.15+0.2.14+0.2.13 on PR #2705): gap5 family gate GREEN BlockEntitySubmitEvent pos/block/state/entity/draw gives Part both BE state and draw context; measured chest block model empty minecraft:block/ender_chest particle-only so chest invisible; port now draws whole chest like upstream ChestRenderer subclass vanilla minecraft:chest#main layer via model_part entity/chest/ender turned by facing y-rotation lid/lock x_rot from open state plus frequency three wool bands; three pin facts fixed vanilla atlas sprites namespace-less block/white_wool not minecraft:block/... mod BE sends no client tag unless mod answers block_entity_update_tag frequency change needs host.block_entity_sync(pos). TDD red hosted run 50040339664 fe2cfab unit EXIT:101 E0599 rgb E0425 chest_render/state_property E0433 Face new e2e leg red FAIL blue chest frame carries no blue band pixels 0 EXIT:1; green run 50090078409 SUCCESS ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404 GH primary saturated 36 active fmt/unit/clippy/native0 80 tests package x2 byte-identical check/fits0 default e2e PASS EXIT:0 inverted SELFTEST FAIL EXIT:1; in-frame blue chest blue=6431 white=0 white chest blue=0 vanilla chest blue=0 model teal 12637 vs 3606 lid open 19461 vs closed 12295 recolour red=3296. CI: backend=github (ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404; GitHub Actions workflow on Sengi managed runners GH primary saturated 36 active); single backend: no other backend tried. Visual: headless (cannot read images numeric frame analysis against parsed assertions no frames viewed), no visual claim. Package hosted mirror deployed 83,408 B sha 4931ecea13fcb7992373b6e708b778dae768283c2687fb46d7eef66dd93e6f36 0.2.17; gates slice strict0 e2e69/69 strict skills notes vision ci verify-sdk1/1. Recorded chest open state never flips in game engine opener counter matches vanilla barrel/lid/shulker names only so lid static in practice. Next tank renderer gap5 tank half TankEntity no block_entity_submit tank cauldron template no frequency visible; gate first same Part surface for tank BE then draw three wool bands and fluid level from declared fluids compound same wool-family proof blue tank frame blue band pixels white/default tank and vanilla cauldron differentials."""
 
 [[versions]]
 version = "0.2.12"
@@ -116,4 +132,4 @@ published = "2026-11-10"
 game = "26.3"
 file = "enderstorage.hmod"
 sha256 = "38aa56337e172376ca638088617f26e40a728781e6303ea38a11fccfd5d586ac"
-changelog = """Review fixes: sibling-mirror commit and reach-gated readout, hand exchange in the tank transaction, and the load-time double Part attach. The tank fluid gap at 0b14f8a is now measured and stated."""
+changelog = """Review fixes: sibling-mirror commit and reach-gated readout, hand exchange in the tank transaction, and the load-time double Part attach. The tank fluid gap at 7ec3f5b46c2cd06bff377e8080bffef3e7edff19 is now measured and stated."""

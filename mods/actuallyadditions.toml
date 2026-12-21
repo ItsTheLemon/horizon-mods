@@ -40,6 +40,70 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "machines", "energy", "ore-processing"]
 
 [[versions]]
+version = "0.2.66"
+published = "2026-12-20"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "54ed533cd3e6156874455a8b07600f2e5fe34875397669a44fa424f3d350d82c"
+changelog = """Emeradic crystal cluster: sixth and last CrystalClusterBlock colour carried through assembler/checker (declaration, loot, five assets, tab row; tree 872->879 files), recipe check 28 recipes/67 craftable; 245 tests, 0 warnings; hosted red 50603392673 (Unknown block type, EXIT:1), green 50605696701 SHOT_GATE=PASS frames=16, default e2e PASS EXIT:0 (Emeradic break drops 5 shards, control cell air, silk touch block) and SELFTEST=emeradic-cluster EXIT:1. Package built twice byte-identical (718,246 B, sha256 54ed533cd3e6156874455a8b07600f2e5fe34875397669a44fa424f3d350d82c), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.65"
+published = "2026-12-20"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "272842b4c640543c7bbb21e032976a25bcd3fea72ea8655ea1a1a9a77be1f9be"
+changelog = """Void crystal cluster: carried blockstate/models/texture/block declaration/loot (2-8 void_crystal_shard, silk touch drops block), creative tab; in-game placed/read back, survival break drops 7 shards, silk touch block, control cell air; 245 tests, 0 warnings; hosted run 50593780491 SHOT_GATE=PASS frames=15, default e2e PASS EXIT:0 and SELFTEST=void-cluster EXIT:1. Package built twice byte-identical (714,861 B, sha256 272842b4c640543c7bbb21e032976a25bcd3fea72ea8655ea1a1a9a77be1f9be), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.64"
+published = "2026-12-20"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "b95d7f1c3283ec6ccc23bef07c78362ba5666df8875b6a4f9e814f09e041ec06"
+changelog = """Diamatine crystal cluster: carried 5 assets + declaration + loot (2-8 diamatine shards, silk touch drops block), creative tab; in-game placed/read back, survival break drops 4 shards, silk touch block, control air; 245 tests, 0 warnings; hosted run 50576630080 SHOT_GATE=PASS frames=14, default e2e PASS EXIT:0 and SELFTEST=diamatine-cluster EXIT:1. Package built twice byte-identical (711,579 B, sha256 b95d7f1c3283ec6ccc23bef07c78362ba5666df8875b6a4f9e814f09e041ec06), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.63"
+published = "2026-12-20"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "e4deffef2ca125b4b9db9703dce24c624b07db2c67c92838c5b30591591aeda8"
+changelog = """Palis crystal cluster: six-facing cluster block, carried model/texture, loot table (silk touch block, else 2-8 Palis Crystal Shards), creative tab; 245 tests, 0 warnings; hosted run 50564324533 SHOT_GATE=PASS frames=13, default e2e PASS EXIT:0 (cluster placed, break drops 2-8 shards, silk touch drops block, control air) and SELFTEST=palis-cluster EXIT:1 (break dropped 5 shards). Package built twice byte-identical (708,165 B, sha256 e4deffef2ca125b4b9db9703dce24c624b07db2c67c92838c5b30591591aeda8), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.62"
+published = "2026-12-19"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "bb49e375ef34b6670e1abd0affc0aa4b4c140cc40926f0222e15dd1288429f3d"
+changelog = """Restonia crystal cluster: carried CrystalClusterBlock content for restonia_crystal_cluster (blockstate/items/models/palette texture, loot table and recipe-chain key); 245 tests, 0 warnings; hosted run 50501990091 default e2e PASS EXIT:0 (placement, silk/drop 6 Restonia shards on break) and SELFTEST=restonia-cluster EXIT:1. Package built twice byte-identical (704,831 B, sha256 bb49e375ef34b6670e1abd0affc0aa4b4c140cc40926f0222e15dd1288429f3d), check/fits EXIT:0; 12 frames read-open and deleted."""
+
+[[versions]]
+version = "0.2.61"
+published = "2026-12-19"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "55632a2a91f2672704471d40482b612176b2e493a59321d04978167779dd8fb7"
+changelog = """Enori crystal cluster: six-facing block declared on minecraft:amethyst_cluster with upstream multi-box shape per facing light 7 strength 0.25/1.0 amethyst-cluster sounds no tool requirement; loot table silk touch takes block else 2-8 enori_crystal_shard carried; palette model parent template texture; 8 new carried files plus creative tab; 245 tests. In game Enori cluster places at crosshair; silk/break drops 2-8 enori_crystal_shard; default PASS + EXIT:0, inverted SELFTEST=cluster EXIT:1 naming break dropped 8 Enori Crystal Shard(s). Red 50472213947 245 passed e2e FAIL cluster did not place EXIT:1; green 50485004278: 245 passed, clippy 0 warnings, package x2 byte-identical 701,477 B sha256 55632a2a91f2672704471d40482b612176b2e493a59321d04978167779dd8fb7, check/fits EXIT:0; 11 frames read-open."""
+
+[[versions]]
+version = "0.2.51"
+published = "2026-12-17"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "7fce341357464efc18205f454f6135466376c38c66e845988129f9f6401515ca"
+changelog = """ActuallyAdditions 0.2.51 Empowerer Diamatine chain @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.46 (0.2.50+0.2.49+0.2.48+0.2.47 on PR #2663): dimataine_crystal + empowered_diamatine_crystal items jar assets declarations creative tab laser/crystalize_diamatine_crystal 60 CF #c:gems/diamond c:gems/diamond + c:dyes/light_blue tags third carried_empowering_recipes row first repeated modifier two clay balls proved by unit one clay ball not enough src/runtime.rs only Rust changed. TDD content red 14 failures green 612->624 carried files tab only moved pre-existing file; Rust red exit101 green 242 passed check_recipe_keys 28 recipes 64 craftable 0 failures; hosted red run 50044500300 ladder SUCCESS e2e FAIL powered loaded empowerer should produce one empowered diamatine crystal recipe none EXIT:1; green run 50067749532 workflow_dispatch selftest_name=empower ladder EXIT:0 242 tests clippy/fmt clean native-build0 e2e PASS EXIT:0 inverted SELFTEST=empower FAIL selftest must fail EXIT:1; intermediate green 50055240958 superseded branch README stale packed; in game diamond->diamatine 60 CF + gate four-stand ring progress 0/50 produced empowered_diamatine_crystal x1 every stand drained swapping one clay ball for stick kept modifiers timer 0/0 no FE. CI: backend=github (ROUTE_DECISION backend=github kind=full; rationale GH queued active 34>=20 Cloudflare ineligible Sengi 8/8 Groundbox 5/4 BuildPulse fifth unavailable API status probe failed HTTP 401 CircleCI invalid/suspended); single backend: no other backend tried. Visual: screenshots read-open 4 frame(s) sha256 8a83e536 e7e68db4 793a45ac ec1e3ca8 verdict recorded crafting-table/rice/crush frames none renders Diamatine rig parsed transcript primary PNGs deleted. Package x2 byte-identical 619,703 B sha 7fce341357464efc18205f454f6135466376c38c66e845988129f9f6401515ca 656 entries 0.2.51 check/fits0 verify-sdk1/1 deployed at port root hosted artifact not uploaded because branch workflow predates template package-upload run 50067749532; gates slice strict0 e2e50/50 strict skills notes vision ci verify-sdk1/1. Gaps only three ring items ship diamatine blocks/compress recipes not carried. Next Palis chain #c:gems/lapis -> palis_crystal 40 CF empowering/palis cyan dye + three prismarine shards -> empowered_palis_crystal first row repeating modifier three times; in-game beam converts dropped lapis at 1,040 CF four-stand ring finishes empowered_palis_crystal x1 stands drained wrong-ring differential keeps modifiers SELFTEST=empower inverts."""
+
+[[versions]]
+version = "0.2.46"
+published = "2026-12-16"
+game = "26.3"
+file = "actuallyadditions.hmod"
+sha256 = "3d7307f0a6c5f4270bf80e73caebc204a7364712f0220fccf22f89be2aeb74af"
+changelog = """ActuallyAdditions 0.2.46 slice 44 rice crop + worldgen (content-only). Hosted run 49730842405 mirrored; package 0.2.46 deployed. 592,891 B sha 3d7307f0 600 entries x2 byte-identical; check/fits 0; gates slice strict 0, e2e 50/50 strict, skills PASS. Next 0.2.47 rice products and rice recipes."""
+
+[[versions]]
 version = "0.2.45"
 published = "2026-12-16"
 game = "26.3"

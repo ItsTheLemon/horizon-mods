@@ -31,6 +31,30 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-19"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "0caa078315d2ba5450705906c42bb3f4c739df63cf00f3edf1682734252a52a9"
+changelog = """Per-gadget upstream FE buffers registered as horizon:item_energy capability and read by plans/status: exchange 500,000 FE at 100/cell, Cut/Paste 5,000,000 at 50, Copy/Paste 1,000,000 (Copy free), destruction 2,000,000 at 50; destination plan stores affordable prefix and names not enough energy when short; /buildinggadgets2 energy [n] works on all five clamped to each capacity. Red 50435431043 failed 109 passed 3 failed exactly new tests; green 50437564288 (groundbox): 112 tests, clippy 0 warnings, package x2 byte-identical 132,109 B sha256 0caa078315d2ba5450705906c42bb3f4c739df63cf00f3edf1682734252a52a9, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST 28/28 phases rejected (82 assertions) EXIT:1; 2 frames read-open."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-17"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "5b44c221c5fcad22cb1dcf835d0408ed615e3315dfef036712eb882a756680b9"
+changelog = """BuildingGadgets2 0.2.15 slice 13 redprint world store @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.13: RedprintStore name->payload upstream uniqueness rule redprint list|remove|give commands op level2 attachment buildinggadgets2:redprints on Holder::Level NBT codec manager save registering name redprint loads store; TDD red 91 passed 6 failed EXIT:101 green 99 passed; hosted GH run 49962963169 ROUTE_DECISION backend=github kind=full SUCCESS default e2e PASS EXIT:0 27 phases duplicate refused remove fails give 3 cells read inventory NBT load cut 3 cells inverted SELFTEST FAIL EXIT:1 64 assertions. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 2 frame(s), sha256 228c798d4b87fbed27e7d2864d74dc4200101eb42ad0b3ab04db8e75e2dc5ba9,69113bef2f67aaf827cc8072586b542a883acf61a6bf7582ea4debbafc77df41, verdict recorded, PNGs deleted. Package 122,989 B sha 5b44c221c5fcad22cb1dcf835d0408ed615e3315dfef036712eb882a756680b9 version 0.2.15 x2 cmp-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e35/35 strict skills PASS vision PASS ci PASS check-recipe-types ok. Next none implementable at pin (manager GUI blocked(mod-menu-open-refused), paste write blocked(no-cancellable-placement), preview blocked(no-client-held-stack-components)); next pin audit."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-16"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "b9c2aea875708855f7362e09e28638f34f2f3590c92b30053be53200254abecd"
+changelog = """BuildingGadgets2 0.2.13 template manager set @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49805467351 SUCCESS route github (Circle attempt 4605763a canceled/unqueryable suspended token GH same branch head dfd27a8d): gate Next-slice machines-tier template_manager/template/redprint first slice verbatim licence0 dispatch0 main0.2.12 re-cut adopted previous session hosted49667965958 green not redone at pin no recut 0.2.13 unused repo resolves upstream Direwolf20-MC/BuildingGadgets2 11cd2efb clean-room rewrite. Evidence cargo test77/0f red first74/3 EXIT101 log kept clippy0 fmt0 check uses504 items made for pin fits0 final run default e2e PASS EXIT0 inverted SELFTEST FAIL all25 phases rejected deliberately wrong expectation 48 assertions EXIT1. Per-part facing/block/items/recipe/loot/two-slot container admission one-item cap spill on break carried and proven in game menu screen blocked(mod-menu-open-refused) PlayerRef::open_menu answered false for block own BE action bar Template Manager the menu was refused template save/load redprint world data later machines slices other holds placement preview RenderBlock unchanged. Package111234B b9c2aea8 x2 cmp identical deployed root version0.2.13 inside pin. Gates slice strict checked1 problems0 e2e31/31 strict verify1of1 skills strict PASS. Cleanup target1.2G temp package copies removed. Report var/migration/slice-buildinggadgets2-topup.md."""
+
+[[versions]]
 version = "0.2.12"
 published = "2026-12-15"
 game = "26.3"

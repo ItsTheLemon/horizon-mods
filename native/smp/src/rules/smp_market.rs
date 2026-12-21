@@ -18,6 +18,7 @@ use super::smp_market_prices::{
     one_price, to_get, to_pay,
 };
 use super::smp_store::read_json;
+use super::smp_style;
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, path::PathBuf};
 
@@ -62,6 +63,8 @@ pub struct Config {
     pub dynamic: Dynamic,
     /// Per-item daily caps, new-player cooldown, and hourly sell-spike alerts.
     pub guard: Guard,
+    #[serde(default)]
+    pub orders: super::smp_orderbook::Config,
 }
 
 /// The default prices: (item, buy, sell). Farm, mine and mob produce the
@@ -152,6 +155,7 @@ impl Default for Config {
                 .collect(),
             dynamic: Dynamic::default(),
             guard: Guard::default(),
+            orders: Default::default(),
         }
     }
 }
@@ -317,6 +321,9 @@ pub struct BoxPreview {
 
 /// The acting player's items, lent by the game for one command.
 pub trait Bag {
+    fn stackable(&self, _item: &str) -> bool {
+        false
+    }
     /// The main hand: item id, count, plain.
     fn held(&self) -> Option<(String, u32, bool)>;
     /// Every plain item carried, with how many.
@@ -385,6 +392,8 @@ pub fn item_name(id: &str) -> String {
 }
 
 pub struct Market {
+    /// One short-lived, single-use order preview per connected player.
+    pub(crate) pending_orders: BTreeMap<u128, super::smp_orderbook::Confirmation>,
     pub config: Config,
     /// The SMP data directory; None in tests that keep nothing.
     dir: Option<PathBuf>,
@@ -396,7 +405,7 @@ pub struct Market {
     /// For the server log (the glue takes them).
     pub warnings: Vec<String>,
     /// Each item made of or into others: those others (`families`).
-    family: BTreeMap<String, Vec<String>>,
+    pub(crate) family: BTreeMap<String, Vec<String>>,
 }
 
 /// The market's items made of one another, in groups of two or more: they
@@ -503,6 +512,7 @@ impl Market {
             book_dirty: !rebased.is_empty(),
             warnings: Vec::new(),
             family: BTreeMap::new(),
+            pending_orders: BTreeMap::new(),
         };
         market.link(recipes);
         (market, problems)
@@ -536,6 +546,7 @@ impl Market {
             book_dirty: false,
             warnings: Vec::new(),
             family: BTreeMap::new(),
+            pending_orders: BTreeMap::new(),
         };
         m.link(recipes);
         m
@@ -558,7 +569,7 @@ impl Market {
     /// (a block of 9 moves it as 9 ingots do), so crafting can't beat it,
     /// from its cheapest member's depth (so that every member, not only
     /// the cheapest, reaches the floor within `MAX_DEPTH` items a 1%).
-    fn unit_move(&self, id: &str) -> f64 {
+    pub(crate) fn unit_move(&self, id: &str) -> f64 {
         let d = &self.config.dynamic;
         let mid = |id: &str| {
             let b = self.base(id);
@@ -583,14 +594,16 @@ impl Market {
     /// only the fewest paying the whole batch's payout (the rest stay
     /// with the seller, see `Book::fill`).
     pub fn value(&self, id: &str, n: u32, buy: bool) -> (i64, u32) {
+        self.value_on(&self.book, id, n, buy)
+    }
+
+    pub(crate) fn value_on(&self, book: &Book, id: &str, n: u32, buy: bool) -> (i64, u32) {
         let b = self.base(id);
         let mid = base_mid(b.buy, b.sell);
         if !self.config.dynamic.enabled {
             return ((mid as i64).saturating_mul(i64::from(n)), n);
         }
-        let (v, _, done) =
-            self.book
-                .fill(&self.config.dynamic, id, mid, self.unit_move(id), n, buy);
+        let (v, _, done) = book.fill(&self.config.dynamic, id, mid, self.unit_move(id), n, buy);
         (if buy { to_pay(v) } else { to_get(v) }, done)
     }
 
@@ -754,7 +767,14 @@ impl Market {
             return Some(vec![Out::Error("The market is closed.".into())]);
         }
         if name == "worth" {
-            return Some(self.worth(economy, bag, args));
+            return Some(self.worth(economy, me, bag, args));
+        }
+        if matches!(args, [] | ["help"]) {
+            return Some(smp_style::help(
+                "Buy from Market",
+                &[("/buy <item> [count]", "Buy plain items from the market.")],
+                Some("Example: /buy diamond 16"),
+            ));
         }
         if !trades {
             return Some(vec![Out::Error(
@@ -764,7 +784,17 @@ impl Market {
         Some(self.buy(economy, me, bag, args))
     }
 
-    fn worth(&self, economy: &Economy, bag: &mut dyn Bag, args: &[&str]) -> Vec<Out> {
+    fn worth(&self, economy: &Economy, me: &Player, bag: &mut dyn Bag, args: &[&str]) -> Vec<Out> {
+        if matches!(args, ["help"]) {
+            return smp_style::help(
+                "Worth",
+                &[
+                    ("/worth", "Check the price of the item in your hand."),
+                    ("/worth <item>", "Check an item's buy and sell price."),
+                ],
+                None,
+            );
+        }
         let id = match args {
             [] => match bag.held() {
                 Some((id, ..)) => id,
@@ -775,43 +805,42 @@ impl Market {
                 }
             },
             [item] => item_id(item),
-            _ => return vec![Out::Error("Usage: /worth [item]".into())],
+            _ => {
+                return smp_style::help(
+                    "Worth",
+                    &[
+                        ("/worth", "Check the price of the item in your hand."),
+                        ("/worth <item>", "Check an item's buy and sell price."),
+                    ],
+                    None,
+                );
+            }
         };
-        let p = self.price(&id);
+        let base = self.base(&id);
         let name = item_name(&id);
-        let ways = match (p.buy > 0, p.sell > 0) {
-            (true, true) => "to buy or sell",
-            (true, false) => "to buy (the market doesn't buy it)",
-            (false, true) => "to sell (the market doesn't sell it)",
-            (false, false) => return vec![Out::Reply(format!("The market doesn't trade {name}."))],
-        };
-        // With moving prices, show what one actually costs and brings now
-        // (the ask is floored at `buy_min_factor`, the mid is neither), not
-        // the mid price either way.
-        let first = if self.config.dynamic.enabled {
-            let mut sides = Vec::new();
-            if p.buy > 0 {
-                sides.push(format!("{} to buy", economy.money(p.buy)));
+        if base.buy <= 0 && base.sell <= 0 {
+            return vec![smp_style::info(format!("The market doesn't trade {name}."))];
+        }
+        let mut out = vec![smp_style::subject(title_name(&id))];
+        for (line, color) in self.price_lines(Some(economy), &id, me.uuid, economy.now) {
+            if let Some((label, rest)) = line.split_once(": ") {
+                let (val, detail) = match rest.find(" (") {
+                    Some(idx) => (&rest[..idx], Some(rest[idx..].to_owned())),
+                    None => (rest, None),
+                };
+                out.push(smp_style::kv(label, val, color, detail));
+            } else {
+                out.push(Out::Styled(line, color));
             }
-            if p.sell > 0 {
-                sides.push(format!("{} to sell", economy.money(p.sell)));
-            }
-            format!("{name}: {}.", sides.join(", "))
-        } else {
-            format!(
-                "{name}: {} each, {ways}.",
-                each_money(economy, self.each(&id))
-            )
-        };
-        let mut out = vec![Out::Reply(first)];
+        }
         if self.config.dynamic.enabled {
-            out.push(Out::Reply(format!(
-                "Moves: {}; traded in 24 h: {}. Chart: /market {}",
+            out.push(smp_style::kv(
+                "Trend",
                 self.changes_line(&id, economy.now),
-                self.volume(&id, economy.now, 24),
-                id.trim_start_matches("minecraft:")
-            )));
-            if p.sell > 0 && self.book.factor(&id) < 0.50 {
+                smp_style::GRAY,
+                Some(format!(" · {} traded", self.volume(&id, economy.now, 24))),
+            ));
+            if base.sell > 0 && self.book.factor(&id) < 0.50 {
                 let pct = (self.book.factor(&id) * 100.0).round() as i64;
                 out.push(Out::Reply(format!(
                     "Oversupplied ({pct}% of base price) — try /ah to sell to players."
@@ -948,7 +977,7 @@ impl Market {
         if left.is_empty() {
             return Vec::new();
         }
-        if left.iter().all(|(id, _)| self.base(id).sell <= 0) {
+        if !self.config.orders.enabled && left.iter().all(|(id, _)| self.base(id).sell <= 0) {
             return vec![Out::Error("The market buys none of these.".into())];
         }
         self.sell_guarded(economy, me, items, &["all"], now, played)
@@ -984,7 +1013,7 @@ impl Market {
             ["all"] => bag
                 .carried()
                 .into_iter()
-                .filter(|(id, _)| self.base(id).sell > 0)
+                .filter(|(id, _)| self.base(id).sell > 0 || self.config.orders.enabled)
                 .collect(),
             [item] => vec![(item_id(item), u32::MAX)],
             [item, n] => match parse_count(n) {
@@ -993,6 +1022,15 @@ impl Market {
             },
             _ => return usage(),
         };
+        if self.config.orders.enabled {
+            let mut items = Counts::default();
+            for (id, limit) in wanted {
+                let qty = bag.count(&id).min(limit);
+                items.0.insert(id, qty);
+            }
+            let sale = self.sale_quote(economy, me.uuid, &items, played, None);
+            return self.exchange_sell(economy, me, bag, sale, None);
+        }
         if wanted.is_empty() {
             return vec![Out::Error("You carry nothing the market buys.".into())];
         }
@@ -1061,7 +1099,7 @@ impl Market {
                         diff = taken - done
                     )
                 };
-                out.push(Out::Reply(msg));
+                out.push(smp_style::warn(msg));
             }
             let taken = done;
             if taken == 0 {
@@ -1078,64 +1116,15 @@ impl Market {
             let kind = format!("sell {taken} {id}");
             match economy.adjust(&kind, me.uuid, pay, "") {
                 Ok(_) => {
-                    self.moved(&id, taken, false);
+                    self.record_sale(economy, me, &id, taken, pay, now);
                     if oversupplied_before
                         || (self.config.dynamic.enabled && self.book.factor(&id) < 0.50)
                     {
                         any_oversupplied = true;
                     }
-                    if self.config.guard.daily_items.contains_key(&id) {
-                        self.book.guard_daily.retain(|_, (d, _)| *d == day);
-                        let entry = self
-                            .book
-                            .guard_daily
-                            .entry(who.clone())
-                            .or_insert_with(|| (day, BTreeMap::new()));
-                        if entry.0 != day {
-                            entry.0 = day;
-                            entry.1.clear();
-                        }
-                        *entry.1.entry(id.clone()).or_insert(0) += taken;
-                        self.book_dirty = true;
-                    }
-                    let warn_hr = self.config.guard.warn_coins_per_hour;
-                    if warn_hr > 0 {
-                        let hour = now.div_euclid(HOUR_MS);
-                        self.book.guard_hourly.retain(|_, (h, _)| *h == hour);
-                        let entry = self
-                            .book
-                            .guard_hourly
-                            .entry(who.clone())
-                            .or_insert((hour, 0));
-                        let prev = if entry.0 == hour {
-                            entry.1
-                        } else {
-                            entry.0 = hour;
-                            entry.1 = 0;
-                            0
-                        };
-                        entry.1 = prev.saturating_add(pay);
-                        self.book_dirty = true;
-                        if entry.1 > warn_hr && prev <= warn_hr {
-                            self.warnings.push(format!(
-                                "market_spike: {} ({who}) earned {} in the current UTC hour (threshold {})",
-                                me.name,
-                                economy.money(entry.1),
-                                economy.money(warn_hr),
-                            ));
-                            let _ = economy.record(serde_json::json!({
-                                "kind": "market_spike",
-                                "player": &who,
-                                "name": &me.name,
-                                "hour": hour,
-                                "coins": entry.1,
-                                "threshold": warn_hr,
-                            }));
-                        }
-                    }
                     total = total.saturating_add(pay);
                     let each = each_money(economy, pay as f64 / f64::from(taken));
-                    out.push(Out::Reply(format!(
+                    out.push(smp_style::ok(format!(
                         "Sold {taken} {name} at {each} each: {}.",
                         economy.money(pay)
                     )));
@@ -1155,12 +1144,75 @@ impl Market {
             ));
         }
         if total > 0 {
-            out.push(Out::Reply(format!(
+            out.push(smp_style::info(format!(
                 "Balance: {}",
                 economy.money(economy.balance(me.uuid))
             )));
         }
         out
+    }
+
+    pub(crate) fn record_sale(
+        &mut self,
+        economy: &mut Economy,
+        me: &Player,
+        id: &str,
+        taken: u32,
+        pay: i64,
+        now: i64,
+    ) {
+        let who = super::smp_store::uuid_string(me.uuid);
+        let day = now.div_euclid(DAY_MS);
+        self.moved(id, taken, false);
+        if self.config.guard.daily_items.contains_key(id) {
+            self.book.guard_daily.retain(|_, (d, _)| *d == day);
+            let entry = self
+                .book
+                .guard_daily
+                .entry(who.clone())
+                .or_insert_with(|| (day, BTreeMap::new()));
+            if entry.0 != day {
+                entry.0 = day;
+                entry.1.clear();
+            }
+            *entry.1.entry(id.to_owned()).or_insert(0) += taken;
+            self.book_dirty = true;
+        }
+        let warn_hr = self.config.guard.warn_coins_per_hour;
+        if warn_hr > 0 {
+            let hour = now.div_euclid(HOUR_MS);
+            self.book.guard_hourly.retain(|_, (h, _)| *h == hour);
+            let entry = self
+                .book
+                .guard_hourly
+                .entry(who.clone())
+                .or_insert((hour, 0));
+            let prev = if entry.0 == hour {
+                entry.1
+            } else {
+                entry.0 = hour;
+                entry.1 = 0;
+                0
+            };
+            entry.1 = prev.saturating_add(pay);
+            self.book_dirty = true;
+            if entry.1 > warn_hr && prev <= warn_hr {
+                self.warnings.push(format!(
+                    "market_spike: {} ({who}) earned {} in the current UTC hour (threshold {})",
+                    me.name,
+                    economy.money(entry.1),
+                    economy.money(warn_hr),
+                ));
+                let _ = economy.record(serde_json::json!({
+                    "kind": "market_spike",
+                    "player": &who,
+                    "name": &me.name,
+                    "hour": hour,
+                    "coins": entry.1,
+                    "threshold": warn_hr,
+                }));
+            }
+        }
     }
 
     /// Buys `args` (`<item> [count]`).
@@ -1181,7 +1233,7 @@ impl Market {
         };
         let id = item_id(item);
         let name = item_name(&id);
-        if self.base(&id).buy <= 0 {
+        if self.base(&id).buy <= 0 && !self.config.orders.enabled {
             return vec![Out::Error(format!("The market doesn't sell {name}."))];
         }
         if count > 64 * 36 {
@@ -1189,6 +1241,9 @@ impl Market {
         }
         if count == 0 {
             return vec![Out::Error("Usage: /buy <item> [count]".into())];
+        }
+        if self.config.orders.enabled {
+            return self.exchange_buy(economy, me, bag, &id, count, None);
         }
         let (cost, done) = self.value(&id, count, true);
         if done == 0 {
@@ -1229,12 +1284,12 @@ impl Market {
             self.moved(&id, given, true);
         }
         let each = each_money(economy, paid as f64 / f64::from(given.max(1)));
-        let mut out = vec![Out::Reply(format!(
+        let mut out = vec![smp_style::ok(format!(
             "Bought {given} {name} at {each} each: {}.",
             economy.money(paid)
         ))];
         if count < wanted {
-            out.push(Out::Reply(format!(
+            out.push(smp_style::warn(format!(
                 "Only {count} of {wanted}: the price moved {}% this minute, as far as it may.",
                 self.config.dynamic.max_minute_move_percent
             )));
@@ -1251,13 +1306,13 @@ impl Market {
                 )
                 .is_ok()
             {
-                out.push(Out::Reply(format!(
+                out.push(smp_style::warn(format!(
                     "{} refunded for what didn't fit.",
                     economy.money(refund)
                 )));
             }
         }
-        out.push(Out::Reply(format!(
+        out.push(smp_style::info(format!(
             "Balance: {}",
             economy.money(economy.balance(me.uuid))
         )));
@@ -1267,7 +1322,7 @@ impl Market {
 
 impl Market {
     /// A trade's move of the price (at once, with its family's).
-    fn moved(&mut self, id: &str, n: u32, buy: bool) {
+    pub(crate) fn moved(&mut self, id: &str, n: u32, buy: bool) {
         if !self.config.dynamic.enabled {
             return;
         }
@@ -1555,7 +1610,7 @@ mod tests {
         // Repeated receipts over the former cap, on the same day as sales.
         for _ in 0..2 {
             let out = e.command(&sender, &[], "pay Alex 3000").unwrap();
-            assert!(matches!(&out[0], Out::Reply(_)), "{out:?}");
+            assert!(!matches!(&out[0], Out::Error(_)), "{out:?}");
         }
         assert_eq!(e.balance(ALEX), earned + 6000);
         assert_eq!(e.balance(2), 4000);
@@ -1583,19 +1638,24 @@ mod tests {
         let out = m.sell(&mut e, &me, &mut b, &["diamond", "2"]);
         assert_eq!(
             out[0],
-            Out::Reply("Sold 2 diamond at 200 coins each: 400 coins.".into())
+            Out::Styled(
+                "Sold 2 diamond at 200 coins each: 400 coins.".into(),
+                "green"
+            )
         );
         assert_eq!(b.items["minecraft:diamond"], 1);
         let out = m.sell(&mut e, &me, &mut b, &["all"]);
         assert!(
-            out.contains(&Out::Reply(
-                "Sold 1 diamond at 200 coins each: 200 coins.".into()
+            out.contains(&Out::Styled(
+                "Sold 1 diamond at 200 coins each: 200 coins.".into(),
+                "green"
             )),
             "{out:?}"
         );
         assert!(
-            out.contains(&Out::Reply(
-                "Sold 20 wheat at 2 coins each: 40 coins.".into()
+            out.contains(&Out::Styled(
+                "Sold 20 wheat at 2 coins each: 40 coins.".into(),
+                "green"
             )),
             "{out:?}"
         );
@@ -1619,7 +1679,10 @@ mod tests {
         let out = m.sell_box(&mut e, &me, &mut items, 0, i64::MAX);
         assert_eq!(
             out[0],
-            Out::Reply("Sold 10 iron ingot at 15 coins each: 150 coins.".into())
+            Out::Styled(
+                "Sold 10 iron ingot at 15 coins each: 150 coins.".into(),
+                "green"
+            )
         );
         assert_eq!(e.balance(ALEX), 150);
         assert_eq!(items.carried(), [("minecraft:dirt".to_owned(), 5)]);
@@ -1663,7 +1726,10 @@ mod tests {
             .unwrap();
         assert_eq!(
             out[0],
-            Out::Reply("Bought 2 diamond at 200 coins each: 400 coins.".into())
+            Out::Styled(
+                "Bought 2 diamond at 200 coins each: 400 coins.".into(),
+                "green"
+            )
         );
         assert_eq!((e.balance(ALEX), b.items["minecraft:diamond"]), (600, 2));
         let out = m
@@ -1691,8 +1757,12 @@ mod tests {
             .command(&mut e, &me, false, &mut b, "worth diamond")
             .unwrap();
         assert_eq!(
-            worth[0],
-            Out::Reply("diamond: 200 coins each, to buy or sell.".into())
+            worth,
+            [
+                smp_style::subject("Diamond"),
+                smp_style::kv("Buy", "200 coins each", "green", None),
+                smp_style::kv("Sell", "200 coins each", "gold", None)
+            ]
         );
         m.config.enabled = false;
         let out = m.command(&mut e, &me, true, &mut b, "buy dirt").unwrap();
@@ -1742,11 +1812,14 @@ mod tests {
         let out = m.sell(&mut e, &me, &mut b, &["rotten_flesh"]);
         assert_eq!(
             out[0],
-            Out::Reply(format!(
-                "Sold 1 rotten flesh at {} each: {}.",
-                e.money(MAX_AMOUNT),
-                e.money(MAX_AMOUNT)
-            )),
+            Out::Styled(
+                format!(
+                    "Sold 1 rotten flesh at {} each: {}.",
+                    e.money(MAX_AMOUNT),
+                    e.money(MAX_AMOUNT)
+                ),
+                "green"
+            ),
             "{out:?}"
         );
         assert_eq!(b.items["minecraft:rotten_flesh"], 63);
@@ -1971,7 +2044,7 @@ mod tests {
         for minute in 1..=120 {
             let out = m.buy(&mut e, &me, &mut b, &["diamond", "64"]);
             assert!(
-                matches!(&out[0], Out::Reply(r) if r.starts_with("Bought "))
+                matches!(&out[0], Out::Styled(r, _) if r.starts_with("Bought "))
                     || matches!(&out[0], Out::Error(r) if r.contains("as far as it may")),
                 "{out:?}"
             );
@@ -1990,7 +2063,7 @@ mod tests {
             let out = m.sell(&mut e, &me, &mut b, &["diamond"]);
             assert!(
                 out.iter()
-                    .any(|o| matches!(o, Out::Reply(r) if r.starts_with("Sold "))),
+                    .any(|o| matches!(o, Out::Styled(r, _) if r.starts_with("Sold "))),
                 "{out:?}"
             );
             now += MINUTE_MS;
@@ -2176,13 +2249,19 @@ mod tests {
         let out = m.sell(&mut e, &me, &mut b, &["diamond"]);
         assert_eq!(
             out[0],
-            Out::Reply("Sold 3 diamond at 159 coins each: 476 coins.".into())
+            Out::Styled(
+                "Sold 3 diamond at 159 coins each: 476 coins.".into(),
+                "green"
+            )
         );
         assert_eq!(e.balance(me.uuid), 10_000 + 476, "no tax taken");
         let out = m.buy(&mut e, &me, &mut b, &["iron_ingot", "10"]);
         assert_eq!(
             out[0],
-            Out::Reply("Bought 10 iron ingot at 18 coins each: 181 coins.".into())
+            Out::Styled(
+                "Bought 10 iron ingot at 18 coins each: 181 coins.".into(),
+                "green"
+            )
         );
         assert_eq!(e.balance(me.uuid), 10_000 + 476 - 181);
         // Old files can still contain a purchase within the former 24 h
@@ -2197,7 +2276,10 @@ mod tests {
         let out = m.sell(&mut e, &me, &mut b, &["iron_ingot"]);
         assert_eq!(
             out[0],
-            Out::Reply("Sold 10 iron ingot at 12 coins each: 120 coins.".into())
+            Out::Styled(
+                "Sold 10 iron ingot at 12 coins each: 120 coins.".into(),
+                "green"
+            )
         );
         assert_eq!(b.count("minecraft:iron_ingot"), 0);
         assert_eq!(e.balance(me.uuid), 10_000 + 476 - 181 + 120);
@@ -2395,13 +2477,13 @@ mod tests {
         assert_eq!(b.count(id), count - k, "{out:?}");
         assert!(
             out.iter().any(
-                |o| matches!(o, Out::Reply(r) if r.starts_with(&format!("Sold {k} iron ingot")))
+                |o| matches!(o, Out::Styled(r, _) if r.starts_with(&format!("Sold {k} iron ingot")))
             ),
             "{out:?}"
         );
         assert!(
             out.iter().any(
-                |o| matches!(o, Out::Reply(r) if r.contains("kept") && r.contains("saturated"))
+                |o| matches!(o, Out::Styled(r, _) if r.contains("kept") && r.contains("saturated"))
             ),
             "{out:?}"
         );
@@ -2416,7 +2498,7 @@ mod tests {
         assert_eq!(b.count("minecraft:melon_slice"), 64);
         assert!(
             out.iter()
-                .any(|o| matches!(o, Out::Reply(r) if r.starts_with("64 melon slice kept"))),
+                .any(|o| matches!(o, Out::Styled(r, _) if r.starts_with("64 melon slice kept"))),
             "{out:?}"
         );
         fs::remove_dir_all(dir).ok();
@@ -2434,7 +2516,7 @@ mod tests {
         assert_eq!(b.count("minecraft:melon_slice"), 1);
         assert!(
             out.iter().any(
-                |o| matches!(o, Out::Reply(r) if r.contains("kept") && r.contains("under a coin in all"))
+                |o| matches!(o, Out::Styled(r, _) if r.contains("kept") && r.contains("under a coin in all"))
             ),
             "{out:?}"
         );
@@ -2484,16 +2566,23 @@ mod tests {
         let worth = m
             .command(&mut e, &me, false, &mut bag(&[], 0), "worth diamond")
             .unwrap();
-        assert!(
-            matches!(&worth[0], Out::Reply(r) if r.starts_with("diamond: 240 coins to buy,")),
-            "{worth:?}"
+        assert_eq!(
+            worth[1],
+            smp_style::kv("Buy", "240 coins each", "green", None)
+        );
+        assert_eq!(
+            worth[2],
+            smp_style::kv("Sell", "8 coins each", "gold", None)
         );
         e.adjust("test_funds", me.uuid, 1_000_000, "").unwrap();
         let mut b = bag(&[], 64 * 36);
         let out = m.buy(&mut e, &me, &mut b, &["diamond", "10"]);
         assert_eq!(
             out[0],
-            Out::Reply("Bought 10 diamond at 240 coins each: 2,400 coins.".into()),
+            Out::Styled(
+                "Bought 10 diamond at 240 coins each: 2,400 coins.".into(),
+                "green"
+            ),
             "{out:?}"
         );
         assert_eq!(e.balance(ALEX), 1_000_000 - 2_400);

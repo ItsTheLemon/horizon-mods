@@ -10,6 +10,7 @@
 use super::smp_economy::{Out, Player};
 use super::smp_perm::May;
 use super::smp_store;
+use super::smp_style;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -39,10 +40,14 @@ pub enum Part {
     Presence,
     /// Nicknames.
     Nicks,
+    /// `/team`, `/tc`, `/teamspy`: teams, their chat, homes and trust.
+    Teams,
+    /// `/pc`, proximity chat.
+    Chat,
 }
 
 impl Part {
-    pub const ALL: [Part; 10] = [
+    pub const ALL: [Part; 12] = [
         Part::Economy,
         Part::Market,
         Part::Auction,
@@ -53,6 +58,8 @@ impl Part {
         Part::Board,
         Part::Presence,
         Part::Nicks,
+        Part::Teams,
+        Part::Chat,
     ];
 
     pub fn name(self) -> &'static str {
@@ -67,6 +74,8 @@ impl Part {
             Part::Board => "board",
             Part::Presence => "presence",
             Part::Nicks => "nicks",
+            Part::Teams => "teams",
+            Part::Chat => "chat",
         }
     }
 
@@ -81,16 +90,18 @@ impl Part {
     pub fn of_command(word: &str) -> Option<Part> {
         Some(match word {
             "balance" | "bal" | "pay" | "baltop" | "eco" | "money" => Part::Economy,
-            "worth" | "sell" | "buy" | "shop" | "market" => Part::Market,
+            "worth" | "sell" | "buy" | "shop" | "market" | "order" | "orders" => Part::Market,
             "ah" => Part::Auction,
             "trade" => Part::Trades,
             "coinflip" | "lottery" | "casino" => Part::Gambling,
             "claim" | "unclaim" | "claims" | "trust" | "untrust" | "buyclaim" => Part::Claims,
             "sidebar" => Part::Board,
             "nick" | "realname" => Part::Nicks,
-            "spawn" | "setspawn" | "home" | "sethome" | "delhome" | "homes" | "buyhome"
-            | "warp" | "warps" | "setwarp" | "delwarp" | "tpa" | "tpaccept" | "tpdeny"
-            | "rules" | "back" | "playtime" | "rtp" | "wild" => Part::Places,
+            "team" | "tc" | "teamspy" => Part::Teams,
+            "pc" => Part::Chat,
+            "spawn" | "setspawn" | "home" | "sethome" | "delhome" | "homes" | "warp" | "warps"
+            | "setwarp" | "delwarp" | "tpa" | "tpahere" | "tpaccept" | "tpdeny" | "rules"
+            | "back" | "playtime" | "rtp" | "wild" => Part::Places,
             _ => return None,
         })
     }
@@ -182,17 +193,27 @@ impl Switches {
                 none,
             ));
         }
-        let usage = || {
-            Out::Error(format!(
-                "Usage: /smp status, /smp off [part|all] [reason], /smp on [part|all]. Parts: {}.",
-                Part::ALL.map(Part::name).join(", ")
-            ))
+        let help = || {
+            let parts = format!("Parts: {}.", Part::ALL.map(Part::name).join(", "));
+            smp_style::help(
+                "SMP Switches",
+                &[
+                    ("/smp status", "Show which parts are off."),
+                    (
+                        "/smp off [part|all] [reason]",
+                        "Turn off a part (or everything except claims).",
+                    ),
+                    ("/smp on [part|all]", "Turn parts back on."),
+                ],
+                Some(&parts),
+            )
         };
         let (turn_off, rest) = match words[1..] {
             [] | ["status"] => return Some((self.status(), none)),
+            ["help"] => return Some((help(), none)),
             ["off", ref rest @ ..] => (true, rest),
             ["on", ref rest @ ..] => (false, rest),
-            _ => return Some((vec![usage()], none)),
+            _ => return Some((help(), none)),
         };
         // The part, or every one: `all`, or none named.
         let (parts, reason): (Vec<Part>, &[&str]) = match rest.first() {
@@ -202,7 +223,15 @@ impl Switches {
                 Some(p) => (vec![p], &rest[1..]),
                 // `/smp off <reason>` turns off everything (but claims).
                 None if turn_off => (everything(true), rest),
-                None => return Some((vec![usage()], none)),
+                None => {
+                    return Some((
+                        vec![Out::Error(format!(
+                            "Unknown part `{w}`. Parts: {}.",
+                            Part::ALL.map(Part::name).join(", ")
+                        ))],
+                        none,
+                    ));
+                }
             },
         };
         let mut changed = Changed::default();
@@ -222,30 +251,30 @@ impl Switches {
         self.changed |= !changed.off.is_empty() || !changed.on.is_empty();
         let names = |ps: &[Part]| ps.iter().map(|p| p.name()).collect::<Vec<_>>().join(", ");
         let out = match (turn_off, changed.off.is_empty() && changed.on.is_empty()) {
-            (true, true) => vec![Out::Reply("Already off.".into())],
-            (false, true) => vec![Out::Reply("Already on.".into())],
+            (true, true) => vec![smp_style::info("Already off.")],
+            (false, true) => vec![smp_style::info("Already on.")],
             (true, false) => {
                 let why = if reason.is_empty() {
                     String::new()
                 } else {
                     format!(" ({})", reason.join(" "))
                 };
-                let mut out = vec![Out::Reply(format!(
+                let mut out = vec![smp_style::warn(format!(
                     "Turned off: {}{why}. /smp on turns them on again.",
                     names(&changed.off)
                 ))];
                 if !self.on(Part::Claims) || changed.off.contains(&Part::Claims) {
-                    out.push(Out::Reply(
-                        "Land is not protected while claims are off.".into(),
+                    out.push(smp_style::warn(
+                        "Land is not protected while claims are off.",
                     ));
                 } else {
-                    out.push(Out::Reply(
-                        "Land protection stays on (/smp off claims turns it off too).".into(),
+                    out.push(smp_style::info(
+                        "Land protection stays on (/smp off claims turns it off too).",
                     ));
                 }
                 out
             }
-            (false, false) => vec![Out::Reply(format!(
+            (false, false) => vec![smp_style::ok(format!(
                 "Turned on again: {}.",
                 names(&changed.on)
             ))],
@@ -256,9 +285,9 @@ impl Switches {
     /// What is off, by whom, since when and why.
     pub fn status(&self) -> Vec<Out> {
         if self.data.off.is_empty() {
-            return vec![Out::Reply("Every part of the SMP is on.".into())];
+            return vec![smp_style::ok("Every part of the SMP is on.")];
         }
-        let mut out = vec![Out::Reply(format!(
+        let mut out = vec![smp_style::header(format!(
             "Off: {} of {} parts.",
             self.data.off.len(),
             Part::ALL.len()
@@ -270,7 +299,7 @@ impl Switches {
             } else {
                 format!(": {}", off.reason)
             };
-            out.push(Out::Reply(format!(
+            out.push(smp_style::info(format!(
                 "- {name}, by {} at {when} UTC{why}",
                 off.by
             )));
@@ -294,6 +323,8 @@ pub fn refusal(part: Part) -> Out {
             Part::Board => "The sidebar",
             Part::Presence => "AFK",
             Part::Nicks => "Nicknames",
+            Part::Teams => "Teams",
+            Part::Chat => "Proximity chat",
         }
     ))
 }
@@ -325,16 +356,7 @@ mod tests {
         }
     }
     fn texts(out: &[Out]) -> String {
-        out.iter()
-            .map(|o| match o {
-                Out::Reply(s)
-                | Out::Error(s)
-                | Out::Tell(_, s)
-                | Out::All(s)
-                | Out::Click(s, _) => s.as_str(),
-            })
-            .collect::<Vec<_>>()
-            .join("\n")
+        out.iter().map(Out::plain).collect::<Vec<_>>().join("\n")
     }
 
     #[test]
@@ -349,6 +371,7 @@ mod tests {
             &super::super::smp_claims::COMMANDS,
             &super::super::smp_board::COMMANDS,
             &super::super::smp_nick::COMMANDS,
+            &super::super::smp_proximity::COMMANDS,
         ];
         for word in glue.into_iter().chain(parts.into_iter().flatten().copied()) {
             assert!(Part::of_command(word).is_some(), "{word}");

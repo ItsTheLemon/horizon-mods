@@ -38,6 +38,87 @@ categories = ["technology"]
 tags = ["port", "combat"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-20"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "e7e13b51a248a2b2027115b7ac0665421b283ab234977b12ae8657f01bdf6fa1"
+changelog = """gates_defeated statistic and finish_gateway advancement trigger: registered custom stat minecraft.custom:gateways.gates_defeated, trigger criterion hooks and completion box 2x3 inflated 10 + leash_range; 118 tests, 0 warnings; hosted run 50549888272 SHOT_GATE=PASS frames=13, default e2e PASS EXIT:0 (objective created on custom stat, gates_defeated 0->1, e2e_finish_gateway 0->1) and SELFTEST EXIT:1. Package built twice byte-identical (99,361 B, sha256 e7e13b51a248a2b2027115b7ac0665421b283ab234977b12ae8657f01bdf6fa1), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-19"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "5adb9d7c3e122e0be7cd4c04d16f0218de70d63ee65deacb9b88329b97ad0e19"
+changelog = """Gateway pearl colour tint: gate_pearl item now carries jar tint colors and the runtime computes the pearl tint from the gateway's bound color source; 115 tests, 0 warnings; hosted run 50474265628 default e2e PASS EXIT:0 (tint bound cosine vs alternate; item-mask comparison) and SELFTEST EXIT:1. Package built twice byte-identical (95,962 B, sha256 5adb9d7c3e122e0be7cd4c04d16f0218de70d63ee65deacb9b88329b97ad0e19), check/fits EXIT:0; 5 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-19"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "d23e58d6c8f113e7527af546018cffe1672325560d8434c4e5cca179d26c33cc"
+changelog = """Pearl size-driven model: gateways:size select property registered via register_select_item_model_property/item_model_select_property selecting small/medium/large textures, unbound draws large; pearl_model + 4 tests. In game parsed model diffs unbound-large 0, medium-medium2 0, small-medium 1008, small-large 1062, medium-large 1071; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50441898602 failed 4 E0425 EXIT:101; green 50442850430 + 50446621143: 113 tests, clippy 0 warnings, package x2 byte-identical 94,764 B sha256 d23e58d6c8f113e7527af546018cffe1672325560d8434c4e5cca179d26c33cc, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-19"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "aec2d8c5d39a1d97ef043d243db717065b5841307a691e1d67dff5eacffb20bd"
+changelog = """Pearl tooltip: tooltip model/builders with 7 tests and one baseline expectation corrected to jar display names; frozen-world e2e tooltip heights. In game unbound 28 px shift 28, endless/blaze 87 px shift 157 (+70 = 7 lines), emerald grove 97 px shift 137 (+40 = 4 lines), frozen-world 0x0; default PASS + EXIT:0, inverted SELFTEST names 70px/7 lines vs expected 6 EXIT:1. Red 50425482711 failed compiling pearl_tooltip; green 50435757315 (groundbox): 111 tests, clippy 0 warnings, package x2 byte-identical 88,355 B sha256 aec2d8c5d39a1d97ef043d243db717065b5841307a691e1d67dff5eacffb20bd, check/fits EXIT:0; 14 frames read-open."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-17"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "50c9bbbc412ea20a0cc78374c901161d7a562b256b6c5b4000fa57d7d8015628"
+changelog = """Carry the gear sets' drop chances: the ranger chainmail/bow set and the brute golden/axe set expose their `drop_chances` on the items, matching the jar's gear definitions.
+
+Proven hosted in run 50204950697 (GitHub ubuntu-24.04) at 7ec3f5b: 104 tests pass, fmt/clippy clean, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 with the vanilla control's equipment carrying no drop_chances, and inverted SELFTEST EXIT:1 on the ranger mainhand chance. Package: 82,684 B, sha256 50c9bbbc412ea20a0cc78374c901161d7a562b256b6c5b4000fa57d7d8015628.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-17"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "0a3acf4f4c67229d30451ed41077e7c8dbc80d2cbe1d09867e9ef83afb10cf87"
+changelog = """- Slice 0.2.22: endless gateway's plate bar rows now carry gateway's own colour as background row (upstream barColor = 0xFF000000 | color), title/status lines stay backgroundless; portal-plane colour tint stays blocked (no block-display colour setter); 0.2.21 centring not redone.
+- Hosted TDD red run 50141020870: E0609 no field color on Gateway x2, E0599 no method bar_background x3, EXIT:101. Green run 50157227308 (backend=groundbox kind=full runner_label=groundbox-2vcpu-ubuntu-2404): fmt/clippy EXIT:0, 101 passed (99 baseline + 2), package x2 identical 81,118 B 0a3acf4f…cf87, check/fits EXIT:0, e2e PASS EXIT:0 (in-game background read back -124 = 0xFFFFFF84 for both bars, title 0, text default rejected; all seven gateways green), inverted SELFTEST FAIL EXIT:1 naming [-124].
+- First green 50142751074 failed clippy too_many_arguments fixed with PlateLine semantic type. README drift fixed via branch commit + hosted rerun.
+- Package 0.2.22: 81,118 B, sha256 0a3acf4f4c67229d30451ed41077e7c8dbc80d2cbe1d09867e9ef83afb10cf87, verify-sdk-package 1/1; gates check-slice strict0, e2e 7/7, skills notes/vision/ci all0; 2 frames read-open, verdict recorded, PNGs deleted.
+- Next slice: gear sets' drop chances."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-17"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "59779e18d69ff8720db64929b8208060f5cc8ded7ac2c3cdcd749656c844f193"
+changelog = """Gateways 0.2.21 centring gateway display model on its box @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.12 PR #2647 branch head 0.2.20 (0.2.20+0.2.19+... on PR #2647): upstream GatewayRenderer.java:167-171,199-206 draws portal about box centre pin surface Transformation.translation public DisplayRef::set_transformation renderer composition. TDD red first hosted new runtime test missing Size::display_translation run 50090791835 backend=github kind=ladder unit error E0599 no method named display_translation x3 EXIT:101; green hosted run 50101396939 SUCCESS ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04 (GH queued 35 active >=20 Cloudflare ineligible Sengi 8/8 Groundbox 5/4 BuildPulse 401 Circle token invalid) fmt/clippy0 99 passed package x2 BUILD_CMP=identical 79,534 B sha 59779e18d69ff8720db64929b8208060f5cc8ded7ac2c3cdcd749656c844f193 check/fits0 e2e default PASS EXIT:0 inverted SELFTEST EXIT:1 gateway display translation read [-2.0f,-2.0f,-0.5f] after all seven gateways ran green; parsed leg translation [-2.0f,-2.0f,-0.5f] scale [4.0f,4.0f,1.0f] Pos [0.5d,102.0d,-12.5d] block_state minecraft:nether_portal. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 2 frame(s) sha256 d8609353 8b2580ec verdict recorded PNGs deleted. Package 79,534 B 59779e18 0.2.21 deployed mirror verify-sdk1/1 provenance run-50101396939 99 tests clippy0; gates slice strict0 e2e7/7 strict skills notes vision ci verify-sdk all0. Next plate/bar background row gap plate/bar background row and gateway-colour tint set text-display background via DisplayRef::set_background mod_api_generated_host.rs:458 read back data get entity text_display gateways_name_plate_bar_top assert carried ARGB SELFTEST=1 inverting parsed value EXIT:1 all seven gateways green same run; gateway-colour tint blocked no block-display colour setter pin."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-16"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "cfe8ecf9dd29b8826fbd161bd23a976f9c76cb574f1eee8d8972d095659bb9d2"
+changelog = """Gateways 0.2.12 visible gateway display entity @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.12->head0.2.11 no recut: Size::display_scale runtime; Live.display/display_nbt marker tag/portal_center/portal_transform/ensure_display/remove_stale_display/remove_display support; every open gateway shows a nether-portal block display at centre at gateway size brightness 15/15 saved portals replaced on re-open display removed on completion/failure; display route all PRESENT at pin (summon item_display, DisplayRef, DisplayKind, Transformation, set_block_state/set_transformation/set_brightness, block_state_id, level_entities_in). TDD red hosted run 49826701125 ladder compile error ERRORS 8; green 66 passed (63 baseline+3) clippy -D warnings 0 fmt clean; Circle pipeline 6 harness data-get selector defect recorded fixed, pipeline 7 Circle 10-min no-output timeout recorded -> GH run 49838011981 sha 7761553a ladder green e2e PASS EXIT:0 SELFTEST EXIT:1 display legs count1 Pos[0.5,102.0,-12.5] block_state minecraft:nether_portal scale[4,4,1] brightness sky15 block15 Tags gateways_gateway, count0 No entity was found after failure; screenshot read-open portal plane visible verdict+sha bda8ff73 in evidence PNG deleted. Package 67,267 B sha cfe8ecf9 x2 byte-identical deployed check/fits0 verify1/1; gates slice strict0 e2e7/7 strict skills PASS. Next lightning bolt on failure."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-16"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "4ed3757d1a4c2cd2d5ad12d3967d87010e9a96cc421a103058516754cf9629df"
+changelog = """Gateways 0.2.11 failure effects explosion + summons @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49810095690 SUCCESS route github override (Circle pipeline5 died 1s checkout zero-length key recorded GH same branch; prior red resumed not redone e2e green ladder one clippy lint runtime926 explicit auto-deref fixed): gate notes-tail Next slice failure effects verbatim not pin-gated all three routes LevelRef::explode LivingRef::add_effect ServerHost::summon licence0 dispatch0 manifest at pin no recut main newest0.2.10 0.2.11 unused repo resolves. Landed Failure enum + Gateway.failures per definition emerald explosion2 hellish explosion4+2 blazes overworldian blindness400t+2 witches rest empty FailureReason ordered failure-list run timer/no-player/out-of-leash/spawn-failed glue explode leash-range add_effect summon message tracked-mob removal 63 tests (58+5). Evidence ladder fmt0 clippy0 63 passed e2e PASS EXIT0 timed-out hellish Wave Timer Expired explosion4 destroyed witness spared 12-block control 2 blazes timed-out overworldian 2 witches blindness read back duration304 of400 EXIT0 SELFTEST EXIT1 leg hit pre-existing hellish-loot flake before inversion; inversion itself proven same behaviour bytes run49803526344 FAIL overworldian failure summoned2 witches jar declares2 EXIT1 installed e2e-selftest-inversion.log. Package64610B 4ed3757d x2 byte-identical version0.2.11 deployed root check exit0. Gates slice strict0 e2e7/7 strict0 skills PASS. Cleanup target64K scratch clones816K logs deleted hosted-only no screenshots parsed legs no visual claim. Next visible gateway display entity driven from record gap3 gate-first on display-entity route assertion parsed at gate position open gone close SELFTEST inversion EXIT1. Report var/migration/slice-gateways-topup.md."""
+
+[[versions]]
 version = "0.2.10"
 published = "2026-12-16"
 game = "26.3"

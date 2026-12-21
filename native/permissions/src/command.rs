@@ -1,8 +1,10 @@
 //! `/perm`: its usages and nodes, and what each subcommand does. Shaped as LuckPerms' `/lp`:
 //! `user`, `role` (LuckPerms' group), `track`, `info`, `roles`, `tracks`, `tree`, `log`.
 
+use mod_api::text::{TextClick, TextHover, TextStyle};
 use mod_api::{
-    Command, CommandArgumentValue, CommandInvocation, CommandSource, NodeCommand, NodeDefault,
+    Command, CommandArgumentError, CommandArgumentKind, CommandArgumentType, CommandArgumentValue,
+    CommandInvocation, CommandSender, CommandSource, CommandSuggestion, NodeCommand, NodeDefault,
     PermissionError, PermissionLevel, PermissionNode, PermissionNodes, PermissionValue,
     PermissionValueType, PlayerRef, ServerHost, Text,
 };
@@ -57,27 +59,27 @@ const VIEW_USAGES: &[&str] = &[
     "perm info",
     "perm roles",
     "perm tracks",
-    "perm tree [filter:word]",
+    "perm tree [filter:permissions:filter]",
     "perm log [page:integer]",
     "perm user <player:player_name> info",
     "perm user <player:player_name> menu",
-    "perm user <player:player_name> permission check <node:text>",
-    "perm role <role:word> info",
-    "perm role <role:word> menu",
-    "perm track <track:word> info",
+    "perm user <player:player_name> permission check <node:permissions:node>",
+    "perm role <role:permissions:role> info",
+    "perm role <role:permissions:role> menu",
+    "perm track <track:permissions:track> info",
 ];
 
 const EDIT_USAGES: &[&str] = &[
     "perm reload",
-    "perm user <player:player_name> permission set <spec:text>",
-    "perm user <player:player_name> permission settemp <spec:text>",
-    "perm user <player:player_name> permission unset <node:text>",
-    "perm user <player:player_name> parent add <role:word>",
-    "perm user <player:player_name> parent addtemp <role:word> <duration:word>",
-    "perm user <player:player_name> parent remove <role:word>",
-    "perm user <player:player_name> addtemp <role:word> <duration:word>",
-    "perm user <player:player_name> promote <track:word>",
-    "perm user <player:player_name> demote <track:word>",
+    "perm user <player:player_name> permission set <spec:permissions:set_spec>",
+    "perm user <player:player_name> permission settemp <spec:permissions:settemp_spec>",
+    "perm user <player:player_name> permission unset <node:permissions:node>",
+    "perm user <player:player_name> parent add <role:permissions:role_ref>",
+    "perm user <player:player_name> parent addtemp <role:permissions:role_ref> <duration:word>",
+    "perm user <player:player_name> parent remove <role:permissions:role_ref>",
+    "perm user <player:player_name> addtemp <role:permissions:role_ref> <duration:word>",
+    "perm user <player:player_name> promote <track:permissions:track_ref>",
+    "perm user <player:player_name> demote <track:permissions:track_ref>",
     "perm user <player:player_name> meta set <key:word> <value:text>",
     "perm user <player:player_name> meta unset <key:word>",
     "perm user <player:player_name> meta setprefix <value:text>",
@@ -85,26 +87,234 @@ const EDIT_USAGES: &[&str] = &[
     "perm user <player:player_name> meta removeprefix",
     "perm user <player:player_name> meta removesuffix",
     "perm user <player:player_name> clear",
-    "perm role <role:word> create [weight:integer]",
-    "perm role <role:word> delete",
-    "perm role <role:word> setweight <weight:integer>",
-    "perm role <role:word> permission set <spec:text>",
-    "perm role <role:word> permission settemp <spec:text>",
-    "perm role <role:word> permission unset <node:text>",
-    "perm role <role:word> parent add <parent:word>",
-    "perm role <role:word> parent remove <parent:word>",
-    "perm role <role:word> meta set <key:word> <value:text>",
-    "perm role <role:word> meta unset <key:word>",
-    "perm role <role:word> meta setprefix <value:text>",
-    "perm role <role:word> meta setsuffix <value:text>",
-    "perm role <role:word> meta removeprefix",
-    "perm role <role:word> meta removesuffix",
-    "perm track <track:word> create",
-    "perm track <track:word> delete",
-    "perm track <track:word> append <role:word>",
-    "perm track <track:word> insert <role:word> <position:integer>",
-    "perm track <track:word> remove <role:word>",
+    "perm role <role:permissions:role> create [weight:integer]",
+    "perm role <role:permissions:role> delete",
+    "perm role <role:permissions:role> setweight <weight:integer>",
+    "perm role <role:permissions:role> permission set <spec:permissions:set_spec>",
+    "perm role <role:permissions:role> permission settemp <spec:permissions:settemp_spec>",
+    "perm role <role:permissions:role> permission unset <node:permissions:node>",
+    "perm role <role:permissions:role> parent add <parent:permissions:role_ref>",
+    "perm role <role:permissions:role> parent remove <parent:permissions:role_ref>",
+    "perm role <role:permissions:role> meta set <key:word> <value:text>",
+    "perm role <role:permissions:role> meta unset <key:word>",
+    "perm role <role:permissions:role> meta setprefix <value:text>",
+    "perm role <role:permissions:role> meta setsuffix <value:text>",
+    "perm role <role:permissions:role> meta removeprefix",
+    "perm role <role:permissions:role> meta removesuffix",
+    "perm track <track:permissions:track> create",
+    "perm track <track:permissions:track> delete",
+    "perm track <track:permissions:track> append <role:permissions:role_ref>",
+    "perm track <track:permissions:track> insert <role:permissions:role_ref> <position:integer>",
+    "perm track <track:permissions:track> remove <role:permissions:role_ref>",
 ];
+
+/// The SDK passes no host to completion. Only consult local grants when this
+/// mod is the selected handler. A missing sender has no verifiable authority.
+fn can_suggest(state: &mut store::State, sender: &CommandSender, node: &str) -> bool {
+    if !state.dedicated || state.broken.is_some() {
+        return false;
+    }
+    let operator = sender.permission().level() >= 3;
+    if !state.asked {
+        return operator;
+    }
+    if state.user_broken(sender.uuid()).is_some() {
+        return false;
+    }
+    let (config, user) = state.view(sender.uuid());
+    operator || resolve::resolve_bool(&config.roles, Some(user), node, resolve::now()) == Some(true)
+}
+
+pub enum NameArgument {
+    Tree,
+    Role,
+    Track,
+    RoleRef,
+    TrackRef,
+}
+
+impl CommandArgumentType for NameArgument {
+    fn kind(&self) -> CommandArgumentKind {
+        match self {
+            Self::Tree => CommandArgumentKind::Greedy,
+            _ => CommandArgumentKind::Word,
+        }
+    }
+
+    fn parse(&self, input: &str) -> Result<String, CommandArgumentError> {
+        // Creation shares the leading role and track arguments with lookups.
+        Ok(input.to_owned())
+    }
+
+    fn suggest(&self, sender: Option<&CommandSender>, prefix: &str) -> Vec<CommandSuggestion> {
+        let Some(sender) = sender else {
+            return Vec::new();
+        };
+        store::with(|state| {
+            let allowed = match self {
+                Self::Tree => can_suggest(state, sender, VIEW),
+                Self::RoleRef | Self::TrackRef => can_suggest(state, sender, EDIT),
+                Self::Role | Self::Track => {
+                    can_suggest(state, sender, VIEW) || can_suggest(state, sender, EDIT)
+                }
+            };
+            if !allowed {
+                return Vec::new();
+            }
+            let prefix = prefix.to_ascii_lowercase();
+            let names: Vec<&String> = match self {
+                Self::Tree => {
+                    let mut nodes: Vec<_> = state
+                        .seen
+                        .keys()
+                        .map(|(name, _)| name)
+                        .filter(|name| name.to_ascii_lowercase().contains(&prefix))
+                        .collect();
+                    nodes.dedup();
+                    nodes
+                }
+                Self::Role | Self::RoleRef => state
+                    .config
+                    .roles
+                    .keys()
+                    .filter(|name| name.starts_with(&prefix))
+                    .collect(),
+                Self::Track | Self::TrackRef => state
+                    .config
+                    .tracks
+                    .keys()
+                    .filter(|name| name.starts_with(&prefix) && crate::model::valid_name(name))
+                    .collect(),
+            };
+            names.into_iter().map(CommandSuggestion::new).collect()
+        })
+        .unwrap_or_default()
+    }
+}
+
+fn known_node_suggestions(prefix: &str) -> Vec<CommandSuggestion> {
+    let (negated, bare) = match prefix.strip_prefix('-') {
+        Some(rest) => (true, rest),
+        None => (false, prefix),
+    };
+    let mut nodes: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
+    let _ = store::with(|s| {
+        for role in s.config.roles.values() {
+            for g in &role.permissions {
+                nodes.insert(g.node.clone());
+            }
+        }
+    });
+    nodes
+        .into_iter()
+        .filter(|n| n.starts_with(bare))
+        .map(|n| {
+            if negated {
+                CommandSuggestion::new(format!("-{n}"))
+            } else {
+                CommandSuggestion::new(n)
+            }
+        })
+        .collect()
+}
+
+/// Completes permission nodes (including unquoted `*`, `smp.*`, `-smp.*`, `horizon:foo`).
+pub struct NodeArgument;
+
+impl CommandArgumentType for NodeArgument {
+    fn kind(&self) -> CommandArgumentKind {
+        CommandArgumentKind::Greedy
+    }
+
+    fn parse(&self, input: &str) -> Result<String, CommandArgumentError> {
+        Ok(input.to_owned())
+    }
+
+    fn suggest(&self, _: Option<&CommandSender>, prefix: &str) -> Vec<CommandSuggestion> {
+        if prefix.contains(' ') {
+            return Vec::new();
+        }
+        known_node_suggestions(prefix)
+    }
+}
+
+/// Completes `<node> [true|false]` while allowing unquoted wildcards (`*`, `smp.*`, `-smp.*`).
+pub struct SetSpecArgument;
+
+impl CommandArgumentType for SetSpecArgument {
+    fn kind(&self) -> CommandArgumentKind {
+        CommandArgumentKind::Greedy
+    }
+
+    fn parse(&self, input: &str) -> Result<String, CommandArgumentError> {
+        Ok(input.to_owned())
+    }
+
+    fn suggest(&self, _: Option<&CommandSender>, prefix: &str) -> Vec<CommandSuggestion> {
+        let Some(space) = prefix.find(' ') else {
+            return known_node_suggestions(prefix);
+        };
+        let rest_start = space + 1;
+        let rest = &prefix[rest_start..];
+        if rest.contains(' ') {
+            return Vec::new();
+        }
+        ["true", "false"]
+            .into_iter()
+            .filter(|v| v.starts_with(rest))
+            .map(|v| CommandSuggestion::new(v).replacing_from(rest_start))
+            .collect()
+    }
+}
+
+/// Completes `<node> [true|false] <duration>` while allowing unquoted wildcards (`*`, `smp.*`, `-smp.*`).
+pub struct SetTempSpecArgument;
+
+impl CommandArgumentType for SetTempSpecArgument {
+    fn kind(&self) -> CommandArgumentKind {
+        CommandArgumentKind::Greedy
+    }
+
+    fn parse(&self, input: &str) -> Result<String, CommandArgumentError> {
+        Ok(input.to_owned())
+    }
+
+    fn suggest(&self, _: Option<&CommandSender>, prefix: &str) -> Vec<CommandSuggestion> {
+        const DURATIONS: [&str; 5] = ["10m", "1h", "1d", "7d", "30d"];
+        let Some(first_space) = prefix.find(' ') else {
+            return known_node_suggestions(prefix);
+        };
+        let second_start = first_space + 1;
+        let after_first = &prefix[second_start..];
+        let Some(second_space) = after_first.find(' ') else {
+            return ["true", "false"]
+                .into_iter()
+                .chain(DURATIONS)
+                .filter(|v| v.starts_with(after_first))
+                .map(|v| CommandSuggestion::new(v).replacing_from(second_start))
+                .collect();
+        };
+        let third_start = second_start + second_space + 1;
+        let third = &prefix[third_start..];
+        if third.contains(' ') {
+            return Vec::new();
+        }
+        let second_tok = &after_first[..second_space];
+        if second_tok.eq_ignore_ascii_case("true") || second_tok.eq_ignore_ascii_case("false") {
+            DURATIONS
+                .into_iter()
+                .filter(|v| v.starts_with(third))
+                .map(|v| CommandSuggestion::new(v).replacing_from(third_start))
+                .collect()
+        } else {
+            ["true", "false"]
+                .into_iter()
+                .filter(|v| v.starts_with(third))
+                .map(|v| CommandSuggestion::new(v).replacing_from(third_start))
+                .collect()
+        }
+    }
+}
 
 /// The `/perm` usages, each behind its node and, for the built-in handler, the same level (3).
 pub fn usages(commands: &mut Vec<NodeCommand>) {
@@ -132,7 +342,9 @@ fn reads(rest: &[&str]) -> bool {
 /// level, as the engine gates a source with no player.
 pub fn allowed(host: &mut dyn ServerHost, source: &CommandSource, name: &str) -> bool {
     match source {
-        CommandSource::Player { player, .. } => granted(player.permission_bool(host, &bool_node(name))),
+        CommandSource::Player { player, .. } => {
+            granted(player.permission_bool(host, &bool_node(name)))
+        }
         other => other.permission().level() >= 3,
     }
 }
@@ -180,7 +392,9 @@ fn arg_string(inv: &CommandInvocation, name: &str) -> Option<String> {
         .iter()
         .find(|a| a.name == name)
         .and_then(|a| match &a.value {
-            CommandArgumentValue::String(s) => Some(s.clone()),
+            CommandArgumentValue::String(s) | CommandArgumentValue::Custom { value: s, .. } => {
+                Some(s.clone())
+            }
             _ => None,
         })
 }
@@ -313,7 +527,7 @@ pub fn run(host: &mut dyn ServerHost, source: &CommandSource, inv: &CommandInvoc
         return true;
     }
     match rest {
-        [] | ["help"] => reply(host, &message("help", &[])),
+        [] | ["help"] => send_help(host),
         ["info"] => info(host),
         ["roles"] => roles(host),
         ["tracks"] => tracks(host),
@@ -326,6 +540,97 @@ pub fn run(host: &mut dyn ServerHost, source: &CommandSource, inv: &CommandInvoc
         _ => return false,
     }
     true
+}
+
+fn send_help(host: &mut dyn ServerHost) {
+    let mut title_style = TextStyle::default();
+    title_style.color = Some("gold".into());
+    title_style.bold = Some(true);
+    let _ = host
+        .commands()
+        .feedback(Text::literal("Permissions").with_style(title_style));
+    let rows = [
+        (
+            "/perm user <player> info|menu",
+            "/perm user ",
+            false,
+            "inspect or edit a player's roles and nodes",
+        ),
+        (
+            "/perm user <player> parent add|remove <role>",
+            "/perm user ",
+            false,
+            "assign or remove a player's role",
+        ),
+        (
+            "/perm user <player> permission set <node> [true|false]",
+            "/perm user ",
+            false,
+            "grant or negate a player permission node",
+        ),
+        (
+            "/perm user <player> permission settemp <node> [true|false] <duration>",
+            "/perm user ",
+            false,
+            "set a temporary permission node",
+        ),
+        (
+            "/perm role <role> info|menu",
+            "/perm role ",
+            false,
+            "inspect or edit a role's permissions",
+        ),
+        (
+            "/perm track <track> info",
+            "/perm track ",
+            false,
+            "view or edit a promotion track",
+        ),
+        ("/perm roles", "/perm roles", true, "list all roles"),
+        ("/perm tracks", "/perm tracks", true, "list all tracks"),
+        (
+            "/perm tree [filter]",
+            "/perm tree",
+            true,
+            "browse nodes or filter by part of a name",
+        ),
+        ("/perm log [page]", "/perm log", true, "view the audit log"),
+        (
+            "/perm info",
+            "/perm info",
+            true,
+            "show permissions status summary",
+        ),
+        (
+            "/perm reload",
+            "/perm reload",
+            false,
+            "reload permissions configuration",
+        ),
+    ];
+    for (syntax, cmd, run, desc) in rows {
+        let mut cmd_style = TextStyle::default();
+        cmd_style.color = Some("white".into());
+        cmd_style.click = Some(if run {
+            TextClick::RunCommand(cmd.into())
+        } else {
+            TextClick::SuggestCommand(cmd.into())
+        });
+        cmd_style.hover = Some(TextHover::Text(Box::new(Text::literal(if run {
+            "Click to run"
+        } else {
+            "Click to pre-fill"
+        }))));
+        let mut sep_style = TextStyle::default();
+        sep_style.color = Some("dark_gray".into());
+        let mut desc_style = TextStyle::default();
+        desc_style.color = Some("gray".into());
+        let line = Text::literal("  ")
+            .append(Text::literal(syntax).with_style(cmd_style))
+            .append(Text::literal(" — ").with_style(sep_style))
+            .append(Text::literal(desc).with_style(desc_style));
+        let _ = host.commands().feedback(line);
+    }
 }
 
 fn info(host: &mut dyn ServerHost) {
@@ -466,8 +771,9 @@ fn tree(host: &mut dyn ServerHost, filter: String) {
             format!(" ({filter})")
         };
         let mut out = vec![s.messages.get("tree-header", &[("filter", &shown_filter)])];
+        let search = filter.to_ascii_lowercase();
         for ((name, ty), default) in &s.seen {
-            if name.starts_with(&filter) {
+            if name.to_ascii_lowercase().contains(&search) {
                 out.push(s.messages.get(
                     "tree-line",
                     &[
@@ -542,31 +848,46 @@ fn reload(host: &mut dyn ServerHost) {
     }
 }
 
-/// A node as typed: `node`, `-node`, `node true|false`, then a duration for `settemp`.
+/// A node as typed: `node`, `-node`, `node true|false`, and for `settemp` LuckPerms'
+/// `<node> [true|false] <duration>` (also accepting `<node> <duration> [true|false]`).
 fn parse_spec(spec: &str, temporary: bool) -> Result<(String, bool, Option<u64>), Said> {
-    let mut words: Vec<&str> = spec.split_whitespace().collect();
-    let duration = if temporary {
-        let Some(last) = words.pop() else {
-            return Err(said(
-                "bad-usage",
-                &[("usage", "settemp <node> [true|false] <duration>")],
-            ));
-        };
-        Some(
-            resolve::parse_duration(last)
-                .ok_or_else(|| said("bad-duration", &[("duration", last)]))?,
-        )
+    let words: Vec<&str> = spec.split_whitespace().collect();
+    let (written, value, duration) = if temporary {
+        match words.as_slice() {
+            [node, dur] => {
+                let d = resolve::parse_duration(dur)
+                    .ok_or_else(|| said("bad-duration", &[("duration", dur)]))?;
+                (*node, true, Some(d))
+            }
+            [node, second, third] => {
+                if let Some(v) = parse_bool_word(second) {
+                    let d = resolve::parse_duration(third)
+                        .ok_or_else(|| said("bad-duration", &[("duration", third)]))?;
+                    (*node, v, Some(d))
+                } else if let Some(v) = parse_bool_word(third) {
+                    let d = resolve::parse_duration(second)
+                        .ok_or_else(|| said("bad-duration", &[("duration", second)]))?;
+                    (*node, v, Some(d))
+                } else {
+                    return Err(said("bad-value", &[("value", second)]));
+                }
+            }
+            _ => {
+                return Err(said(
+                    "bad-usage",
+                    &[("usage", "settemp <node> [true|false] <duration>")],
+                ));
+            }
+        }
     } else {
-        None
-    };
-    let (written, value) = match words.as_slice() {
-        [node] => (*node, true),
-        [node, v] => match v.to_ascii_lowercase().as_str() {
-            "true" => (*node, true),
-            "false" => (*node, false),
-            _ => return Err(said("bad-value", &[("value", v)])),
-        },
-        _ => return Err(said("bad-usage", &[("usage", "set <node> [true|false]")])),
+        match words.as_slice() {
+            [node] => (*node, true, None),
+            [node, v] => {
+                let val = parse_bool_word(v).ok_or_else(|| said("bad-value", &[("value", v)]))?;
+                (*node, val, None)
+            }
+            _ => return Err(said("bad-usage", &[("usage", "set <node> [true|false]")])),
+        }
     };
     let (node, value) = match written.strip_prefix('-') {
         Some(n) => (n, !value),
@@ -576,6 +897,14 @@ fn parse_spec(spec: &str, temporary: bool) -> Result<(String, bool, Option<u64>)
         return Err(said("bad-node", &[("node", node)]));
     }
     Ok((node.to_owned(), value, duration))
+}
+
+fn parse_bool_word(word: &str) -> Option<bool> {
+    match word.to_ascii_lowercase().as_str() {
+        "true" => Some(true),
+        "false" => Some(false),
+        _ => None,
+    }
 }
 
 /// A value typed for a prefix or a meta value: quotes keep the spaces at its ends.
@@ -754,7 +1083,10 @@ pub fn role_allowed(host: &mut dyn ServerHost, source: &CommandSource, role: &st
         Origin::Player(player, _) => player,
         Origin::Trusted => return true,
         Origin::Untrusted => {
-            reply(host, &message("grant-role-not-held", &[("role", role), ("node", "*")]));
+            reply(
+                host,
+                &message("grant-role-not-held", &[("role", role), ("node", "*")]),
+            );
             return false;
         }
     };
@@ -1336,7 +1668,52 @@ mod tests {
     use super::*;
 
     #[test]
-    fn node_specs_read_as_luckperms_writes_them() {
+    fn completion_respects_view_and_edit_and_searches_seen_nodes() {
+        let _serial = store::SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+        let dir =
+            std::env::temp_dir().join(format!("permissions-completion-{}", std::process::id()));
+        store::load(Box::new(store::FsDisk(dir)), Default::default());
+        let sender = CommandSender::default();
+        let complete = |arg: NameArgument, prefix: &str| {
+            arg.suggest(Some(&sender), prefix)
+                .into_iter()
+                .map(|s| s.text)
+                .collect::<Vec<_>>()
+        };
+        use NameArgument::*;
+        store::with(|state| {
+            state.dedicated = true;
+            state.seen.insert(
+                ("blocklog.lookup".into(), PermissionValueType::Boolean),
+                NodeDefault::Nobody,
+            );
+            state
+                .user(sender.uuid())
+                .permissions
+                .push(Grant::new(VIEW, true, None));
+        });
+        assert!(complete(Role, "").is_empty());
+        store::with(|state| state.asked = true);
+        assert!(Tree.suggest(None, "").is_empty());
+        assert_eq!(complete(Tree, "LOOK"), ["blocklog.lookup"]);
+        assert_eq!(complete(Role, "AD"), ["admin"]);
+        assert_eq!(complete(Track, "st"), ["staff"]);
+        assert!(complete(RoleRef, "").is_empty());
+        assert!(complete(TrackRef, "").is_empty());
+        store::with(|state| {
+            state.user(sender.uuid()).permissions = vec![Grant::new(EDIT, true, None)]
+        });
+        assert!(complete(Tree, "").is_empty());
+        assert_eq!(complete(Role, "he"), ["helper"]);
+        assert_eq!(complete(Track, "st"), ["staff"]);
+        assert_eq!(complete(RoleRef, "he"), ["helper"]);
+        assert_eq!(complete(TrackRef, "st"), ["staff"]);
+        assert_eq!(Role.parse("newrole").unwrap(), "newrole");
+        assert_eq!(Track.parse("newtrack").unwrap(), "newtrack");
+    }
+
+    #[test]
+    fn node_specs_parse_unquoted_wildcards_and_luckperms_settemp_order() {
         assert_eq!(
             parse_spec("smp.eco", false).unwrap(),
             ("smp.eco".into(), true, None)
@@ -1345,6 +1722,11 @@ mod tests {
             parse_spec("smp.eco false", false).unwrap(),
             ("smp.eco".into(), false, None)
         );
+        assert_eq!(parse_spec("*", false).unwrap(), ("*".into(), true, None));
+        assert_eq!(
+            parse_spec("smp.*", false).unwrap(),
+            ("smp.*".into(), true, None)
+        );
         assert_eq!(
             parse_spec("-smp.*", false).unwrap(),
             ("smp.*".into(), false, None)
@@ -1352,6 +1734,18 @@ mod tests {
         assert_eq!(
             parse_spec("* true 1h", true).unwrap(),
             ("*".into(), true, Some(3600))
+        );
+        assert_eq!(
+            parse_spec("smp.* 7d", true).unwrap(),
+            ("smp.*".into(), true, Some(7 * 86_400))
+        );
+        assert_eq!(
+            parse_spec("smp.* false 1h", true).unwrap(),
+            ("smp.*".into(), false, Some(3600))
+        );
+        assert_eq!(
+            parse_spec("smp.* 1h false", true).unwrap(),
+            ("smp.*".into(), false, Some(3600))
         );
         assert_eq!(parse_spec("smp..eco", false).unwrap_err().key, "bad-node");
         assert_eq!(
@@ -1362,6 +1756,27 @@ mod tests {
             parse_spec("smp.eco soon", true).unwrap_err().key,
             "bad-duration"
         );
+        // Custom argument parsers accept unquoted wildcards without quotes.
+        for raw in ["*", "smp.*", "-smp.*", "horizon:foo"] {
+            assert_eq!(NodeArgument.parse(raw).unwrap(), raw);
+            assert_eq!(SetSpecArgument.parse(raw).unwrap(), raw);
+            assert_eq!(SetTempSpecArgument.parse(raw).unwrap(), raw);
+        }
+        // Tab completion for set_spec and settemp_spec offers booleans and durations with replace_start.
+        let set_sugg = SetSpecArgument.suggest(None, "smp.* f");
+        assert_eq!(set_sugg.len(), 1);
+        assert_eq!(set_sugg[0].text, "false");
+        assert_eq!(set_sugg[0].replace_start, Some(6));
+
+        let temp_sugg = SetTempSpecArgument.suggest(None, "smp.* true 1");
+        assert_eq!(
+            temp_sugg
+                .iter()
+                .map(|s| s.text.as_str())
+                .collect::<Vec<_>>(),
+            vec!["10m", "1h", "1d"]
+        );
+        assert!(temp_sugg.iter().all(|s| s.replace_start == Some(11)));
     }
 
     #[test]
@@ -1401,7 +1816,10 @@ mod tests {
             prefix: Some("[VIP] ".into()),
             ..User::default()
         };
-        assert!(typed_cleared(&user).is_empty(), "a prefix needs only the rank");
+        assert!(
+            typed_cleared(&user).is_empty(),
+            "a prefix needs only the rank"
+        );
         user.meta.insert(
             "punishments.max-ban".into(),
             crate::model::MetaValue::Integer(3600),

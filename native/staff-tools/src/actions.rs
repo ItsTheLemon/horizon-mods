@@ -468,6 +468,16 @@ pub fn private_message(command: &str) -> Option<(&str, &str)> {
     Some((to, text.trim_start()))
 }
 
+/// The longest proximity message, in characters: the SMP cuts `/pc` there.
+const PROXIMITY_MAX: usize = 256;
+
+/// The text of the SMP's proximity chat command (`/pc <message>`), cut as the SMP cuts it.
+pub fn proximity_message(command: &str) -> Option<String> {
+    let (root, text) = command.split_once(' ')?;
+    let text = text.trim();
+    (root == "pc" && !text.is_empty()).then(|| text.chars().take(PROXIMITY_MAX).collect())
+}
+
 /// Whether the server runs `purge` under this root: a mod's own command, with such a usage.
 fn has_purge(host: &mut dyn ServerHost, root: &str) -> bool {
     host.commands().command_info(root).is_some_and(|info| {
@@ -484,33 +494,50 @@ pub fn purge(host: &mut dyn ServerHost, actor: &Actor, target: u128, name: &str)
     if actor.uuid != Some(target) && !actor.may_act_on(host, target) {
         return actor.answer(host, "rank", &[("player", name)]);
     }
-    let outcome = state::with(
-        |s| -> Result<(usize, Vec<crate::invrestore::PendingRestore>), String> {
-            let own_actions = actor.uuid != Some(target);
-            let mut removed = s.log.purge(target, own_actions)? + s.reports.purge(target)?;
-            if let Ok(last) = &mut s.last {
-                removed += last.purge(target)?;
-            }
-            removed += s.deaths.purge(target)?;
-            let mut cancelled = Vec::new();
-            let mut i = 0;
-            while i < s.invrestore_pending.len() {
-                if s.invrestore_pending[i].target == target {
-                    cancelled.push(s.invrestore_pending.remove(i));
-                } else {
-                    i += 1;
-                }
-            }
-            Ok((removed, cancelled))
-        },
-    );
-    match outcome {
-        Some(Ok((count, cancelled))) => {
-            crate::invrestore::notify_purged(host, cancelled);
-            let args = [("count", &*count.to_string()), ("player", name)];
-            actor.answer(host, "purge-own", &args);
+    let outcome = state::with(|s| {
+        let own_actions = actor.uuid != Some(target);
+        let mut removed = 0usize;
+        let mut errors = Vec::new();
+        let mut run = |res: Result<usize, String>| match res {
+            Ok(n) => removed += n,
+            Err(e) => errors.push(e),
+        };
+        run(s.log.purge(target, own_actions));
+        run(s.reports.purge(target));
+        run(s.whispers.purge(target, name));
+        if let Ok(last) = &mut s.last {
+            run(last.purge(target));
         }
-        Some(Err(e)) => actor.answer(host, "purge-failed", &[("error", &e)]),
+        run(s.deaths.purge(target));
+        let mut cancelled = Vec::new();
+        let mut i = 0;
+        while i < s.invrestore_pending.len() {
+            if s.invrestore_pending[i].target == target {
+                cancelled.push(s.invrestore_pending.remove(i));
+            } else {
+                i += 1;
+            }
+        }
+        (
+            if errors.is_empty() {
+                Ok(removed)
+            } else {
+                Err(errors.join("; "))
+            },
+            cancelled,
+        )
+    });
+    match outcome {
+        Some((result, cancelled)) => {
+            crate::invrestore::notify_purged(host, cancelled);
+            match result {
+                Ok(count) => {
+                    let args = [("count", &*count.to_string()), ("player", name)];
+                    actor.answer(host, "purge-own", &args);
+                }
+                Err(e) => actor.answer(host, "purge-failed", &[("error", &e)]),
+            }
+        }
         None => return,
     }
     // After the purge, so who purged whom stays on record.
@@ -551,5 +578,17 @@ mod tests {
         );
         assert_eq!(private_message("tell Bob"), None);
         assert_eq!(private_message("me waves at Bob"), None);
+    }
+
+    #[test]
+    fn proximity_messages_are_pc_with_a_text() {
+        assert_eq!(proximity_message("pc  hello "), Some("hello".into()));
+        assert_eq!(proximity_message("pc"), None);
+        assert_eq!(proximity_message("pc   "), None);
+        assert_eq!(proximity_message("pcx hello"), None);
+        assert_eq!(
+            proximity_message(&format!("pc {}", "a".repeat(300))),
+            Some("a".repeat(256))
+        );
     }
 }

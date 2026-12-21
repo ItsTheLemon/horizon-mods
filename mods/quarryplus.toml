@@ -39,6 +39,70 @@ categories = ["technology", "game-mechanics"]
 tags = ["port", "quarry", "mining", "machines"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "8876879e9bb649f69c235ccd4cb1c27d4ad5130bc2b605b18d4338c4093620f1"
+changelog = """Advanced Pump fluid-cell fidelity: PumpReplace/pump_replace rule (getStateForReplace) with flowing-water family via fluid_in_tag minecraft:water; AP2 picks up waterlogged slab for 1000 mB leaving waterlogged=false, AP3 flowing cell leaves placeholder for free; 128 tests, 0 warnings; hosted runs 50596295792/50598043243 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 and SELFTEST=AP2 EXIT:1 (tank 1000 expected 0). Package built twice byte-identical (125,626 B, sha256 8876879e9bb649f69c235ccd4cb1c27d4ad5130bc2b605b18d4338c4093620f1), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "9b5cf8960bae52a740c159a1d43d4a13586aaed7844bd14e2dc999d4e0969724"
+changelog = """Advanced Pump: fluid-tank block entity with 512,000 mB tank (512 buckets corrected from brief), AdvPumpTarget per-layer source BFS, 1024 FE / 125 FE per source, delete-switch + frame/searchDownward command; 127 tests, 0 warnings; hosted runs 50589440144/50591480929 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (Phase AP sealed 3x3 pocket drained: 124/1024 FE tank 9000 mB/512000 mB, nine cells air; delete-switch 924/1024 FE tank 0) and SELFTEST=AP EXIT:1. Package built twice byte-identical (124,965 B, sha256 9b5cf8960bae52a740c159a1d43d4a13586aaed7844bd14e2dc999d4e0969724), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "a8bb88ed336fd6a23da6963b7832959c219701198f32f13b94ac8c1f283cd2f8"
+changelog = """Advanced Quarry: 50,000 FE buffer, 30 FE break base (stone 45), whole column per target y-1 to DigMinY, 1.25 FE/Y search, 125 FE/fluid, North/ChunkByChunk orders, WorkConfig saved/read, /quarryplus floor + info/energy/area; 116 tests, 0 warnings; hosted run 50578715166 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (0/50000 FE -> /energy 500 -> 287/50000 FE, mined 1 of 1, cobblestone x2, column air, below floor stone; recipe crafted) and SELFTEST EXIT:1. Upstream defect fixed: search energy double cast to long charged (1 FE/Y) replaced with floor(1.25*y). Package built twice byte-identical (113,582 B, sha256 a8bb88ed336fd6a23da6963b7832959c219701198f32f13b94ac8c1f283cd2f8), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "d5d925784037329667efd08ade0c71eed44d3eae9f006dae1bce6eda84d4300c"
+changelog = """Chunk marker + quarry chunk ticket: chunk marker block entity with bounds, quarry chunk-loader ticketing while working; 106 tests, 0 warnings; hosted run 50567324238 SHOT_GATE=PASS frames=15, default e2e PASS EXIT:0 and inversions AD 50569218434 / AE 50571004875 EXIT:1 (mined 0 of 400 vs 0 of 64; finished quarry chunk tickets none). Package built twice byte-identical (102,323 B, sha256 d5d925784037329667efd08ade0c71eed44d3eae9f006dae1bce6eda84d4300c), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "1acb8f63b0e6d7b83e45d7a231e5bce51f2238992c0179ae9bfaf76cafb5cc49"
+changelog = """Flexible marker variant: block entity range/direction data, /quarryplus flexible readout, movement and direction semantics, quarry adoption of mined totals; 100 tests, 0 warnings; hosted run 50545359939 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (direction west minX 410..420, move west->409, north turn->minZ -6, quarry mined 0 of 400) and inversions 50548644741/50551099389 EXIT:1. Package built twice byte-identical (92,969 B, sha256 1acb8f63b0e6d7b83e45d7a231e5bce51f2238992c0179ae9bfaf76cafb5cc49), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-19"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "2097ab1538fe177eebee0907ed1fcc0d372c9a1c7762aeba677e3d9812e3fb00"
+changelog = """Pump edge double charge fixed: PumpPlan::new(chain, edge_candidates) dedupes and drops chain-overlapping edges; cost=(chain+kept edges)x125 pure rule no world write; 93 tests. In game phase J reads 750/10000 FE pump 1 cells with corner edge dammed, phase Y reads 750/10000 FE pump 2 cells tank 2000 mB minecraft:water; default PASS + EXIT:0, inverted SELFTEST EXIT:1 and Y inversion run 50476340120 EXIT:1 naming pump charged 750 FE vs expected pre-fix double charge 625. Red 50472155528 2 E0599 PumpPlan::new EXIT:101; green 50473351828: 93 passed, clippy 0 warnings, package x2 byte-identical 85,038 B sha256 2097ab15b2c3930c0c1fb53ecb199dab5a3bdb64dd2c02fde43f60e91dc3b03a, check/fits EXIT:0; 6 frames read-open."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-17"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "990850198891253d895f834aacb815b5ce2f8cb4116000681070922bc7a453e0"
+changelog = """QuarryPlus 0.2.15 chest-minecart sweep @7ec3f5b LGPL-3.0 rank1 dispatch0 OURS-on-main Update main0.2.9 (0.2.14+0.2.13+0.2.12+0.2.11+0.2.10 on PR #2684): jar re-derived sha1 52ab6b6e upstream 21.1.165 QuarryEntity.java:564-573 config removeMinecartWithChest default true; pin surfaces entities_in + minecart/MinecartKind::Chest + ENTITY_ITEMS ResourceHandler read/extract + transaction + discard all present no blocked. TDD red hosted run 50057149567 unit EXIT:101 22 missing-API errors e2e job green unchanged; green hosted run 50084882914 ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404 GitHub workflow on Sengi-managed runner fmt0 75 tests clippy0 e2e default PASS EXIT:0 Phase P sweep target stores cart 3 diamonds removes it non-sweep keeps /quarryplus minecart off keeps on sweeps filter voids diamonds keeps cobblestone still removes cart inverted SELFTEST FAIL EXIT:1. CI: backend=github (ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404 run=50084882914 GitHub Actions workflow on Sengi-managed runner); single backend: no other backend ran. Visual: headless (e2e --headless no frames offscreen craft probe asserts slots not pixels), no frames, no visual claim. Package 67,577 B sha 990850198891253d895f834aacb815b5ce2f8cb4116000681070922bc7a453e0 x2 byte-identical deployed check/fits0 verify-sdk1/1; gates slice strict0 e2e24/24 strict skills notes vision ci brief all0. Next quarry own block state gap6 working carried never set facing stays north machines; in-game read working=true ctl block while fed quarry mines false when finished SELFTEST=1 flip EXIT:1; gate first whether block entity may write own block state from block_entity_tick at pin and upstream working transitions."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-16"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "6e4958cdb11359e18e7ef5781fcfbb9eeef518ebfe31fac5407a60e5fa85ebe3"
+changelog = """QuarryPlus 0.2.9 pump module @7ec3f5b rank0 dispatch0 OURS-on-main Update hosted run49804527786 SUCCESS route github (Circle dispatch401 suspended recorded; RED49792039500 E0425 pump_chain E0422 PumpPlan E0433 Tank E0609 pumped): gate notes-tail Modules gap3/4 pump fluid first verbatim licence0 dispatch0 manifest at pin no recut main only0.2.1 no open MR 0.2.9 unused repo resolves green0.2.8 run49555001412 baseline adopted. Landed upstream v21.1.165 QuarryEntity.removeFluid /quarryplus pump <enabled> <pos> module flag fluid targets drain connected chain N/S/W/E/UP XZ-bounded no DOWN 125 FE per cell fluid frame edges dammed quarryplus:frame[damming=true] 125 each source fluids fill registered 16-bucket tank info pump N cells tank only when on pure rules pump_chain pump_edges PumpPlan::cost pump Tank/fill_tank runtime 6 new tests deviations all-or-nothing FE upstream force-charges negative 1024-cell cap bounded one-fluid tank no ejection root cause stale adoption frame /area /link fixed chain XZ bound. Evidence fmt/test/clippy EXIT0 49 passed (41+8) package x2 identical CHECK0 FITS0 e2e PASS EXIT0 Phase J 625/10000 FE pump 2 cells tank 2000 mB minecraft:water edge81,99,0 quarryplus:frame SELFTEST=1 FAIL naming observed count EXIT1 control FAIL EXIT1 craft probe PASS EXIT0. Package55876B 6e4958cd x2 cmp clean deployed root 0.2.9. Gates slice strict checked1 problems0 e2e14/14 strict skills strict PASS. Cleanup target tmp clones temp package removed. Next bedrock module. Report var/migration/slice-quarryplus-topup.md."""
+
+[[versions]]
 version = "0.2.8"
 published = "2026-12-15"
 game = "26.3"

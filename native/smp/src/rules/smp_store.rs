@@ -246,8 +246,15 @@ impl Audit {
     }
     /// Appends one line; the change it records waits for it.
     pub fn append(&mut self, entry: &serde_json::Value) -> Result<(), String> {
-        let mut line = entry.to_string();
-        line.push('\n');
+        self.append_batch(std::slice::from_ref(entry))
+    }
+
+    pub(crate) fn append_batch(&mut self, entries: &[serde_json::Value]) -> Result<(), String> {
+        let mut line = String::new();
+        for entry in entries {
+            line.push_str(&entry.to_string());
+            line.push('\n');
+        }
         let path = &self.path;
         if self.file.is_none() {
             if let Some(dir) = path.parent() {
@@ -261,8 +268,18 @@ impl Audit {
             self.file = Some(file);
         }
         let file = self.file.as_mut().expect("opened above");
-        file.write_all(line.as_bytes())
-            .map_err(|e| format!("{}: {e}", path.display()))?;
+        // The state lock serializes writers. Undo even complete lines of a short
+        // batch before the ledger can read events for an aborted settlement.
+        let start = file
+            .metadata()
+            .map_err(|e| format!("{}: {e}", path.display()))?
+            .len();
+        if let Err(error) = file.write_all(line.as_bytes()) {
+            file.set_len(start).map_err(|rollback| {
+                format!("{}: {error}; rollback failed: {rollback}", path.display())
+            })?;
+            return Err(format!("{}: {error}", path.display()));
+        }
         self.unsynced = true;
         Ok(())
     }

@@ -31,6 +31,31 @@ categories = ["technology"]
 tags = ["port"]
 
 [[versions]]
+version = "0.5.12"
+published = "2026-12-20"
+game = "26.3"
+file = "regions_unexplored.hmod"
+sha256 = "880ec70cc301c261ee633ea529c588e7ffaaaf5ad6e2148296cfaba03703a58e"
+changelog = """State-audit gaps 57 -> 0: 55 two-block plants use minecraft:tall_grass half=lower/upper, apple_oak_leaves declares age=0..4, blue_crystalite uses amethyst_cluster six-way facing; audit_states 0 gaps, 67 python tests; hosted run 50566369037 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (oak_shrub half bind, find-block count 1, apple age and blue facing) and SELFTEST EXIT:1. Package built twice byte-identical (4,685,551 B, sha256 880ec70cc301c261ee633ea529c588e7ffaaaf5ad6e2148296cfaba03703a58e), check EXIT:0, fits EXIT:2 content-only, verify 1/1; PNGs deleted."""
+
+[[versions]]
+version = "0.5.11"
+published = "2026-12-20"
+game = "26.3"
+file = "regions_unexplored.hmod"
+sha256 = "496ea9be956673c4a3bbf6c3e5ec7f768f43b783824558c6636589c63d657183"
+changelog = """Blockstate state audit and salmonberry renders: added audit_states.py/test suite, fixed salmonberry_bush age=0..3 declaration so patch_salmonberry_bush renders; 66 python tests; hosted run 50551356004 default e2e PASS EXIT:0 (setblock [age=3] accepted, find-block count 2, cross bush frames) and SELFTEST EXIT:1 (no diamond_block). Package built twice byte-identical (4,685,214 B, sha256 496ea9be956673c4a3bbf6c3e5ec7f768f43b783824558c6636589c63d657183), check/fits EXIT:2 content-only, verify 1/1; 2 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.5.10"
+published = "2026-12-16"
+game = "26.3"
+file = "regions_unexplored.hmod"
+sha256 = "0d0d75da774d523c92dd0aae0bd9b83cf670e172d675cd2d819d220a786fc125"
+changelog = """RegionsUnexplored 0.5.10 moss_patch_with_water proven + advancement shape upgrade @7ec3f5b rank0 dispatch0 OURS-on-main Update hosted run49799381845 SUCCESS manual template fallback (gh-slice prepare fails no Cargo.toml no content/ copy list; Circle route failed no workflow appeared GH override; test branch): gate notes-tail scoped family moss_patch_with_water pin decoders feature_catalog248 feature_graph582 vegetation63 licence0 dispatch0. Pin-delta fixed product 26.3 refuses display.background on non-root advancements skipped 14 carried files upgrade_shapes.py drops from non-roots 2 new tests red first 14 converted checks green. Harness determinism petal flake reproduced hosted mid-air waterlogged multiface popped spilled water dirt support layer fixed. Evidence default green minecraft:moss_block -> Successfully filled 581 blocks PASS EXIT0 SELFTEST red waterlogged_vegetation_patch_moss placed no diamond_block EXIT1 CONTROL red unmodded refuses id EXIT1 ladder47 tests check0 fits2. Version0.5.10 unused quoted delivered4688872B 0d0d75da 8989entries x2 byte-identical version inside check0. Gates e2e15ok strict0 slice strict0 skills strict PASS verify1of1 no Rust crate n/a 0 warnings no screenshot calls no visual claim. Next disk_gravel third disk evidence-only or pin re-check 171 blocked(no-feature-type-registrar). Report var/migration/slice-regions_unexplored-topup.md."""
+
+[[versions]]
 version = "0.5.9"
 published = "2026-11-18"
 game = "26.3"

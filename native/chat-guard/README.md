@@ -28,7 +28,7 @@ It is on as soon as it is installed. `config/chat_guard.toml` changes or turns o
 | Zalgo, direction overrides, private-use characters | chat and signs (stripped), message commands (refused) | |
 | Newcomers | chat and message commands for 3 s; any address for 60 s | refused |
 
-The message commands are `/msg`, `/tell`, `/w`, `/me`, `/say`, `/teammsg` and `/tm` (`commands.messages` changes the
+The message commands are `/msg`, `/tell`, `/w`, `/me`, `/say`, `/teammsg`, `/tm` and the SMP's proximity chat `/pc` (`commands.messages` changes the
 list). Whoever holds `chat-guard.bypass` skips every check but the words (see Permissions).
 
 ## Hits
@@ -56,7 +56,7 @@ punishments mod.
 
 - `/slowmode <seconds>` (0: off), `/chatlock` (locks or opens chat), `/clearchat`, `/chatguard reload`: each behind
   its own node (below).
-- Everyone: `/ignore <player>` (`/ignore` alone lists them), `/unignore <player>`.
+- Everyone: `/chatguard` or `/chatguard help` shows available commands. Use `/ignore <player>`, `/unignore <player>`, and `/ignore` or `/chatguard ignores` to list ignored players.
 
 An ignored player's chat, `/say` and `/me` are not sent to who ignores them, and their `/msg` to them is refused.
 Slow mode counts from a player's last message, also one sent before it was turned on. Slow mode and the lock are not

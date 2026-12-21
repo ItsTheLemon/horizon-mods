@@ -134,9 +134,36 @@ mod tests {
         assert!(with("nick Steve Sunny", Grants::NONE.with(May::NickOthers)));
         let homes = Grants::NONE.with(May::AdminHomes);
         assert!(with("smpadmin homes Steve", homes));
+        assert!(with("smpadmin teamhomes Reds", homes));
+        assert!(!with(
+            "smpadmin teamhomes Reds",
+            Grants::NONE.with(May::AdminClaims)
+        ));
         assert!(!with("smpadmin claims Steve", homes));
         assert!(!with("ledger", homes) && !with("smp off", homes));
         assert!(with("smp off", Grants::NONE.with(May::Switch)));
+    }
+
+    #[test]
+    fn team_commands_are_everyones_but_the_spy_and_admin_ones_ask_their_nodes() {
+        for line in [
+            "team create Reds",
+            "team home base",
+            "tc hello",
+            "claim trust-team true",
+        ] {
+            assert!(with(line, Grants::NONE), "{line}");
+        }
+        assert!(!with("teamspy", Grants::NONE));
+        assert!(with("teamspy", Grants::NONE.with(May::TeamSpy)));
+        let admin = Grants::NONE.with(May::AdminTeams);
+        assert!(with("smpadmin team Reds disband", admin));
+        assert!(with("smpadmin team Reds transfer Steve", admin));
+        assert!(!with(
+            "smpadmin team Reds disband",
+            Grants::NONE.with(May::AdminClaims)
+        ));
+        assert!(!with("smpadmin claims Steve", admin));
     }
 
     #[test]
@@ -216,6 +243,61 @@ mod tests {
             }
         }
 
+        assert!(usages.iter().all(|u| !u.contains("item:word")));
+        assert!(usages.iter().all(|u| !u.contains("player:word")));
+        assert!(usages.iter().all(|u| !u.contains("part:word")));
+        for side in ["buy", "sell"] {
+            for item in ["<item:item>", "hand"] {
+                let usage = format!("order {side} {item} <count:integer> <price:integer>");
+                assert!(usages.contains(&usage.as_str()), "{usage}");
+            }
+        }
+        for part in std::iter::once("all").chain(crate::smp_switch::Part::ALL.map(|p| p.name())) {
+            let on = format!("smp on {part}");
+            let off = format!("smp off {part} [reason:text]");
+            assert!(usages.contains(&on.as_str()), "{on}");
+            assert!(usages.contains(&off.as_str()), "{off}");
+        }
+        for help in [
+            "balance help",
+            "bal help",
+            "pay help",
+            "baltop help",
+            "worth help",
+            "sell help",
+            "buy help",
+            "shop help",
+            "market help",
+            "orders help",
+            "order help",
+            "trade help",
+            "coinflip help",
+            "lottery help",
+            "casino help",
+            "home help",
+            "sethome help",
+            "delhome help",
+            "warp help",
+            "setwarp help",
+            "delwarp help",
+            "tpa help",
+            "tpahere help",
+            "claim help",
+            "trust help",
+            "untrust help",
+            "sidebar help",
+            "nick help",
+            "realname help",
+            "ah help",
+            "eco help",
+            "money help",
+            "ledger help",
+            "smp help",
+            "smpadmin help",
+            "pingsound help",
+        ] {
+            assert!(usages.contains(&help), "missing `{help}`");
+        }
         assert!(usages.contains(&"nick <name:word>"));
         assert!(usages.contains(&"nick <player:player_name> <nick:word>"));
     }
