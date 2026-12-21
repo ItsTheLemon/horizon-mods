@@ -656,3 +656,14 @@ server is the owners' decision.
 - Claims: `/claims` and `/smpadmin claims <player>` now list one line per area (`x 0 to 31, z 0 to 15 (2 chunks)`)
   under a heading per dimension (`Overworld:`, `The Nether:`), so each fits on a chat line instead of wrapping. No
   mod API change.
+
+## Remote monster spawning
+
+Enable the Cargo feature `loader-spawning` only in server kits with both
+`TicketFootprint::Compact3x3` and remote monster spawning support. Leave it
+off with the pinned 26.3 SDK. Default builds keep the nine ordinary tickets.
+
+A running loader requests a single compact ticket at its center. The engine
+can spawn up to 12 hostile mobs while players are away. Nearby players take
+over spawning, and cage spawners still require a player. All nine chunks
+remain subject to claim checks and proportional billing.

@@ -192,10 +192,15 @@ impl Site {
         let Some(world) = game.h.level(&self.dimension) else {
             return false;
         };
-        // One operation per loader, keyed by chunk too. Roll back a partial
-        // acquisition so an unavailable corner cannot leave free tickets.
+        // The compact controller expands the center to the full 3×3. Claims
+        // and billing still inspect every chunk, even in compact mode.
+        #[cfg(feature = "loader-spawning")]
+        let positions = [self.chunk()];
+        #[cfg(not(feature = "loader-spawning"))]
+        let positions = self.area();
+        let spawning = cfg!(feature = "loader-spawning");
         let mut acquired = Vec::new();
-        for pos in self.area() {
+        for pos in positions {
             let Some(chunk) = world.chunk_ref(&*game.h, pos) else {
                 if hold {
                     break;
@@ -203,7 +208,7 @@ impl Site {
                 continue;
             };
             let changed =
-                chunk.set_transient_forced(game.h, controller, u128::from(id), hold, false);
+                chunk.set_transient_forced(game.h, controller, u128::from(id), hold, spawning);
             if hold {
                 if !changed {
                     break;
@@ -211,9 +216,9 @@ impl Site {
                 acquired.push(chunk);
             }
         }
-        if hold && acquired.len() != 9 {
+        if hold && acquired.len() != positions.len() {
             for chunk in acquired {
-                chunk.set_transient_forced(game.h, controller, u128::from(id), false, false);
+                chunk.set_transient_forced(game.h, controller, u128::from(id), false, spawning);
             }
             return false;
         }

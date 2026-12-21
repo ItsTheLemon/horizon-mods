@@ -1,6 +1,6 @@
 [package]
 name = "horizon-mod-smp"
-version = "0.41.1"
+version = "0.41.2"
 edition = "2024"
 license = "MIT"
 publish = false
@@ -22,6 +22,8 @@ log = "0.4"
 # Build against an engine with the anti-dupe ledger's mod API (Season 3 line, `horizon-antidupe`): auction-house
 # listings keep each stack's identity and quarantined stacks can't be listed. Turn it on in the server kit.
 ledger = []
+# Requires a server kit with compact tickets and remote monster spawning.
+loader-spawning = []
 
 [dev-dependencies]
 horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api", features = ["testing"] }

@@ -133,6 +133,8 @@ fn summary(
         &[
             (location(&unit.site), "gray"),
             (coverage(&unit.site), "aqua"),
+            #[cfg(feature = "loader-spawning")]
+            ("Up to 12 hostile mobs while away.".into(), "white"),
             (
                 "Billed per chunk not already ticking (free at 0/9).".into(),
                 "white",
@@ -309,6 +311,11 @@ pub(in crate::glue) fn offer(
                     ),
                     "gold",
                 ),
+                #[cfg(feature = "loader-spawning")]
+                ("Up to 12 hostile mobs while away.".into(), "white"),
+                #[cfg(feature = "loader-spawning")]
+                ("Cage spawners still need a player.".into(), "gray"),
+                #[cfg(not(feature = "loader-spawning"))]
                 ("Mob spawning needs a player.".into(), "gray"),
                 (format!("Balance: {}", e.money(funds)), "gray"),
                 if !editable {
