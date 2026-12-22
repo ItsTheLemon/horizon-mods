@@ -3331,6 +3331,14 @@ pub(crate) fn attack(
     }
 }
 
+#[cfg(test)]
+pub(crate) fn interacted(uuid: u128) -> bool {
+    INTERACTIONS
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .contains(&uuid)
+}
+
 pub(crate) fn interaction(uuid: u128) {
     INTERACTIONS
         .lock()
@@ -3359,6 +3367,9 @@ pub(crate) fn sign_reply(game: &Game<'_>, uuid: u128, body: &[u8]) -> bool {
         smp.sync_region_work();
         BUSY.store(true, std::sync::atomic::Ordering::Relaxed);
     }
+    // Only an answered prompt is something the player did: a client can send
+    // sign updates nobody asked for.
+    interaction(uuid);
     true
 }
 

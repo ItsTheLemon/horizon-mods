@@ -3401,3 +3401,22 @@ fn dump_bazaar_menus_snapshot() {
         std::fs::write(path, serde_json::to_vec_pretty(&dump).unwrap()).unwrap();
     }
 }
+
+#[test]
+fn a_rejected_sign_update_is_not_activity() {
+    let _serial = STATE_TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    let mut host = MenuHost::default();
+    let who = 0x51_6e;
+    let id = Identifier::parse("minecraft:sign_update").unwrap();
+    let packet = mod_api::ClientPacket::new(id, None);
+    let mut body = b"not a sign we showed".to_vec();
+    let mut event = mod_api::ServerboundPacketBodyEvent {
+        player: who,
+        packet: &packet,
+        body: &mut body,
+        cancelled: false,
+    };
+    let flow = crate::Mod.serverbound_packet_body(&mut host, &mut event);
+    assert!(!matches!(flow, mod_api::Flow::Cancel));
+    assert!(!interacted(who));
+}
