@@ -3179,7 +3179,7 @@ mod tests {
         // /worth gem_crate displays clean Linked metadata line.
         let (e, _, me, dir) = setup_with("worth-rev", fixed());
         let mut b = bag(&[], 0);
-        let out = m.worth(&e, &me, &mut b, &["diamond_block"]);
+        let out = m.worth(&e, &me, &mut b, &["test:gem_crate"]);
         let text: Vec<String> = out
             .into_iter()
             .filter_map(|line| match line {
@@ -3196,16 +3196,16 @@ mod tests {
     }
 
     #[test]
-    fn smoker_history_and_live_prices_use_salvage_and_the_best_visible_orders() {
+    fn smithy_history_and_live_prices_use_salvage_and_the_best_visible_orders() {
         let mut config = option_b_config();
         config.orders.enabled = true;
-        let item = "minecraft:smoker";
+        let item = "test:smithy";
         config
             .items
             .insert(item.into(), Price { buy: 45, sell: 45 });
         config
             .items
-            .insert("minecraft:oak_log".into(), Price { buy: 7, sell: 7 });
+            .insert("test:timber".into(), Price { buy: 7, sell: 7 });
         let (mut e, _, _, dir) = setup("chart");
         let mut market = Market::new(config, &option_b_recipes());
         let start = 1_800_000_000_000;
@@ -3213,7 +3213,7 @@ mod tests {
         market.tick_with_orders(start, Some(&e));
         assert_eq!(
             market.unit_prices(Some(&e), 4, item, 0),
-            Price { buy: 52, sell: 20 }
+            Price { buy: 52, sell: 15 }
         );
         market.tick_with_orders(start + MINUTE_MS, Some(&e));
         let order = |id, price| serde_json::json!({"id":id,"item":item,"owner":crate::smp_store::uuid_string(2),"unit_price":price,"remaining_qty":10,"total_qty":10,"expires_ms":start+3600000});
@@ -3229,7 +3229,7 @@ mod tests {
         );
         assert_eq!(
             market.unit_prices(Some(&e), 2, item, 0),
-            Price { buy: 52, sell: 20 }
+            Price { buy: 52, sell: 15 }
         );
         market.tick_with_orders(start + 2 * MINUTE_MS, Some(&e));
         let history = market.history(item, Span::Minute);
@@ -3241,7 +3241,7 @@ mod tests {
             .collect();
         assert_eq!(
             closes,
-            [Price { buy: 52, sell: 20 }, Price { buy: 48, sell: 39 }]
+            [Price { buy: 52, sell: 15 }, Price { buy: 48, sell: 39 }]
         );
         fs::remove_dir_all(dir).ok();
     }
@@ -3311,7 +3311,7 @@ mod tests {
         // /worth smithy displays clean Salvage metadata line.
         let (e, _, me, dir) = setup_with("worth-salv", fixed());
         let mut b = bag(&[], 0);
-        let out = m.worth(&e, &me, &mut b, &["smoker"]);
+        let out = m.worth(&e, &me, &mut b, &["test:smithy"]);
         let text: Vec<String> = out
             .into_iter()
             .filter_map(|line| match line {
