@@ -24,14 +24,17 @@ struct Checkpoint {
     tail: Vec<u8>,
 }
 
+/// A finished replay, and whether its checkpoint differs from the saved one.
+type Replayed = (Checkpoint, bool);
+
 #[derive(Default)]
 pub(super) struct Popular {
     dir: PathBuf,
     data: Checkpoint,
     hour: Option<i64>,
-    /// The replay under way. It reads and writes files, so it runs on its own
-    /// thread and the SMP's lock is never held for it.
-    job: Option<JoinHandle<Checkpoint>>,
+    /// The replay under way. It reads the audit on its own thread, so the
+    /// SMP's lock is never held for that. The thread writes nothing.
+    job: Option<JoinHandle<Replayed>>,
     /// Counts the replays taken in, so menus know when to count again.
     pub(super) generation: u64,
 }
@@ -95,9 +98,12 @@ impl Popular {
 
     fn take_in(&mut self) {
         match self.job.take().map(JoinHandle::join) {
-            Some(Ok(data)) => {
+            Some(Ok((data, changed))) => {
                 self.data = data;
                 self.generation += 1;
+                if changed && let Err(err) = save_json(&self.dir.join("popular.json"), &self.data) {
+                    log::warn!("[smp] Popular checkpoint: {err}");
+                }
             }
             Some(Err(_)) => log::warn!("[smp] Popular audit: the replay stopped"),
             None => {}
@@ -110,12 +116,12 @@ impl Popular {
     }
 }
 
-fn start(dir: &Path, data: Checkpoint, now: Option<i64>) -> JoinHandle<Checkpoint> {
+fn start(dir: &Path, data: Checkpoint, now: Option<i64>) -> JoinHandle<Replayed> {
     let dir = dir.to_owned();
     std::thread::spawn(move || update(&dir, data, now))
 }
 
-fn update(dir: &Path, mut data: Checkpoint, now: Option<i64>) -> Checkpoint {
+fn update(dir: &Path, mut data: Checkpoint, now: Option<i64>) -> Replayed {
     let before = (data.offset, data.tail.clone());
     let latest = match data.replay(&dir.join("audit.log"), MAX_READ) {
         Ok(latest) => latest,
@@ -126,7 +132,7 @@ fn update(dir: &Path, mut data: Checkpoint, now: Option<i64>) -> Checkpoint {
         }
         Err(err) => {
             log::warn!("[smp] Popular audit: {err}");
-            return data;
+            return (data, false);
         }
     };
     let mut changed = data.offset != before.0 || data.tail != before.1;
@@ -139,10 +145,7 @@ fn update(dir: &Path, mut data: Checkpoint, now: Option<i64>) -> Checkpoint {
             !players.is_empty()
         });
     }
-    if changed && let Err(err) = save_json(&dir.join("popular.json"), &data) {
-        log::warn!("[smp] Popular checkpoint: {err}");
-    }
-    data
+    (data, changed)
 }
 
 impl Checkpoint {
