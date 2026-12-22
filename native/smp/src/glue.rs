@@ -3470,10 +3470,7 @@ fn menu_items(g: &Game<'_>, smp: &Smp, uuid: u128) -> Vec<Option<ItemStack>> {
                 "Confirmed (click to take it back)",
                 "green",
             )),
-            Cell::Cancel => Some(g.with_lore(
-                trading::back(g, "Game"),
-                &[("Cancel the trade".into(), "red")],
-            )),
+            Cell::Cancel => Some(g.button(smp_style::icons::CLOSE, "Cancel the trade", "red")),
             Cell::Other(name, true) => Some(g.button(
                 smp_style::icons::CONFIRM,
                 &format!("{name} confirmed"),
@@ -3776,12 +3773,6 @@ pub(crate) fn menu_clicked(
         return;
     }
     if smp.claim_menus.get(&uuid) == Some(&window) {
-        if slot == smp_claim_settings::BACK as i32 {
-            smp.claim_menus.remove(&uuid);
-            drop(guard);
-            game.native_close_menu(uuid);
-            return;
-        }
         claim_settings_clicked(game, smp, uuid, slot);
         return;
     }
@@ -3791,12 +3782,6 @@ pub(crate) fn menu_clicked(
     }
     if smp.rtp_menus.get(&uuid) == Some(&window) {
         let area = match usize::try_from(slot) {
-            Ok(RTP_BACK) => {
-                smp.rtp_menus.remove(&uuid);
-                drop(guard);
-                game.native_close_menu(uuid);
-                return;
-            }
             Ok(RTP_NEAR) => "near",
             Ok(RTP_SPREAD) => "spread",
             _ => return,
@@ -4415,7 +4400,6 @@ fn shop_items(g: &Game<'_>, smp: &Smp, uuid: u128) -> Vec<Option<ItemStack>> {
                     "green",
                 ),
                 C::Help => g.button(smp_style::icons::HELP, smp_shop::HELP_TEXT, "white"),
-                C::Close => trading::back(g, "Game"),
             })
         })
         .collect()
@@ -4464,11 +4448,6 @@ fn shop_clicked(game: &mut Game<'_>, smp: &mut Smp, uuid: u128, slot: i32, shift
     };
     match (&sale, &click) {
         (None, Click::Nothing) => return,
-        (_, Click::Close) => {
-            smp.shop.views.remove(&uuid);
-            game.native_close_menu(uuid);
-            return;
-        }
         _ => {}
     }
     let mut out = Vec::new();
@@ -4664,7 +4643,6 @@ fn market_items(
     }
     let prefs = smp.market_menus.prefs_of(who);
     let parent = smp.navigation.parent(who).map(|p| p.label(smp));
-    let back = parent.as_deref().unwrap_or("Game");
     let mut quotes = HashMap::new();
     let mut items = vec![None; cells.len()];
     for (slot, cell) in cells.iter_mut().enumerate() {
@@ -4672,7 +4650,18 @@ fn market_items(
             C::Empty => continue,
             C::Filler if page.browsing() => ui::divider(g),
             C::Filler => ui::pane(g),
-            C::Back => ui::back(g, back),
+            C::Back => match &parent {
+                Some(label) => ui::back(g, label),
+                // Opened by command: Esc closes it, so there is no button.
+                None => {
+                    *cell = C::Filler;
+                    if page.browsing() {
+                        ui::divider(g)
+                    } else {
+                        ui::pane(g)
+                    }
+                }
+            },
             C::Page(target) => ui::arrow(g, slot, target),
             C::Catalog(tab) => ui::catalog(g, tab, "All Items"),
             C::Auctions(count) => g.button(
@@ -5164,7 +5153,6 @@ fn market_clicked(game: &mut Game<'_>, smp: &mut Smp, who: u128, slot: i32, righ
 }
 
 /// The `/rtp` menu's slots: near the spawn, spread out.
-const RTP_BACK: usize = 18;
 const RTP_NEAR: usize = 11;
 const RTP_SPREAD: usize = 15;
 
@@ -5208,7 +5196,6 @@ fn open_rtp(
     }
     let pane = || Some(game.button("minecraft:gray_stained_glass_pane", " ", "gray"));
     let mut items: Vec<Option<ItemStack>> = (0..27).map(|_| pane()).collect();
-    items[RTP_BACK] = Some(trading::back(game, "Game"));
     items[RTP_NEAR] = Some(game.with_lore(
         game.button("minecraft:oak_sapling", "Near the spawn", "green"),
         &near,
@@ -5352,7 +5339,6 @@ fn claim_settings_items(game: &Game<'_>, claims: &Claims, owner: u128) -> Vec<Op
     let mut items: Vec<Option<ItemStack>> = (0..smp_claim_settings::SIZE)
         .map(|_| Some(game.button(smp_claim_settings::filler(), " ", "gray")))
         .collect();
-    items[smp_claim_settings::BACK] = Some(trading::back(game, "Game"));
     let cells = smp_claim_settings::layout(&|t| claims.allows(owner, t));
     for cell in cells {
         items[cell.slot] =
@@ -5881,12 +5867,13 @@ fn open_ah_bid(
                 {
                     ui::back(g, &parent.label())
                 } else {
-                    let label = page
-                        .parent()
-                        .map(Page::label)
-                        .or_else(|| previous.clone())
-                        .unwrap_or_else(|| "Game".into());
-                    ui::back(g, &label)
+                    match page.parent().map(Page::label).or_else(|| previous.clone()) {
+                        Some(label) => ui::back(g, &label),
+                        None => {
+                            *cell = C::Filler;
+                            if review { ui::pane(g) } else { ui::divider(g) }
+                        }
+                    }
                 }
             }
             C::Page(target) => ui::arrow(g, slot, target),

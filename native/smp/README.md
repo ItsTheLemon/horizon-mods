@@ -173,7 +173,7 @@ and the head opens My Trades. The mailbox stays visible on Market, My Trades and
 Left-click to claim what fits or right-click to view deliveries. Use the spyglass to search, the bookshelf to
 choose a category and the hopper to filter or sort. In Categories, the compass goes back to
 All Items. The gold arrows wrap between pages.
-Back returns to the previous menu and page. Opening a menu by command starts a new visit with Back to Game.
+Back returns to the previous menu and page. A menu opened by command has no Back button: Esc closes it.
 Market, My Trades and Auction House remember favorites and sorting. Filters and searches last for one visit.
 
 **My Trades** shows orders, listings and leading bids together. The bell filters by trade

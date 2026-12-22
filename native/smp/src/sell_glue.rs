@@ -310,12 +310,21 @@ fn render(
     } else {
         game.with_lore(preview, &lore)
     });
-    let label = match delivery {
-        Some((_, from)) => format!("Back to {}", from.label()),
-        None => "Back to Game".into(),
-    };
-    let back = game.button(crate::smp_style::icons::NAV, &label, "white");
-    view[CANCEL] = Some(game.with_lore(back, &[("Cancel · Return all items".into(), "red")]));
+    view[CANCEL] = Some(match delivery {
+        Some((_, from)) => {
+            let label = format!("Back to {}", from.label());
+            let back = game.button(crate::smp_style::icons::NAV, &label, "white");
+            game.with_lore(back, &[("Cancel · Return all items".into(), "red")])
+        }
+        None => game.with_lore(
+            game.button(
+                crate::smp_style::icons::CLOSE,
+                "Cancel (return all items)",
+                "red",
+            ),
+            &[("Closes the menu without selling".into(), "gray")],
+        ),
+    });
     (view, quote)
 }
 
