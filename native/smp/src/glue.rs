@@ -4527,15 +4527,15 @@ fn live_prices(smp: &Smp, uuid: u128, id: &str) -> smp_market::Price {
 }
 
 fn refresh_popular(smp: &mut Smp, now: i64) {
-    let hour = now / 3_600_000;
-    if smp.market_menus.popular_hour != hour
-        && let Ok(e) = &smp.economy
-    {
+    let Ok(e) = &smp.economy else { return };
+    // Counted again each hour, and when a replay of the audit comes in.
+    let seen = (now / 3_600_000, e.popular_generation());
+    if smp.market_menus.popular_seen != Some(seen) {
         smp.market_menus.popular = e
             .popular_items()
             .map(|(item, count)| (item.to_owned(), count))
             .collect();
-        smp.market_menus.popular_hour = hour;
+        smp.market_menus.popular_seen = Some(seen);
     }
 }
 
@@ -5870,7 +5870,7 @@ fn open_ah_bid(
                     match page.parent().map(Page::label).or_else(|| previous.clone()) {
                         Some(label) => ui::back(g, &label),
                         None => {
-                            *cell = C::Filler;
+                            a.shown.get_mut(&who).unwrap()[slot] = C::Filler;
                             if review { ui::pane(g) } else { ui::divider(g) }
                         }
                     }
