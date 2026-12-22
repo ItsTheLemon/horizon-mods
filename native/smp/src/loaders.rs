@@ -307,7 +307,7 @@ impl Data {
     fn funded(&self, payer: &str) -> usize {
         self.units
             .values()
-            .filter(|u| u.payer == payer && u.seconds > 0)
+            .filter(|u| u.payer == payer && u.has_time())
             .count()
     }
 
@@ -542,7 +542,7 @@ impl Loaders {
         let mut remaining = HashMap::new();
         let mut excess = Vec::new();
         for (&id, unit) in &self.data.units {
-            if unit.seconds == 0 {
+            if !unit.has_time() {
                 continue;
             }
             let Some(payer) = smp_store::parse_uuid(&unit.payer) else {
@@ -1349,6 +1349,20 @@ mod tests {
         unit.seconds = 2;
         assert!(unit.bill(9));
         assert_eq!((unit.seconds, unit.credit_ninths), (1, 0));
+    }
+
+    #[test]
+    fn a_loader_on_its_last_partial_second_keeps_its_slot() {
+        let (mut l, _, dir) = fixture("ninths-slot");
+        let unit = l.data.units.get_mut(&1).unwrap();
+        (unit.seconds, unit.credit_ninths) = (0, 6);
+        let payer = unit.payer.clone();
+        assert_eq!(l.data.funded(&payer), 1);
+        // With no slot earned yet, shrinking the slots reaches it too.
+        l.config.slot_hours = vec![10];
+        l.reconcile_slots(|_| 0);
+        assert!(!l.data.units[&1].has_time());
+        std::fs::remove_dir_all(dir).unwrap();
     }
 
     #[test]

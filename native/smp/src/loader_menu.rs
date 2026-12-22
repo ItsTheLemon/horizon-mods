@@ -405,7 +405,7 @@ pub(super) fn panel(game: &mut Game<'_>, smp: &mut Smp, who: u128, id: u64) -> R
         game.append_lore(item, &[(slots.label(), "gold"), (slots.progress(), "aqua")]),
         None,
     );
-    if stored > 0 && (can_fuel || unit.running) {
+    if unit.has_time() && (can_fuel || unit.running) {
         let (icon, label, color) = if unit.running {
             ("minecraft:redstone_torch", "Pause loader", "gold")
         } else {
@@ -417,7 +417,7 @@ pub(super) fn panel(game: &mut Game<'_>, smp: &mut Smp, who: u128, id: u64) -> R
             editable.then_some(Action::Toggle(id, !unit.running)),
         );
     }
-    if stored > 0 {
+    if unit.has_time() {
         let refund = e.money(loaders.data.refund(stored));
         let label = if can_fuel {
             format!("Withdraw · {refund}")
@@ -463,7 +463,7 @@ pub(super) fn panel(game: &mut Game<'_>, smp: &mut Smp, who: u128, id: u64) -> R
         );
     } else if can_fuel {
         let slot = 13;
-        if stored == 0 && slots.funded >= slots.limit {
+        if !unit.has_time() && slots.funded >= slots.limit {
             let mut lines = vec![(slots.label(), "gray"), (slots.progress(), "aqua")];
             if slots.funded > 0 {
                 lines.push(("Withdraw a deposit to free a slot.".into(), "white"));
@@ -485,7 +485,7 @@ pub(super) fn panel(game: &mut Game<'_>, smp: &mut Smp, who: u128, id: u64) -> R
             };
             let (icon, color, hint) = if !affordable {
                 ("minecraft:iron_ingot", "gray", "Insufficient balance")
-            } else if stored == 0 {
+            } else if !unit.has_time() {
                 ("minecraft:gold_ingot", "green", "Click to start")
             } else {
                 ("minecraft:gold_ingot", "green", "Click to deposit")
@@ -540,7 +540,8 @@ fn deposit(smp: &mut Smp, who: u128, id: u64, fuel: Deposit) -> Result<u64, Stri
         .filter(|u| u.payer == payer && u.valid(claims) && !u.site.broken())
         .ok_or("That loader is no longer available.")?;
     let stored = unit.seconds;
-    if stored == 0 && slots.funded >= slots.limit {
+    let idle = !unit.has_time();
+    if idle && slots.funded >= slots.limit {
         return Err(format!("Loader limit reached. {}", slots.progress()));
     }
     if fuel.seconds == 0 || fuel.seconds > cfg.capacity().saturating_sub(stored) {
@@ -559,7 +560,7 @@ fn deposit(smp: &mut Smp, who: u128, id: u64, fuel: Deposit) -> Result<u64, Stri
         &format!("loader {id}, {} seconds", fuel.seconds),
     )?;
     let unit = data.units.get_mut(&id).expect("validated loader");
-    unit.running |= stored == 0;
+    unit.running |= idle;
     unit.seconds += fuel.seconds;
     loaders.dirty = true;
     Ok(id)
@@ -592,7 +593,7 @@ fn handle(game: &mut Game<'_>, smp: &mut Smp, who: u128, action: Action) -> Resu
             if unit.payer != payer && (start || unit.land != payer) {
                 return Err("You don't own this loader.".into());
             }
-            if start && (unit.seconds == 0 || !unit.valid(smp.claims.as_ref().unwrap())) {
+            if start && (!unit.has_time() || !unit.valid(smp.claims.as_ref().unwrap())) {
                 return Err("Check remaining time and claim access.".into());
             }
             loaders.data.units.get_mut(&id).unwrap().running = start;
