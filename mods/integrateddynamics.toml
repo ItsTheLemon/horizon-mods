@@ -36,6 +36,116 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.46"
+published = "2026-12-21"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "50a2d4127688be9f3137a39e84dfa1ebc94523c8f7d31a718951cc41fb2ac5b2"
+changelog = """Audio Writer (part_audio_writer): write half of Audio family plays instrument aspect's note at cable channel via pin play_sound and records the play into remembered plays the Audio Reader reads; Part::AudioWriter + audio_writable/audio_pitch/audio_note_sound/audio_written_play, saved audiowriter_<face> part, aspect select, apply_audio_writer with play dedup + play_sound, audio_written info line, unload cleanup; 131 tests, 0 warnings; hosted red 50687444267 (19 compile errors), green 50711039869 SHOT_GATE=PASS frames=12 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST=BF EXIT:1 (audio note 7 expected 8). Package built twice byte-identical (273,030 B, sha256 50a2d4127688be9f3137a39e84dfa1ebc94523c8f7d31a718951cc41fb2ac5b2), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.45"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "a5a8b4686239986d9a66d6bb5b8417a698f4372c3cb0984411cacb2360e195db"
+changelog = """Entity Writer item-frame rotation: Part::EntityWriter (part_entity_writer item) saved as entity_writer_<face>; network recompute writes channel%8 as item-frame rotation of every frame in target cell via EntityRef::set_item_frame_rotation; Entity Reader on second cable reads entities east=itemframerotation:N; item model/front texture/lang carried; no aspects reply; 126 tests, 0 warnings; hosted red 50672470426 (E0425/E0599 missing symbols), green 50679075308 SHOT_GATE=PASS frames=11 (read-open/deleted), default e2e PASS EXIT:0 (west=written:0/3/0 wrap, reader east=itemframerotation:0/3/0, store 8 wraps to 0) and SELFTEST=BE EXIT:1 (3 vs expected 4). Package built twice byte-identical (266,514 B, sha256 a5a8b4686239986d9a66d6bb5b8417a698f4372c3cb0984411cacb2360e195db), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.44"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "c39405160bda05998b56710ba0717b29bbc3c347b3ad37ffbb1df4b2bc6b2300"
+changelog = """Machine Writer energy insert: Part::MachineWriter (part_machine_writer item), saved as machine_writer_<face>, network recompute tops ENERGY storage on face up to channel FE count via energy_insert_amount(channel,present) in transaction (channel 0 writes nothing); info reads energies east=inserted:N, aspect command notes no Machine Writer aspects at 1.38.2; 123 tests, 0 warnings; hosted red 50656409735 (E0599/E0425 missing symbols), green 50659996008 SHOT_GATE=PASS frames=10 (read-open/deleted), default e2e PASS EXIT:0 (energies east=inserted:5 after 5 FE) and SELFTEST=BD EXIT:1. Package built twice byte-identical (263,719 B, sha256 c39405160bda05998b56710ba0717b29bbc3c347b3ad37ffbb1df4b2bc6b2300), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.43"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "cbae55b855fbc30410362def1092be729ae90f6ed94bfdafc23fcaa34cab5ad8"
+changelog = """Inventory Writer slot-addressed insert: inventory_insert_slot_amount cap rule, insert_into_inventory_slot uses indexed ResourceHandler insert in transaction, Insert direction honours saved selector, fixed clear_saved_tag to use replace_data (was merge_data union unable to remove key) so slot any works; 120 tests, 0 warnings; hosted red 50643430900 (E0425 inventory_insert_slot_amount), green 50649529851 SHOT_GATE=PASS frames=9, default e2e PASS EXIT:0 (BC any/slot1 replies; inserted:3 then store 5 -> inserted:8 reader 8 then clear -> reader 3) and SELFTEST=BC EXIT:1. Package built twice byte-identical (260,960 B, sha256 cbae55b855fbc30410362def1092be729ae90f6ed94bfdafc23fcaa34cab5ad8), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.42"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "328c76f0a49dccd5610cbcc03ffbb5961e7e8498555e3de34bedd325368b6133"
+changelog = """Inventory Writer slot-addressed extract: /integrateddynamics slot <pos> <face> <any|0..127> saves/clears inventory_slot_<face> selector re-arming one-shot, extract uses indexed ResourceHandler<ItemResource>::extract on slot (extract_any when unset), rules inventory_extract_slot_amount/inventory_slot/inventory_extract_readout; 119 tests, 0 warnings; hosted red 50632002463 (15 E0425), green 50635725186 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (BB chest slot0 5 slot1 4, selector slot1 pulls 2 -> east=extracted:2 slot1 reads 2 slot0 stays 5 via reader) and SELFTEST=BB EXIT:1. Package built twice byte-identical (260,496 B, sha256 328c76f0a49dccd5610cbcc03ffbb5961e7e8498555e3de34bedd325368b6133), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.41"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "1eea70da18ce2093c40b7f44683003dd744dbd9558179360fd5c5c29a9ee99ac"
+changelog = """Inventory Writer extract direction: saved writer aspect insert|extract (set via /integrateddynamics aspect <pos> <face>), InventoryDirection/inventory_extract_amount rules, extract pulls min(channel, container count) menril chunk via extract_any in host.transaction once per applied channel value, info reads inventories east=extracted:N; 116 tests, 0 warnings; hosted red 50619481708 (15 compile errors), green 50623284196 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (BA chest 5 chunks -> store 2 -> extracted 2 chest left 3; reader differential) and SELFTEST=BA EXIT:1. Package built twice byte-identical (258,411 B, sha256 1eea70da18ce2093c40b7f44683003dd744dbd9558179360fd5c5c29a9ee99ac), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "6b92d30facebc2459a137d3020b37e6981be42ce12c9c1edf435b0841f11de15"
+changelog = """Inventory Writer insert: Part::InventoryWriter with inventory_writer_faces/inventory_insert_amount rules, saved face flag/overlay and ITEMS container helpers, network channel count of menril chunk inserts and clamps at 15, info reads inventories east=inserted:<count>; 114 tests, 0 warnings; hosted red 50608164788 (14 errors E0599/E0425), green 50614084783 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (channel 0 writes nothing, 3 inserts three, clamp at 15) and SELFTEST=AZ EXIT:1. Package built twice byte-identical (256,587 B, sha256 6b92d30facebc2459a137d3020b37e6981be42ce12c9c1edf435b0841f11de15), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "6b3cd0ecea750d833d05e0475c7036735c11a55c6403336439e7e2f0ae38fb0b"
+changelog = """Effect Writer speed aspect: Part::EffectWriter with effect_<face> saved flags and EffectAspect::Speed (minecraft:speed), ECA 200 ticks per level (channel*200, amplifier 0) applied via living_add_effect in network recompute, info reads effects east=speed:<ticks> / speed:absent via living_potion_affected/living_effect; 112 tests, 0 warnings; hosted run 50601549673 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (channel 0 absent, channel 1 speed:200 readback true, slowness refused) and SELFTEST=AY EXIT:1. Package built twice byte-identical (252,824 B, sha256 6b3cd0ecea750d833d05e0475c7036735c11a55c6403336439e7e2f0ae38fb0b), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "6f9fc84681363eb3c939f36ccdbee51059059c2af4f7906792ef5038ab42881d"
+changelog = """Network Reader cable-count aspect: NetworkReader part + NetworkAspect rule, network_reading/network_redstone_level, saved flags and info readout; 109 tests, 0 warnings; hosted runs 50584937467/50589023005 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (six-cable line networks east=cables:6 channel 6, broken -> cables:5, 17-cable clamped channel 15, energy aspect refused) and SELFTEST=AX EXIT:1. Package built twice byte-identical (247,666 B, sha256 6f9fc84681363eb3c939f36ccdbee51059059c2af4f7906792ef5038ab42881d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "5209a39adb0cdbd4e187b5a41d4313078112dea5fcab809d9a3ae0529308baf6"
+changelog = """Audio Reader integer note aspects: Part::AudioReader, 27 AUDIO_INSTRUMENTS, AudioAspect/NotePlay/audio_reading rules + note_block_play hook, audio_<face> saved flags and info aspect readout; 105 tests, 0 warnings; hosted run 50575187914 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (AW phase: harp -1/0, harp:12 after play, snare:5 keeps harp 12, newest wins 7, bell -1 channel 0, theremin refused) and SELFTEST EXIT:1. Package built twice byte-identical (243,836 B, sha256 5209a39adb0cdbd4e187b5a41d4313078112dea5fcab809d9a3ae0529308baf6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "4f01433166b3bf30109f8f4eb231af5a0c76ff886c51ba74347c79443149f649"
+changelog = """Charge-preserving Energy Battery drop: block_drops carries saved charge as minecraft:block_entity_data, battery item on_block_placed_by clamps to 1,000,000 FE; battery_carried_energy/battery_restored_energy rules; 100 tests, 0 warnings; hosted run 50567039948 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (charged 500000 break/pickup/place reads energy 500000; empty/fresh read 0; doctored 2000000 clamps to 1000000) and SELFTEST=AV EXIT:1 (holds 500000 expected 499999). Package built twice byte-identical (237,329 B, sha256 4f014331...), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-19"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "32517eae944db7ca953a32412f9c68cfd15b75533250f616b073fa8693f4bb07"
+changelog = """Energy Battery auto-export ticker: battery_export_amount rule and auto-export on redstone signal transferring 2000 FE/tick from source to adjacent receiver; 98 tests, 0 warnings; hosted run 50543353732 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (500000->498000, receiver 998000->1000000, unpowered control holds 500000) and SELFTEST=AU EXIT:1. Package built twice byte-identical (234,521 B, sha256 32517eae944db7ca953a32412f9c68cfd15b75533250f616b073fa8693f4bb07), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-19"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "36590eb1737e31bc5f3bc423c44e97f36a974f3e6017e106fe6e3570255a3dfc"
+changelog = """World Reader daytime integer aspect: LevelRef::day_time through the integer bridge arm; runtime DayTime, MINECRAFT_DAY, world_daytime, WorldView.day_time, world_reading clamp, world_integer_reading plus tests; support integer bridge arm; e2e phase AS; 97 tests. In game store reads integer:1000 at day time 1000 then integer:18000 at 18000, cable channel 15 both; default PASS + EXIT:0, inverted SELFTEST=AS EXIT:1 naming stored variable integer:1000 expected integer:1001. Red 50489571088 19 compile errors new test names EXIT:101; green 50494093313: 97 passed, clippy 0 warnings, package x2 byte-identical 233,192 B sha256 36590eb1737e31bc5f3bc423c44e97f36a974f3e6017e106fe6e3570255a3dfc, check/fits EXIT:0."""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-17"
 game = "26.3"

@@ -30,6 +30,23 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-21"
+game = "26.3"
+file = "restrictions.hmod"
+sha256 = "32c0433308a783c1a6e71a091e64bd3adef98cced2e7ce3c263507f20569fc50"
+changelog = """One Way remaining sub-behaviours: oneway_fall_stamp/oneway_push_allowed; One Way fall up=1.0 control=0.0, One Way boots bare 1.082->11.669 and boots 0.5->0.5; One Way Wall re-gated still blocked(no per-entity velocity-dependent collision shape); 24 tests, 0 warnings; hosted red 50718788204 (7 E0425), green 50734607192 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (45,950 B, sha256 32c0433308a783c1a6e71a091e64bd3adef98cced2e7ce3c263507f20569fc50), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-19"
+game = "26.3"
+file = "restrictions.hmod"
+sha256 = "adb3bcd1b0879a15f214ac8f0c22af9c04f3a5725bd2738e95f527a7d4746cb7"
+changelog = """One Way block family: content declares empty movement collision (collision_shapes default []) and implements BlockPart::entity_inside shove (east +0.2, west -0.2; in game east 0.5->2.208, west 0.5->-1.208 never east); One Way Wall stays blocked on velocity-dependent collision shape. Red 50421685441 (9 E0425), acceptance 50426915796 and final package 50428817793: 22 tests, fmt/clippy 0 warnings, package x2 byte-identical 42,998 B sha256 adb3bcd1b0879a15f214ac8f0c22af9c04f3a5725bd2738e95f527a7d4746cb7, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST FAIL + EXIT:1; 1 frame read-open."""
+
+[[versions]]
 version = "0.2.5"
 published = "2026-12-17"
 game = "26.3"

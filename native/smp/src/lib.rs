@@ -79,7 +79,7 @@ impl Hooks for Mod {
         let off = glue::disabled_words(host);
         event
             .commands
-            .retain(|c| !command_line::is_one_of(&c.usage, &off));
+            .retain(|c| c.usage == "order claim" || !command_line::is_one_of(&c.usage, &off));
     }
 
     /// The commands a permission node decides.
@@ -96,14 +96,16 @@ impl Hooks for Mod {
     }
 
     /// `/team` is the SMP's, in place of vanilla's scoreboard teams (a server rejects a mod usage whose root
-    /// is a vanilla command nobody claimed). Left to vanilla while `/smp off teams` is on.
+    /// is a vanilla command nobody claimed). `/teammsg` and `/tm` go with it: they message a vanilla
+    /// scoreboard team, which nobody is in, and `/tc` is the SMP's replacement. Left to vanilla while
+    /// `/smp off teams` is on.
     fn replace_vanilla_commands(
         &self,
         host: &mut dyn ServerHost,
         event: &mut mod_api::ReplaceVanillaCommandsEvent<'_>,
     ) {
         if !glue::disabled_words(host).contains(&"team") {
-            event.roots.push("team".to_owned());
+            event.roots.extend(["team", "teammsg", "tm"].map(str::to_owned));
         }
     }
 
@@ -691,6 +693,8 @@ pub mod smp_claims;
 pub mod smp_economy;
 #[path = "rules/smp_games.rs"]
 pub mod smp_games;
+#[path = "rules/smp_guide.rs"]
+pub mod smp_guide;
 #[path = "rules/smp_ledger.rs"]
 pub mod smp_ledger;
 #[path = "rules/smp_lottery.rs"]
@@ -725,6 +729,8 @@ pub mod smp_report;
 pub mod smp_shop;
 #[path = "rules/smp_store.rs"]
 pub mod smp_store;
+#[path = "rules/smp_style.rs"]
+pub mod smp_style;
 #[path = "rules/smp_switch.rs"]
 pub mod smp_switch;
 #[path = "rules/smp_teams.rs"]

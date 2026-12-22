@@ -30,6 +30,25 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.52"
+published = "2026-12-21"
+game = "26.3"
+file = "industrialforegoing.hmod"
+sha256 = "3001f8dcf2e9879b58a30f3644f2ddbaea26d11963b20419fed92ddd555a06f8"
+changelog = """Sludge Refiner: fill-only 8,000 mB sludge tank, 15-slot output, 10,000 FE buffer at 40 FE/tick on the shared 100-tick bar; a completion needs 500 mB, draws one item from the industrialforegoing:sludge tag, inserts it only when the output has room, then drains exactly 500 mB. Implemented the two remaining pure methods in src/sludge.rs; 927 tests, 0 clippy warnings; hosted fmt red 50720247490, TDD red 50721593660 (915 passed 12 failed at sludge todo!()), green 50750274748 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0, inverted SELFTEST=sludge FAIL EXIT:1 (the 500 mB an operation drains is 0, expected 1). Package built twice byte-identical (884,125 B, sha256 3001f8dcf2e9879b58a30f3644f2ddbaea26d11963b20419fed92ddd555a06f8), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.51"
+published = "2026-12-18"
+game = "26.3"
+file = "industrialforegoing.hmod"
+sha256 = "48d4c03c1da412d4a1447a85add01197ec1b36c9d1fc63726523260d735bf7e2"
+changelog = """Add the Resourceful Furnace: 3 one-item inputs, 3 outputs, drain-only 16,000 mB essence tank, 10,000 FE buffer at 40 FE/t, 100-tick shared bar, (int)(experience*20) mB per smelted item; one iron ore -> iron ingot with essence 0->14 mB and buffer 10,000->9,960 FE; three ores -> 48 mB, outputs iron x2 gold x1; full outputs keep ore and spend nothing; 10 mB drained.
+
+Proven hosted in run 50297293866 at 7ec3f5b: 905 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=resourceful FAIL/EXIT:1. Package 867,638 B sha256 48d4c03c1da412d4a1447a85add01197ec1b36c9d1fc63726523260d735bf7e2."""
+
+[[versions]]
 version = "0.2.49"
 published = "2026-12-18"
 game = "26.3"

@@ -32,6 +32,132 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.48"
+published = "2026-12-22"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "8e6a3e4de63243d0efe4b92d8848dc34f9b925b4197538226bbe5229d88139f5"
+changelog = """The drive's and grid's comparator output (0.2.48): runtime fullness_signal over summed storages (0, 1+floor(stored/capacity*14), 15 for uncapped/full); support Core.comparators notify_comparator/analog_output/update_neighbors, drive_tick/grid_tick compute; e2e comparator phase (empty power 0, half-seeded disk 8, full 15, creative 15, drive and grid) + SELFTEST=drivecomparator; 235 tests (+4). Documented extension (upstream has no comparator output on drive/grid). Red 50928479703 (231 passed 4 failed EXIT:101); green 50930468134 (fmt/clippy EXIT:0, 235 passed, 0 warnings, package x2 identical 814,775 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 27 frames read-open/deleted). Package sha256 8e6a3e4de63243d0efe4b92d8848dc34f9b925b4197538226bbe5229d88139f5.
+"""
+
+[[versions]]
+version = "0.2.47"
+published = "2026-12-22"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "19d337ae04b1b41110ef13cc36411586cf85fa021b8cff56ffa971ad2fb33e5e"
+changelog = """The grid's view type and autocraftable filter (0.2.47): runtime 4 new view/filter tests; support.rs filter autocraftable on/off parsing fix; e2e grid-view phase; manifests 0.2.47. In game: view all and view storable list both resources; view craftable and filter autocraftable on answer blocked(no-autocrafting-system); filter off reads back; view nope refused naming it; view all restored. Red 50838385274 (227 passed 4 failed EXIT:101; fmt 50834302216); green 50855946023 (231 passed 0 failed, clippy 0 warnings, package x2 identical 812,455 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=gridview FAIL EXIT:1, 26 frames read-open/deleted). Package sha256 19d337ae04b1b41110ef13cc36411586cf85fa021b8cff56ffa971ad2fb33e5e."""
+
+[[versions]]
+version = "0.2.46"
+published = "2026-12-21"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "83d32c92333dd28c6f9dca71539b58f5e6d80356a71f3d70f7f5c2da2fe49823"
+changelog = """Grid paging past its 54 entries: runtime Page/PagedView/view_paged_with; Core.pages/page_totals, grid_tick windowing, ", page N of M" readout, /refinedstorage grid <pos> page <n> (operator; non-number and out-of-range refused naming the count); 60-resource in-game phase with gridscroll inversion and grid-scroll frame. Red hosted 50797158988 (224 passed, exactly 3 new tests failed, EXIT:101); green 50802191882 (227 passed 0 failed, clippy 0 warnings, package x2 identical 809,756 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=gridscroll FAIL EXIT:1, SHOT_GATE=PASS 25 frames read-open/deleted). Package sha256 83d32c92333dd28c6f9dca71539b58f5e6d80356a71f3d70f7f5c2da2fe49823."""
+
+[[versions]]
+version = "0.2.45"
+published = "2026-12-21"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "72ecd1746983a17259dc2c4999f7885479e8f6c7fa3c5dc849d999566b1c6907"
+changelog = """Grid last-modified tracking: each insert/extract on a disk stamps the resource's last change (persistent game time) into a `times` list saved beside the disk's stacks in refinedstorage:storage, read back on load and aggregated across disks by maximum (upstream CompositeStorageImpl rule); /refinedstorage grid <pos> sort last_modified [asc|desc] orders the view by it; old disks without times read all-zero times, sort stable by id, never refused; Times keeps clock out of equality; stamp sets it from LevelRef::game_time on every mutating path; storage payload carries RefinedStorageStorageTimes; in-place upgrade and portable grid carry times. 6 new runtime tests (224 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50760299531 (218 passed 6 failed), iterations 50745799333/50749020312, green 50764697401 (224 passed, BUILD_CMP=identical, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=24 read-open/deleted; 3 gold then 5 diamonds listed diamonds first, ascending gold first, fresh gold deposit moved gold first, old no-times disk [coal, iron, diamond, gold] ascending, relaunch read back saved times; inverted SELFTEST=gridlastmodified FAIL EXIT:1). Package 807,757 B sha256 72ecd1746983a17259dc2c4999f7885479e8f6c7fa3c5dc849d999566b1c6907."""
+
+[[versions]]
+version = "0.2.44"
+published = "2026-12-21"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "028a57557e8735e8998fb1af9b7d209935e98464ca20d712da1420d9ba7c1307"
+changelog = """Grid sort order through the command: SortField/SortDirection/SortOrder/SortError + view_sorted_with (default quantity ascending, tie by id, direction over both); per-grid Core.sorts, /refinedstorage grid <pos> readout and sort <field> [asc|desc] write, view uses it; 218 tests, 0 warnings; hosted red 50714645237 (216 passed 2 failed), green 50717826704 SHOT_GATE=PASS frames=23 (read-open/deleted), default e2e PASS EXIT:0 (diamond 5, gold 3 default; sort flips order) and SELFTEST=gridsort EXIT:1. Package built twice byte-identical (804,569 B, sha256 028a57557e8735e8998fb1af9b7d209935e98464ca20d712da1420d9ba7c1307), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.43"
+published = "2026-12-21"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "21302daa67548e122f35f77df748cb481f1d4f0691854244289ffbffd9069cf8"
+changelog = """Drive filter entries through command: StorageFilter with_entry/without_entry/cleared (duplicate collapses, tenth refused naming 9-entry cap, empty refused, clear keeps mode+fuzzy); DriveConfig::with_setting routes filter add|remove <resource> / filter clear; readout entries [...]; 216 tests, 0 warnings; hosted red 50670321117 (212 passed 4 failed), green 50675668817 SHOT_GATE=PASS frames=22 (read-open/deleted), default e2e PASS EXIT:0 (allow mode filter add emerald stores emerald refuses gold; clear still refuses under allow; block mode stores gold; 9 entries listed, tenth refused) and SELFTEST=drivefilter EXIT:1. Package built twice byte-identical (801,639 B, sha256 21302daa67548e122f35f77df748cb481f1d4f0691854244289ffbffd9069cf8), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.42"
+published = "2026-12-20"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "dd3a96f273212300d45258c8558b720ffa2e7deca80344263d2a0cb09ff9ea4a"
+changelog = """Drive priorities and filter mode through the command: StorageFilter::with_mode and DriveConfig::with_setting for access/void/fuzzy/priority/filter; /refinedstorage drive <pos> priority <i> [e]|filter <allow|block> applies and writes am/ve/pri/epri/fm + StorageFilterMode, readout names both priorities and filter mode; 212 tests, 0 warnings; hosted red 50641992524 (211 passed 1 failed), green 50653217063 SHOT_GATE=PASS frames=21, default e2e PASS EXIT:0 (two drives priority 5/0 deposit A, reversed 0/10 deposit B, withdrawal empties A first; filter block refuses emerald stored by allow drive) and SELFTEST=drivepriority EXIT:1. Package built twice byte-identical (800,085 B, sha256 dd3a96f273212300d45258c8558b720ffa2e7deca80344263d2a0cb09ff9ea4a), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.41"
+published = "2026-12-20"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "e6264505226d05785b24ac7b3b65d96248ce9fb878d9f393957f772cf3e3be19"
+changelog = """Disk drive configuration: DriveConfig (StorageConfig + StorageFilter) applies filter first so saved fuzzy flag governs entries, shared storage_filter_of/drive_config_of loaded from saved am/ve/pri/epri/fm + filter, applied to every disk in live_disks and grid deposit/withdraw, /refinedstorage drive <pos> [access|void|fuzzy <value>] with Disk drive readout; 211 tests, 0 warnings; hosted red 50624603721 (210 passed 1 failed), green 50630209134 SHOT_GATE=PASS frames=20, default e2e PASS EXIT:0 (access extract refuses deposit; void on destroys excess; fuzzy on accepts damaged sword) and SELFTEST=driveconfig EXIT:1. Package built twice byte-identical (798,603 B, sha256 e6264505226d05785b24ac7b3b65d96248ce9fb878d9f393957f772cf3e3be19), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-20"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "f68385f2678b9f22ec79f64bfd8410d8010a0df5d3669367ae34861f96520ba1"
+changelog = """Detector fuzzy mode: fuzzy button toggles detector match between exact resource and fuzzy stack compare (damage matches only when fuzzy on); 210 tests, 0 warnings; hosted red 50605095111 (209 passed 1 failed), green 50610234720 SHOT_GATE=PASS frames=19, default e2e PASS EXIT:0 (network 0 unpowered fuzzy off -> 1 powered fuzzy on -> 0 fuzzy off) and SELFTEST=fuzzydetector EXIT:1. Package built twice byte-identical (796,527 B, sha256 f68385f2678b9f22ec79f64bfd8410d8010a0df5d3669367ae34861f96520ba1), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-20"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "6e3468ea9473fe5567064dab49e963c27f1210a1d1b7908cc87e03552bfd1fea"
+changelog = """Detector menu and screen: content menu detector.json with filter slot 300, amount field (typed digits + Set, +1/+10/+64/-1/-10/-64 increments), mode button UNDER/EQUAL/ABOVE cycle stored in data slots, own open_menu from use_item_on/use_without_item; 208 tests, 0 warnings; hosted run 50589416966 SHOT_GATE=PASS frames=18, default e2e PASS EXIT:0 (filter slot diamond -> resource diamond 4 under network 5 unpowered; mode button walk with lamp lit only ABOVE; typed 10 Set; increments 10/20/10/0) and SELFTEST=detectormenu EXIT:1. Package built twice byte-identical (795,220 B, sha256 6e3468ea9473fe5567064dab49e963c27f1210a1d1b7908cc87e03552bfd1fea), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-20"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "4124475075bf2f666d2ae60d8ad6300c1502b99a6417de000f1f2548e64016b8"
+changelog = """Detector redstone signal: DetectorRedstone rule (always signal source, weak/analog 15 while powered, strong 0), Network Part wiring for detector family; 201 tests, 0 warnings; hosted run 50567242133 SHOT_GATE=PASS frames=16, default e2e PASS EXIT:0 (powered detector dust power=15, lamp lit, comparator powered, ABOVE 10 zeroes) and SELFTEST=detectorsignal EXIT:1. Package built twice byte-identical (786,068 B, sha256 4124475075bf2f666d2ae60d8ad6300c1502b99a6417de000f1f2548e64016b8), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-19"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "d57d61414f0eb065cd8eda0c1ccf2819a534631d3cdff24f3ca6b1be53f016a0"
+changelog = """Detector direction and waterlogged states: declared direction/waterlogged beside powered on 16 detector blocks (384 state variants), jar directional models and textures, detector_node connection rule (back face opposite direction refused) and placement direction=clickedFace.opposite(); 200 tests, 0 warnings; hosted run 50542552146 SHOT_GATE=PASS frames=14, default e2e PASS EXIT:0 (east direction joins east, refuses west, rotated white detector 3/1 vs base 2, waterlogged=true, placed north reads direction=south) and SELFTEST=detectordirection EXIT:1. Package built twice byte-identical (783,598 B, sha256 d57d61414f0eb065cd8eda0c1ccf2819a534631d3cdff24f3ca6b1be53f016a0), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-19"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "a974338ab3c243a7bd9220b75abaf4a17488be899efd8f6dc01cb5fa2c8bf829"
+changelog = """Dyed detectors: 15 dyed detector blocks/items generated from the jar palette and tags, with the detector rule reading the dye color and the network; 199 tests, 0 clippy warnings; hosted run 50502245990 default e2e PASS EXIT:0 (147/147 recipes, 144 controls) and SELFTEST=dyeddetector EXIT:1; package built twice byte-identical (746,495 B, sha256 a974338ab3c243a7bd9220b75abaf4a17488be899efd8f6dc01cb5fa2c8bf829), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-19"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "0c88bd3b2c3bcf5a0b634ed23d33fcddde15bd513b195416d89f5c8de4c55b48"
+changelog = """Dyed controllers: runtime DYED_CONTROLLERS 15 ids, Kind::from_block maps dyed controllers to Controller, energy_property(current, stored, capacity) plus 2 tests; support Keys.dyed_controllers kind_of branch block-entity block list controller energy buffer on all 16 controller blocks and controller_tick reading block property instead of position cache; gen_dyed_controllers.py generates 92 JSON files 15 block declarations/blockstates/item models/definitions/loot tables, 16 coloring recipes, #refinedstorage:controllers tag, 15 jar block models and 15 cutout textures; creative tab pickaxe tag en_us names; e2e dyed-controller phase; 198 tests. In game White Controller on network beside cable grid and storage charges 1000/1000 FE was 0, grid menu emerald x2 at slot 300, cable grid gold x3, white grid diamond x2, crafting/pattern/processing/portable legs; default PASS + EXIT:0 (131/131 recipes, 128 controls), inverted SELFTEST=dyedcontroller EXIT:1. Red 50459819414 196 passed 2 failed new tests EXIT:101; green final 50482422101 after README commit: 198 passed, clippy 0 warnings, package x2 byte-identical 717,959 B sha256 0c88bd3b2c3bcf5a0b634ed23d33fcddde15bd513b195416d89f5c8de4c55b48, check/fits EXIT:0; 11 frames read-open."""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-19"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "015ea1a14eff0b834b64a99568b02c1392b9571233485b2137b60568aec97d8a"
+changelog = """Dyed cables: 15 dyed cable blocks + base cable read back, colour as separate blocks per jar inventory (#refinedstorage:cables 16 members); DYED_CABLES/cable_color/from_block/Node.color/colored/colour rule in links + 2 tests; cable connection cache removed (position-only cache defect) and bits now from same links network fill uses; 137 content files, creative tab, lang. In game 15 dyed cables read back, white cable between controller/drive carried same six bits and 54-slot grid view, emerald deposited/listed/taken through it, black cable beside refused on both sides, second white then default joined (5 nodes 1 grid), survival break dropped white cable. Red 50444469718 failed 194 passed 1 failed exactly a_dyed_cable_is_a_cable; green 50449327416: 196 tests, clippy 0 warnings, package x2 byte-identical 628,336 B sha256 015ea1a14eff0b834b64a99568b02c1392b9571233485b2137b60568aec97d8a, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 9 frames read-open."""
+
+[[versions]]
 version = "0.2.29"
 published = "2026-12-18"
 game = "26.3"
