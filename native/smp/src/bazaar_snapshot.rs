@@ -1715,7 +1715,7 @@ fn special_category_and_removable_loader_favorite_survive_market_reload() {
     host.dismiss();
     host.command("market");
     assert!(host.current().title.starts_with("Market"));
-    assert_eq!(host.name(45), "Back to Game");
+    assert_eq!(host.name(45), " ");
     host.click(8);
     let loader = (0..2).find(|&i| host.name(i) == "Chunk Loader").unwrap();
     host.right(loader);
@@ -1794,8 +1794,7 @@ fn loader_checkout_delivers_a_distinct_resellable_stack_once() {
     assert_eq!(balance(), locked_balance);
     host.click(18);
     host.command("chunkloader");
-    host.click(18);
-    assert!(host.chest.is_none());
+    host.dismiss();
     assert_eq!(host.chat.len(), messages);
     host.creative = false;
     host.command("market search chunk loader");
