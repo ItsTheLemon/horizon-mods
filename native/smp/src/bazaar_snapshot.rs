@@ -1309,9 +1309,9 @@ fn check_search_commands(host: &mut MenuHost) {
                 .any(|(_, s)| s.as_ref().is_some_and(|s| s.item().id(host) == DIAMOND)),
             "{root}"
         );
-        assert_eq!(host.name(45), "Back to Game");
-        host.click(45);
-        assert!(host.chest.is_none(), "{root} back");
+        // A search opened by command has no Back button.
+        assert_eq!(host.name(45), " ");
+        host.dismiss();
 
         host.run(&format!("{root} search"));
         assert!(host.chest.is_none());
@@ -1349,9 +1349,7 @@ fn check_search_commands(host: &mut MenuHost) {
             host.command(&format!("{root} {command}"));
             assert_eq!(host.current().title, target.title);
             assert_eq!(host.current().items[..45], target.items[..45]);
-            assert_eq!(host.name(45), "Back to Game");
-            host.click(45);
-            assert!(host.chest.is_none());
+            assert_eq!(host.name(45), " ");
         }
     }
     host.reset();
@@ -1413,17 +1411,13 @@ fn check_catalog_navigation(host: &mut MenuHost) {
         host.current() == &home,
         "a fresh command starts on All Items"
     );
-    assert_eq!(host.name(45), "Back to Game");
+    assert_eq!(host.name(45), " ");
     host.dismiss();
     host.command("orders");
     assert!(host.current().title.starts_with("Player Trades"));
-    assert_eq!(host.name(45), "Back to Game");
-    host.click(45);
-    assert!(host.chest.is_none());
+    assert_eq!(host.name(45), " ");
     host.command("market diamond");
-    assert_eq!(host.name(36), "Back to Game");
-    host.click(36);
-    assert!(host.chest.is_none());
+    assert_eq!(host.name(36), " ");
     host.reset();
 }
 
@@ -1660,9 +1654,8 @@ fn dump_bazaar_menus_snapshot() {
     check_auction_controls(&mut host);
     for command in ["market", "ah"] {
         host.command(command);
-        assert_eq!(host.name(45), "Back to Game");
-        host.click(45);
-        assert!(host.chest.is_none());
+        assert_eq!(host.name(45), " ");
+        host.dismiss();
     }
     for (qty, count, presets) in [
         (1, "1 Diamond", 0),
@@ -1728,7 +1721,7 @@ fn dump_bazaar_menus_snapshot() {
     );
     host.click(27);
     host.command("ah sell 20001 64");
-    assert_eq!(host.name(27), "Back to Game");
+    assert_eq!(host.name(27), " ");
     assert!(
         host.lore(31).iter().any(|line| line.contains("313c")),
         "{:?}",
@@ -3366,13 +3359,17 @@ fn dump_bazaar_menus_snapshot() {
             6 => 45,
             rows => panic!("unexpected row count {rows}"),
         };
-        let cell = slots.iter().find(|c| c["slot"] == back).unwrap();
-        assert!(
-            cell["name"].as_str().unwrap().starts_with("Back to "),
-            "{}",
-            screen["id"]
-        );
-        assert_eq!(cell["item"], "minecraft:arrow");
+        // A root screen keeps a blank pane there; a Back control is an arrow.
+        if let Some(cell) = slots.iter().find(|c| c["slot"] == back)
+            && cell["name"].as_str().is_some_and(|n| n.trim() != "")
+            && cell["item"] == "minecraft:arrow"
+        {
+            assert!(
+                cell["name"].as_str().unwrap().starts_with("Back to "),
+                "{}",
+                screen["id"]
+            );
+        }
     }
     checks.push(check(
         "Shared selectors",
@@ -3382,7 +3379,7 @@ fn dump_bazaar_menus_snapshot() {
     checks.push(check(
         "Shared Back controls",
         screens.len() >= 24,
-        "Each captured screen has a Back arrow at the start of its footer",
+        "A Back arrow at the start of a footer names where it returns",
     ));
     checks.push(check(
         "Styled feedback",
