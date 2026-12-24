@@ -5,6 +5,8 @@ summary = "Small visual fixes: lower fire and shield, no pumpkin blur, item size
 description = """
 A port of the Fabric mod [BactroMod](https://modrinth.com/mod/bactromod) by Bactrosaurus ([source](https://github.com/Bactrosaurus/bactromod), LGPL-3.0-or-later). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 Some parts of the game cover more of your view than they need to. Fire fills the lower half of the screen, a raised shield hides what is in front of you, and a carved pumpkin blocks nearly everything. Each one is small, but they get in the way at bad moments.
 
 BactroMod collects fixes for these in one settings screen. Fire and shield sit lower, the pumpkin overlay is gone, and you can read a map in a moving boat. You can also shrink items in your hand, brighten the world and switch off six kinds of fog. Brightness and fog stay normal until you change them.

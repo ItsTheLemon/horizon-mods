@@ -5,6 +5,8 @@ summary = "Tones down, changes or turns off the camera tilt when you get hurt."
 description = """
 A port of the Fabric mod [BetterHurtCam](https://modrinth.com/mod/betterhurtcam) by uku3lig ([source](https://github.com/uku3lig/betterhurtcam), MIT). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 Every time you take damage, the camera jerks to the side. In a fight with many small hits this makes it hard to aim, and some players feel sick from it. The game gives you no key to change it while you play.
 
 BetterHurtCam softens the tilt to about a third as soon as you install it. You can set any strength, turn it off, or bring back the tilt from older versions. Keys let you change it in the middle of a fight.

@@ -5,6 +5,8 @@ summary = "Copy a chat message as text, or as a picture that looks just like the
 description = """
 A port of the Fabric mod [ChatShot](https://modrinth.com/mod/chatshot) by DeDiamondPro ([source](https://github.com/DeDiamondPro/ChatShot), LGPL-3.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 Sharing something from chat usually means a screenshot of the whole game that you then have to crop. Copying the text by hand is slow, and the colors get lost.
 
 With ChatShot you open chat, point at a message and a small copy button shows up beside it. One click copies the message as text. Shift-click makes a clean picture of it, with the game's font and colors and a see-through background. Another button in the corner makes a picture of all the chat you can see.
