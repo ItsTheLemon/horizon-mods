@@ -1,0 +1,40 @@
+id = "detailabreconst"
+kind = "native-mod"
+name = "Detail Armor Bar Reconstructed"
+summary = "An armor bar that shows what each piece is made of, its enchantments, trims and wear."
+description = """
+An unofficial port of the Fabric mod [Detail Armor Bar Reconstructed](https://modrinth.com/mod/detail-armor-bar-reconstructed) by coredex-source ([source](https://github.com/coredex-source/DetailArmorBarReconstructed), MIT). The idea, the design and the original code are theirs. Not made or endorsed by Detail Armor Bar Reconstructed's author.
+
+- **Every icon shows its material**: leather, copper, iron, gold, diamond, netherite, turtle and more.
+- **Enchantments** show as outlines: protection types, thorns and mending.
+- **Armor trims, elytra and carved heads** get their own look.
+- **Low durability warning**, and an optional durability list in the corner.
+- **Five tabs of settings** for looks, animation and position.
+
+**How to use it.** Open **Options > Mods > Detail Armor Bar Reconstructed > Config**.
+
+**Good to know.** Support for the OverflowingBars mod isn't included, as it doesn't exist on Horizon.
+
+It continues [Detail Armor Bar](https://github.com/RedLime/DetailArmorBar) by RedLime.
+
+Ported along with it: [EclipseUI](https://github.com/coredex-source) by coredex-source (MIT).
+
+**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+"""
+authors = ["coredex-source", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "MIT"
+source = "https://github.com/ItsTheLemon/horizon-detail-armor-bar-reconstructed"
+icon = "icons/detailabreconst.png"
+categories = ["utility", "equipment"]
+tags = ["hud", "armor", "durability", "port"]
+screenshots = ["screenshots/detailabreconst/mixed.jpg", "screenshots/detailabreconst/mixed2.jpg", "screenshots/detailabreconst/config.jpg"]
+
+[[versions]]
+version = "5.3.2-horizon.4"
+published = "2026-12-24"
+game = "26.4.1"
+file = "detailabreconst-5.3.2-horizon.4.hmod"
+sha256 = "d2f2b97ff9b7ed8d19b436d05ffd28aeab13cb1c038bb50cb79c0bffbeaf2548"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

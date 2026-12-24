@@ -1,0 +1,40 @@
+id = "chatnotify"
+kind = "native-mod"
+name = "ChatNotify"
+summary = "Plays a sound and highlights the message when your name or a word you pick comes up in chat."
+description = """
+An unofficial port of the Fabric mod [ChatNotify](https://modrinth.com/mod/chatnotify) by TerminalMC ([source](https://github.com/TerminalMC/ChatNotify), Apache-2.0). The idea, the design and the original code are theirs. Not made or endorsed by ChatNotify's author.
+
+- **Your name is watched** from the start. Add your own words, patterns or message types.
+- **Highlighting** in the colour and style you choose, for the word or the whole message.
+- **Any sound** in the game, with volume and pitch.
+- **More reactions**: automatic replies, titles, action bar text and toasts.
+- **Exceptions** so a trigger stays quiet when it should.
+
+**How to use it.** Open **Options > Mods > ChatNotify > Config**. Or type `/chatnotify` in chat.
+
+**Multiplayer.** Automatic replies send chat messages for you. Some servers don't allow that. None are set up at the start.
+
+**Good to know.** Chat height can't go above 100%. Patterns use Rust's regular expressions, which have no look-around. Messages for the CommandKeys mod aren't sent.
+
+Ported along with it: [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).
+
+**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+"""
+authors = ["TerminalMC", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "Apache-2.0"
+source = "https://github.com/ItsTheLemon/horizon-chat-notify"
+icon = "icons/chatnotify.png"
+categories = ["social", "utility"]
+tags = ["chat", "notifications", "sound", "port"]
+screenshots = ["screenshots/chatnotify/mention.jpg", "screenshots/chatnotify/options.jpg"]
+
+[[versions]]
+version = "3.104.2-horizon.1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "chatnotify-3.104.2-horizon.1.hmod"
+sha256 = "c594f57e68bf060572192b3e4bfe23b98269ffc5a4c78ac323744b0dc47b0ec7"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

@@ -1,0 +1,38 @@
+id = "crosshairaddons"
+kind = "native-mod"
+name = "Crosshair Addons"
+summary = "Small icons at your crosshair for elytra flight, rocket boost, hits, shields and aimed-at players."
+description = """
+An unofficial port of the Fabric mod [Crosshair Addons](https://modrinth.com/mod/crosshair-addons-public) by Walksy ([source](https://github.com/Walksy/Crosshair-Addons), MIT). The idea, the design and the original code are theirs. Not made or endorsed by Crosshair Addons's author.
+
+- **Elytra icon** while you glide, and a **rocket boost timer** that empties as the boost runs out.
+- **Hit marker** when an attack connects.
+- **Shield states**: raised, blocking and on cooldown.
+- **Entity indicator** when you aim at an entity on your list. Players are on it by default.
+- **Edit every icon.** Position, colours, animation and even the pixels can be changed.
+
+**How to use it.** Open **Options > Mods > Crosshair Addons > Config**.
+
+**Multiplayer.** The entity indicator tells you when you aim at a player, which some servers may not allow. Turn it off there.
+
+Ported along with it: [WalksyLib](https://github.com/Walksy/WalksyLib) by Walksy (MIT).
+
+**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+"""
+authors = ["Walksy", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "MIT"
+source = "https://github.com/ItsTheLemon/horizon-crosshair-addons"
+icon = "icons/crosshairaddons.png"
+categories = ["utility", "equipment"]
+tags = ["hud", "crosshair", "elytra", "pvp", "port"]
+screenshots = ["screenshots/crosshairaddons/elytra.jpg", "screenshots/crosshairaddons/rocket.jpg", "screenshots/crosshairaddons/entity.jpg", "screenshots/crosshairaddons/config.jpg"]
+
+[[versions]]
+version = "2.2.3-horizon.2"
+published = "2026-12-24"
+game = "26.4.1"
+file = "crosshairaddons-2.2.3-horizon.2.hmod"
+sha256 = "a410c3d6369d7c307f15507596981956bc9a7c25fab38ecf05bffd853be5d7f7"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
