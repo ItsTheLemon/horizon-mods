@@ -1,0 +1,37 @@
+id = "controlling"
+kind = "native-mod"
+name = "Controlling"
+summary = "Search, sort and filter your key binds, and find keys that clash."
+description = """
+An unofficial port of the Fabric mod [Controlling](https://modrinth.com/mod/controlling) by Jaredlll08 ([source](https://github.com/jaredlll08/Controlling), MIT). The idea, the design and the original code are theirs. Not made or endorsed by Controlling's author.
+
+- **Search box** on the Key Binds screen. Search by name, or type `key:` or `category:` first.
+- **Show conflicts** lists only the keys that are used twice. **Show unbound** lists the ones without a key.
+- **Sort** by action or by key.
+- **Toggle free** shows which keys nothing uses yet.
+
+**How to use it.** Open **Options > Controls > Key Binds**. The mod replaces that screen.
+
+**Good to know.** Tab and arrow keys don't move between the buttons.
+
+Ported along with it: [Searchables](https://github.com/jaredlll08/Searchables) by Jaredlll08 (MIT), [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).
+
+**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+"""
+authors = ["Jaredlll08", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "MIT"
+source = "https://github.com/ItsTheLemon/horizon-controlling"
+icon = "icons/controlling.png"
+categories = ["utility"]
+tags = ["keybinds", "controls", "search", "port"]
+screenshots = ["screenshots/controlling/search.jpg", "screenshots/controlling/keys.jpg"]
+
+[[versions]]
+version = "26.3.4"
+published = "2026-12-24"
+game = "26.4.1"
+file = "controlling-26.3.4.hmod"
+sha256 = "c17b632edb73200f0f3032ece2b0d83654b3d612d73e676d3b6835e8f0287012"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

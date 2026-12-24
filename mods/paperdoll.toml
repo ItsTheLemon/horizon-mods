@@ -1,0 +1,38 @@
+id = "paperdoll"
+kind = "native-mod"
+name = "Paper Doll"
+summary = "A small live model of your player on the HUD while you sprint, swim, crawl, crouch, fly or glide."
+description = """
+An unofficial port of the Fabric mod [Paper Doll](https://modrinth.com/mod/paper-doll) by Fuzss ([source](https://github.com/Fuzss/paperdoll), MPL-2.0). The idea, the design and the original code are theirs. Not made or endorsed by Paper Doll's author.
+
+- **A live doll of your player** in the corner, with your skin, armor and held items, moving as you move.
+- **Shows when it matters.** Sprinting, swimming, crawling, crouching, creative flight and elytra gliding turn it on. Riding, spin attacks and item use can be switched on too.
+- **The head follows your view**, sideways, up and down, or both.
+- **Place it anywhere.** Nine anchor points, offsets, size, transparency, and how long it stays.
+- **The original's config file.** `paperdoll-client.toml` has the same keys and defaults, so your Fabric file works.
+
+**How to use it.** Open **Options > Mods > Paper Doll > Config**. To keep the doll on screen all the time, set *Display Time* to 0.
+
+**Good to know.** Transparency below 100% may blend a little differently from the original.
+
+Ported along with it: [Puzzles Lib and Forge Config API Port](https://github.com/Fuzss/puzzleslib) by Fuzss (MPL-2.0), [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).
+
+**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+"""
+authors = ["Fuzss", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "MPL-2.0"
+source = "https://github.com/ItsTheLemon/horizon-paper-doll"
+icon = "icons/paperdoll.png"
+categories = ["utility", "equipment"]
+tags = ["hud", "player", "visual", "port"]
+screenshots = ["screenshots/paperdoll/day.jpg", "screenshots/paperdoll/glide.jpg", "screenshots/paperdoll/fly.jpg", "screenshots/paperdoll/crouch.jpg", "screenshots/paperdoll/config.jpg"]
+
+[[versions]]
+version = "26.3.0-horizon.2"
+published = "2026-12-24"
+game = "26.4.1"
+file = "paperdoll-26.3.0-horizon.2.hmod"
+sha256 = "7d426dd70a9d1e4f413257f69a6f732f3f0108a06d3c73a695fac777c0c2279a"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
