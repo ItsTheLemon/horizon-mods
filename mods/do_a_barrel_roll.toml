@@ -1,0 +1,40 @@
+id = "do_a_barrel_roll"
+kind = "native-mod"
+name = "Do a Barrel Roll"
+summary = "Fly the elytra like a plane: the mouse rolls and pitches, and the view tilts with you."
+description = """
+An unofficial port of the Fabric mod [Do a Barrel Roll](https://modrinth.com/mod/do-a-barrel-roll) by enjarai ([source](https://codeberg.org/enjarai/do-a-barrel-roll), GPL-3.0-only). The idea, the design and the original code are theirs. Not made or endorsed by Do a Barrel Roll's author.
+
+- **Real rolls.** The whole view turns with you, so loops and rolls work.
+- **Mouse for roll and pitch, A and D for yaw.** Every axis can also go on keys.
+- **Banking** turns you in the direction you lean.
+- **Settings for everything**: sensitivity, inverted pitch, smoothing, HUD widgets and more.
+- **Follows server rules** sent by servers that run the original mod.
+
+**How to use it.** Put on an elytra and glide. Press **I** to turn it on or off. Open **Options > Mods > Do a Barrel Roll > Config**.
+
+**Multiplayer.** It changes how the elytra is steered. Some servers don't allow that. Check the rules first. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+**Good to know.** Turning and banking with the keys was tested in game. Rolling with the mouse could not be tested automatically, so please report it if something feels off.
+
+Ported along with it: [YetAnotherConfigLib](https://github.com/isXander/YetAnotherConfigLib) by isXander (LGPL-3.0).
+
+**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+"""
+authors = ["enjarai", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "GPL-3.0-only"
+source = "https://github.com/ItsTheLemon/horizon-do-a-barrel-roll"
+icon = "icons/do_a_barrel_roll.png"
+categories = ["transportation", "game-mechanics"]
+tags = ["elytra", "flight", "camera", "port"]
+screenshots = ["screenshots/do_a_barrel_roll/roll1.jpg", "screenshots/do_a_barrel_roll/config.jpg"]
+
+[[versions]]
+version = "3.8.5-h1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "do_a_barrel_roll-3.8.5-h1.hmod"
+sha256 = "935f57f45c645825ecc04e9a1521137450ebcee0ea787b7eec404cd5367c0616"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

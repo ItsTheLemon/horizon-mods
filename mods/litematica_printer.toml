@@ -1,0 +1,37 @@
+id = "litematica_printer"
+kind = "native-mod"
+name = "Litematica Printer"
+summary = "Places the blocks of your Litematica schematic for you as you walk past. Needs Litematica."
+description = """
+An unofficial port of the Fabric mod [Litematica Printer](https://github.com/aria1th/litematica-printer) by aria1th and EatMyVenom ([source](https://github.com/aria1th/litematica-printer), CC0-1.0). The idea, the design and the original code are theirs. Not made or endorsed by Litematica Printer's author.
+
+- **Places schematic blocks around you** while you hold the use key in easy place mode.
+- **Handles direction and state**: stairs, doors, repeaters, observers and other blocks that care which way they face.
+- **Limits you control**: range, blocks per tick and delay.
+- **Extra jobs you can switch on**: breaking wrong blocks, clearing fluids or snow, and taking items from your inventory.
+
+**How to use it.** Install [Litematica for Horizon](https://github.com/ItsTheLemon/horizon-litematica) too. Turn on *easyPlaceMode* in Litematica's settings (**M + C**), then hold the use key near a schematic. The printer's options are in the same list.
+
+**Multiplayer.** It places blocks for you. Many servers forbid that. It does nothing until you turn on easy place mode. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+**Good to know.** Bedrock breaking does not work in singleplayer. *printerAutoPrint*, which prints without holding a key, is an addition of this port. It starts off.
+
+**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+"""
+authors = ["aria1th and EatMyVenom", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "CC0-1.0"
+source = "https://github.com/ItsTheLemon/horizon-litematica-printer"
+icon = "icons/litematica_printer.png"
+categories = ["utility"]
+tags = ["schematic", "building", "automation", "port"]
+screenshots = ["screenshots/litematica_printer/before.jpg", "screenshots/litematica_printer/during.jpg", "screenshots/litematica_printer/after.jpg"]
+
+[[versions]]
+version = "7.2.3-h1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "litematica_printer-7.2.3-h1.hmod"
+sha256 = "8b91be18a295fa7ed39a22c7b7426fb6913de5518912afc07ed6c4ef8e8431e0"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
