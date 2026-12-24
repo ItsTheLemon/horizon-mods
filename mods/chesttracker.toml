@@ -1,0 +1,34 @@
+id = "chesttracker"
+kind = "native-mod"
+name = "Chest Tracker"
+summary = "Remembers what is in your containers and shows you where an item is."
+description = """
+An unofficial port of the Fabric mod [Chest Tracker](https://modrinth.com/mod/chest-tracker) by JackFred ([source](https://github.com/JackFred2/ChestTracker), LGPL-3.0-only). The idea, the design and the original code are theirs. Not made or endorsed by Chest Tracker's author.
+
+- See the README.
+
+**How to use it.** Open **Options > Mods > Chest Tracker > Config**.
+
+**Multiplayer.** It remembers what was in containers you opened and marks them in the world. Some servers don't allow that. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+Ported along with it: [Where Is It](https://github.com/JackFred2/WhereIsIt) by JackFred (LGPL-3.0), [JackFredLib](https://github.com/JackFred2/JackFredLib) by JackFred (LGPL-3.0), [Searchables](https://github.com/jaredlll08/searchables) by jaredlll08 (MIT), [YetAnotherConfigLib](https://github.com/isXander/YetAnotherConfigLib) by isXander (LGPL-3.0).
+
+**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+"""
+authors = ["JackFred", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "LGPL-3.0-only"
+source = "https://github.com/ItsTheLemon/horizon-chest-tracker"
+icon = "icons/chesttracker.png"
+categories = ["storage", "utility"]
+tags = ["chests", "search", "inventory", "port"]
+screenshots = ["screenshots/chesttracker/list.jpg", "screenshots/chesttracker/barrel.jpg"]
+
+[[versions]]
+version = "2.8.4"
+published = "2026-12-25"
+game = "26.4.1"
+file = "chesttracker-2.8.4.hmod"
+sha256 = "ed46a8be4d8c30a5d7bfdecd6d1e019791810235539c681c4aae4109c4aef60b"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
