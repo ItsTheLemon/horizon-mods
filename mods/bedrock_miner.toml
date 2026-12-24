@@ -1,0 +1,40 @@
+id = "bedrock_miner"
+kind = "native-mod"
+name = "Auto Bedrock Breaker"
+summary = "Breaks bedrock with pistons and redstone torches, one block at a time or a whole area."
+description = """
+An unofficial port of the Fabric mod [Auto Bedrock Breaker](https://github.com/ItsTheLemon/Auto-Bedrock-Breaker) by LXYan2333 and ItsTheLemon ([source](https://github.com/ItsTheLemon/Auto-Bedrock-Breaker), GPL-3.0). The idea, the design and the original code are theirs. Not made or endorsed by Auto Bedrock Breaker's author.
+
+- **One click per block.** Aim at bedrock, and the mod does the piston trick for you.
+- **Whole areas.** Set two corners and let it work through the blocks in reach.
+- **Settings and hotkeys** in the MaLiLib style.
+
+**How to use it.** Press **Left Alt + B + M** to turn it on, then hit a bedrock block. **Left Alt + B + C** opens the settings; the area options are in the *Auto Mine* tab. `/bedrockbreaker automate on`, `off` and `status` control the area mode. You need pistons, redstone torches, slime blocks and a fast pickaxe.
+
+**Multiplayer.** It places and breaks blocks for you with a game trick. Many servers forbid that. It starts off. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+**Good to know.** It needs free space next to the block for the piston and the torch.
+
+The original mod is Fabric-Bedrock-Miner by LXYan2333, itself a rework of earlier bedrock miner mods. Auto Bedrock Breaker is ItsTheLemon's own Fabric version of it, and this is the port of that version.
+
+Ported along with it: [MaLiLib](https://github.com/sakura-ryoko/malilib) by masa and sakura-ryoko (LGPL-3.0).
+
+**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+"""
+authors = ["LXYan2333 and ItsTheLemon", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "GPL-3.0"
+source = "https://github.com/ItsTheLemon/horizon-auto-bedrock-breaker"
+icon = "icons/bedrock_miner.png"
+categories = ["utility"]
+tags = ["bedrock", "automation", "mining", "port"]
+screenshots = ["screenshots/bedrock_miner/work.jpg", "screenshots/bedrock_miner/work2.jpg", "screenshots/bedrock_miner/area2.jpg", "screenshots/bedrock_miner/config.jpg"]
+
+[[versions]]
+version = "1.1.0-h1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "bedrock_miner-1.1.0-h1.hmod"
+sha256 = "8c704b16857f00fad66e352d4b086182261422bb223a80febe97daca6ba5bcc9"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
