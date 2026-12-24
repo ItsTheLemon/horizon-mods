@@ -5,6 +5,8 @@ summary = "New particles when you place, break and use blocks and items, from fa
 description = """
 A port of the Fabric mod [Particle Interactions](https://modrinth.com/mod/particle-interactions) by Enchanted_Games ([source](https://github.com/Enchanted-Games/block-place-particles), CC-BY-NC-4.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 In the normal game, a cherry tree and a stone wall break the same way: into tiny squares. Placing a block, stripping a log or lighting a fire shows little or nothing at all.
 
 Particle Interactions gives these moments their own look. Leaves break into leaves, flowers into petals and grass into blades. Flint and steel throws sparks that bounce on the floor. Furnaces glow, campfires send up embers, and running through tall grass stirs it up. Nothing about how the game plays changes. It is only for the eyes.

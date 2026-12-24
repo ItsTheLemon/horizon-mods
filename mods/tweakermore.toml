@@ -5,6 +5,8 @@ summary = "A big box of tweaks: container helpers, info overlays, render switche
 description = """
 A port of the Fabric mod [TweakerMore](https://modrinth.com/mod/tweakermore) by Fallen_Breath ([source](https://github.com/Fallen-Breath/tweakermore), LGPL-3.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 Technical players keep running into small things the normal game does not tell you or does not let you change. How long until this hopper moves again? What is in that shulker box? Why does the fog hide my build? TweakerMore collects answers to many of these in one mod.
 
 It is a long list of switches. After you install it, nothing changes until you turn something on. Then you may see a number float over a hopper, a small icon on each shulker box, or a storage room without beacon beams. Most switches can have their own hotkey, so you can flip them while you play.

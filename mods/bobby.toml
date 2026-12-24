@@ -5,6 +5,8 @@ summary = "See farther than the server allows: chunks you have visited are saved
 description = """
 A port of the Fabric mod [Bobby](https://modrinth.com/mod/bobby) by Johni0702 ([source](https://github.com/Johni0702/bobby), LGPL-3.0-or-later). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 A server decides how much land it sends you. Many send only 5 to 10 chunks, so the world ends in fog close by, even if your computer could show far more.
 
 Bobby remembers. Every chunk you leave behind is saved on your computer and stays on the screen, out to your own render distance. The more you travel, the more you see: your base stays on the horizon, and the road you came along does not vanish behind you. When you come back another day, the land is still there.
