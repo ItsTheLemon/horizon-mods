@@ -5,6 +5,8 @@ summary = "Breaks bedrock with pistons and redstone torches, one block at a time
 description = """
 A port of the Fabric mod [Auto Bedrock Breaker](https://github.com/ItsTheLemon/Auto-Bedrock-Breaker) by LXYan2333 and ItsTheLemon ([source](https://github.com/ItsTheLemon/Auto-Bedrock-Breaker), GPL-3.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 Bedrock can't be mined, but there is a known piston trick that removes it. By hand it needs fast and exact timing, and most tries fail. This mod does the trick for you.
 
 You hit a bedrock block once. The mod places a torch and a piston, breaks them at the right moment, and the bedrock is gone. Then it picks up the parts it placed. For a whole floor, you mark two corners and type one command. The mod then walks around in the box, mines, collects drops and eats until the box is empty.
