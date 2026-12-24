@@ -13,6 +13,8 @@ An unofficial port of the Fabric mod [Detail Armor Bar Reconstructed](https://mo
 
 **How to use it.** Open **Options > Mods > Detail Armor Bar Reconstructed > Config**.
 
+**Multiplayer.** Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
 **Good to know.** Support for the OverflowingBars mod isn't included, as it doesn't exist on Horizon.
 
 It continues [Detail Armor Bar](https://github.com/RedLime/DetailArmorBar) by RedLime.

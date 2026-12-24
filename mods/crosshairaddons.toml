@@ -13,7 +13,7 @@ An unofficial port of the Fabric mod [Crosshair Addons](https://modrinth.com/mod
 
 **How to use it.** Open **Options > Mods > Crosshair Addons > Config**.
 
-**Multiplayer.** The entity indicator tells you when you aim at a player, which some servers may not allow. Turn it off there.
+**Multiplayer.** The entity indicator tells you when you aim at a player, which some servers may not allow. Turn it off there. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
 
 Ported along with it: [WalksyLib](https://github.com/Walksy/WalksyLib) by Walksy (MIT).
 

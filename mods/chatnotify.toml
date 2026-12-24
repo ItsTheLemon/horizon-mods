@@ -13,7 +13,7 @@ An unofficial port of the Fabric mod [ChatNotify](https://modrinth.com/mod/chatn
 
 **How to use it.** Open **Options > Mods > ChatNotify > Config**. Or type `/chatnotify` in chat.
 
-**Multiplayer.** Automatic replies send chat messages for you. Some servers don't allow that. None are set up at the start.
+**Multiplayer.** Automatic replies send chat messages for you. Some servers don't allow that. None are set up at the start. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
 
 **Good to know.** Chat height can't go above 100%. Patterns use Rust's regular expressions, which have no look-around. Messages for the CommandKeys mod aren't sent.
 
