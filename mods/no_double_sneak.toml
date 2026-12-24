@@ -1,0 +1,33 @@
+id = "no_double_sneak"
+kind = "native-mod"
+name = "No Double Sneak"
+summary = "Fixes the sneak animation playing twice on laggy servers (MC-159163)."
+description = """
+An unofficial port of the Fabric mod [No Double Sneak](https://modrinth.com/mod/no-double-sneak) by Blackilykat ([source](https://github.com/Blackilykat/no_double_sneak), MIT). The idea, the design and the original code are theirs. Not made or endorsed by No Double Sneak's author.
+
+- **One sneak, one animation.** With lag, the game shows your player going down, up and down again. This fixes it.
+- **Nothing to set up.**
+
+**How to use it.** Put it in and play. You see the difference in third person.
+
+**Multiplayer.** Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+"""
+authors = ["Blackilykat", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "MIT"
+source = "https://github.com/ItsTheLemon/horizon-no-double-sneak"
+icon = "icons/no_double_sneak.png"
+categories = ["utility"]
+tags = ["bugfix", "sneak", "multiplayer", "port"]
+screenshots = ["screenshots/no_double_sneak/sneak.jpg", "screenshots/no_double_sneak/up.jpg"]
+
+[[versions]]
+version = "1.1.0"
+published = "2026-12-24"
+game = "26.4.1"
+file = "no_double_sneak-1.1.0.hmod"
+sha256 = "8384e2f110870099e2a104cb04369a7f4f42ddb2f8e096fbf2c5380601336416"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

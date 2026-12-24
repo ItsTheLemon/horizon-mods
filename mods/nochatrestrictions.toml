@@ -1,0 +1,36 @@
+id = "nochatrestrictions"
+kind = "native-mod"
+name = "No Chat Restrictions"
+summary = "Lets you use chat and multiplayer even if your Microsoft account settings switch them off."
+description = """
+An unofficial port of the Fabric mod [No Chat Restrictions](https://modrinth.com/mod/no-chat-restrictions) by Aizistral ([source](https://github.com/Aizistral-Studios/No-Chat-Restrictions), WTFPL). The idea, the design and the original code are theirs. Not made or endorsed by No Chat Restrictions's author.
+
+- **Chat stays usable** when the account's settings would hide or block it.
+- **Multiplayer stays usable** when the account's settings would grey it out.
+- **Nothing to set up.** Two switches in a small config file.
+
+**How to use it.** Put it in and play. The switches are in `config/NoChatRestrictions.json`.
+
+**Multiplayer.** Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+**Good to know.** It only lifts checks in your own game. It doesn't get around a server's bans, mutes or rules. A ban notice that was already waiting can still show once.
+
+**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+"""
+authors = ["Aizistral", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "WTFPL"
+source = "https://github.com/ItsTheLemon/horizon-no-chat-restrictions"
+icon = "icons/nochatrestrictions.png"
+categories = ["utility", "social"]
+tags = ["chat", "multiplayer", "port"]
+screenshots = ["screenshots/nochatrestrictions/sent.jpg", "screenshots/nochatrestrictions/typing.jpg", "screenshots/nochatrestrictions/chat_options.jpg"]
+
+[[versions]]
+version = "1.4.0-horizon.1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "nochatrestrictions-1.4.0-horizon.1.hmod"
+sha256 = "01fd1f30c6a2cdbd665bf392f9e848bccbf930b5f32f199e5a795dd9e5fca2ea"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

@@ -1,0 +1,40 @@
+id = "reacharound"
+kind = "native-mod"
+name = "Reacharound"
+summary = "Place blocks past the edge you stand on, like in Bedrock Edition."
+description = """
+An unofficial port of the Fabric mod [Reacharound](https://modrinth.com/mod/reacharound) by spAnser ([source](https://github.com/spAnser/reacharound), CC-BY-NC-SA-3.0). The idea, the design and the original code are theirs. Not made or endorsed by Reacharound's author.
+
+- **Bridge without leaning over the edge.** Stand at the edge, look down, and the next block goes in front of or below you.
+- **A 3D outline** shows where the block will go. A 2D marker at the crosshair can be used too.
+- **Works with either hand**, sideways, straight down, or both.
+
+**How to use it.** **Turn it on first**: **Options > Mods > Reacharound > Config**, then *Enabled*. You can also bind the *toggle* key.
+
+**Multiplayer.** Placement helpers can be against a server's rules or set off its anticheat. Check the rules first. It is off until you turn it on. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+**Good to know.** The original starts turned on. This port starts turned off, because some servers don't allow it.
+
+The core of Reacharound comes from [Quark](https://github.com/VazkiiMods/Quark) by Vazkii. The licence allows no commercial use.
+
+Ported along with it: [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).
+
+**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+"""
+authors = ["spAnser", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "CC-BY-NC-SA-3.0"
+source = "https://github.com/ItsTheLemon/horizon-reacharound"
+icon = "icons/reacharound.png"
+categories = ["game-mechanics", "utility"]
+tags = ["building", "placement", "bridging", "port"]
+screenshots = ["screenshots/reacharound/edge.jpg", "screenshots/reacharound/placed.jpg", "screenshots/reacharound/config.jpg"]
+
+[[versions]]
+version = "1.4.2"
+published = "2026-12-24"
+game = "26.4.1"
+file = "reacharound-1.4.2.hmod"
+sha256 = "cfadd6c6e455fcd2afa1e54e46f3c6b5739f266ec0b23661c598b64e8df4efca"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
