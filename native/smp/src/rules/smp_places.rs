@@ -65,6 +65,7 @@ impl Default for Config {
                 "Be respectful to everyone.".into(),
                 "No griefing, no stealing, no cheats.".into(),
                 "The currency is earned in game only: never bought or sold for real money.".into(),
+                "No robots or AI agents.".into(),
             ],
             spawn_radius: 250,
             rtp_min_distance: 500,
@@ -75,6 +76,23 @@ impl Default for Config {
             rtp_near_distance: 500,
         }
     }
+}
+
+/// `/rules` before robots and AI agents were ruled out.
+const OLD_RULES: [&str; 3] = [
+    "Be respectful to everyone.",
+    "No griefing, no stealing, no cheats.",
+    "The currency is earned in game only: never bought or sold for real money.",
+];
+
+/// The old default rules, moved to today's when a server never changed them.
+/// True when something changed.
+pub fn migrate(config: &mut Config) -> bool {
+    if config.rules == OLD_RULES {
+        config.rules = Config::default().rules;
+        return true;
+    }
+    false
 }
 
 /// A place in a level.
@@ -2221,8 +2239,26 @@ mod tests {
         );
         assert_eq!(go[0].spread, 250, "the spawn is fuzzed by default");
         let out = p.command(&player(A, 0), &here, 0, "rules").unwrap();
-        assert_eq!(out.len(), 4);
+        assert_eq!(out.len(), 5);
+        assert_eq!(out[4], smp_style::info("4. No robots or AI agents."));
         let _ = std::fs::remove_dir_all(d);
+    }
+
+    #[test]
+    fn the_old_default_rules_become_todays_and_edited_ones_stay() {
+        let mut old = Config {
+            rules: OLD_RULES.map(String::from).to_vec(),
+            ..Config::default()
+        };
+        assert!(migrate(&mut old));
+        assert_eq!(old, Config::default());
+        assert!(!migrate(&mut old), "only once");
+        let mut edited = Config {
+            rules: vec!["Be kind.".into()],
+            ..Config::default()
+        };
+        assert!(!migrate(&mut edited));
+        assert_eq!(edited.rules, ["Be kind."]);
     }
 
     #[test]

@@ -415,6 +415,8 @@ fn open(dir: PathBuf, host: &dyn mod_api::Host) -> Smp {
     let write = smp_market::migrate(&mut config.market) | write;
     // 0.13's sidebar title, never edited: today's.
     let write = smp_board::migrate(&mut config.board) | write;
+    // The default rules, never edited: today's.
+    let write = smp_places::migrate(&mut config.places) | write;
     let write = config.auction.migrate_duration() | write;
     let write = config.chunk_loaders.migrate_defaults() | write;
     if write && let Err(e) = smp_store::write_json(&config_path, &config) {
