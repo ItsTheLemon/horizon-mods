@@ -5,6 +5,8 @@ summary = "Small icons at your crosshair for elytra flight, rocket boost, hits, 
 description = """
 A port of the Fabric mod [Crosshair Addons](https://modrinth.com/mod/crosshair-addons-public) by Walksy ([source](https://github.com/Walksy/Crosshair-Addons), MIT). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 In a fight or in the air you look at the crosshair, but the things you need to know are elsewhere. Did the arrow hit? Is the elytra on? How long will this rocket still push?
 
 This mod answers those questions with small pixel icons right at the crosshair. An elytra icon sits below it while you wear one. A little rocket shrinks as the boost runs out. A cross flashes when your arrow hits, and brackets close around the crosshair when you aim at a player. The icons invert the colors behind them as the crosshair does, so they stay readable. You can redraw, move, resize or switch off every one.

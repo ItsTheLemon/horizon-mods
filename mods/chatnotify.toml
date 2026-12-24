@@ -5,6 +5,8 @@ summary = "Plays a sound and highlights the message when your name or a word you
 description = """
 A port of the Fabric mod [ChatNotify](https://modrinth.com/mod/chatnotify) by TerminalMC ([source](https://github.com/TerminalMC/ChatNotify), Apache-2.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 On a busy server, chat moves fast. Someone says your name and it is gone before you look. The game has no way to tell you.
 
 ChatNotify watches chat for you. When your name comes up, it turns yellow in the message and a bell plays. That works from the start. After that you can add your own words, such as a friend's name or an item you want to trade, and give each one its own color, sound and rules.

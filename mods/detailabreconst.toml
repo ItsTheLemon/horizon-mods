@@ -5,6 +5,8 @@ summary = "An armor bar that shows what each piece is made of, its enchantments,
 description = """
 A port of the Fabric mod [Detail Armor Bar Reconstructed](https://modrinth.com/mod/detail-armor-bar-reconstructed) by coredex-source ([source](https://github.com/coredex-source/DetailArmorBarReconstructed), MIT). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 The normal armor bar is ten grey chestplates. It tells you how many armor points you have and nothing else. You cannot see which piece gives them, whether it is enchanted, or that your boots are about to break.
 
 With this mod every icon on the bar is drawn as the piece it comes from. A diamond chestplate gives diamond icons, golden boots give golden ones, and an elytra gets its own icon at the end. Enchanted pieces glow in the color of their protection type, trims show as a colored accent, and you get a sound and a message when a piece is nearly worn out.
