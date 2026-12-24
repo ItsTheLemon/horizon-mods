@@ -13,6 +13,8 @@ An unofficial port of the Fabric mod [Armor Poser](https://modrinth.com/mod/armo
 
 **How to use it.** Sneak and use an armor stand with an empty hand.
 
+**Multiplayer.** Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
 **Good to know.** In multiplayer the server decides if stands can be edited: it needs the mod as well. The pose list can't be moved through with the arrow keys.
 
 Ported along with it: [Puzzles Lib and Forge Config API Port](https://github.com/Fuzss/puzzleslib) by Fuzss (MPL-2.0), [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).

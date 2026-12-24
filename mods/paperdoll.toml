@@ -13,6 +13,8 @@ An unofficial port of the Fabric mod [Paper Doll](https://modrinth.com/mod/paper
 
 **How to use it.** Open **Options > Mods > Paper Doll > Config**. To keep the doll on screen all the time, set *Display Time* to 0.
 
+**Multiplayer.** Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
 **Good to know.** Transparency below 100% may blend a little differently from the original.
 
 Ported along with it: [Puzzles Lib and Forge Config API Port](https://github.com/Fuzss/puzzleslib) by Fuzss (MPL-2.0), [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).

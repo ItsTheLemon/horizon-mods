@@ -12,6 +12,8 @@ An unofficial port of the Fabric mod [Controlling](https://modrinth.com/mod/cont
 
 **How to use it.** Open **Options > Controls > Key Binds**. The mod replaces that screen.
 
+**Multiplayer.** Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
 **Good to know.** Tab and arrow keys don't move between the buttons.
 
 Ported along with it: [Searchables](https://github.com/jaredlll08/Searchables) by Jaredlll08 (MIT), [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).
