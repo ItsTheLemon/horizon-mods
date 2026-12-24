@@ -1,0 +1,34 @@
+id = "betterf3_port"
+kind = "native-mod"
+name = "BetterF3"
+summary = "Turns the F3 screen into tidy, color coded modules that you can arrange yourself."
+description = """
+An unofficial port of the Fabric mod [BetterF3](https://modrinth.com/mod/betterf3) by cominixo and TreyRuffy ([source](https://github.com/TreyRuffy/BetterF3), MIT). The idea, the design and the original code are theirs. Not made or endorsed by BetterF3's author.
+
+- See the README.
+
+**How to use it.** Open **Options > Mods > BetterF3 > Config**.
+
+**Multiplayer.** Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+Ported along with it: [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).
+
+**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+"""
+authors = ["cominixo and TreyRuffy", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "MIT"
+source = "https://github.com/ItsTheLemon/horizon-betterf3"
+icon = "icons/betterf3_port.png"
+categories = ["utility"]
+tags = ["f3", "debug", "hud", "port"]
+screenshots = ["screenshots/betterf3_port/f3.jpg", "screenshots/betterf3_port/modules.jpg", "screenshots/betterf3_port/menu.jpg"]
+
+[[versions]]
+version = "20.0.0-horizon.1"
+published = "2026-12-25"
+game = "26.4.1"
+file = "betterf3_port-20.0.0-horizon.1.hmod"
+sha256 = "5e86150a5ac2cf9dc57d38f53dea24c677eed8f732907cb8aa85d1e6596a0af7"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
