@@ -5,6 +5,8 @@ summary = "Hold the use key to place clean lines of blocks, without stray blocks
 description = """
 A port of the Fabric mod [Smart Block Placement](https://modrinth.com/mod/smartblockplacement) by Enderium ([source](https://github.com/Ender-Fake/SmartBlockPlacement), MIT). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 If you hold the use key in the normal game, a block is placed every few ticks, no matter where you look. Move too slowly and you stack blocks towards your own face. Move too fast and you leave gaps. So most people click once for every block.
 
 Smart Block Placement ties placing to your aim. Hold the use key, move your view along a wall or floor, and a block goes down each time the crosshair reaches a new spot. Hold still and nothing more is placed. Floors, walls and long rows become one calm movement.

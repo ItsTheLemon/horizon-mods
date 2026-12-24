@@ -5,6 +5,8 @@ summary = "Rerolls a villager's trades by itself until the trade you want comes 
 description = """
 A port of the Fabric mod [Villager Trade Reroller](https://modrinth.com/mod/villager-trade-reroller) by Joplayz ([source](https://github.com/Joplayz/villager-reroll), MIT). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 A new villager's first trades are random. To get the one you want, such as a cheap Mending book from a librarian, you break its workstation, wait for it to lose its job, place the workstation again, open the trades and look. Then you do it again, often for an hour.
 
 This mod does that loop for you. You pick a villager and its workstation, say which trade you want and how much you will pay, and press a key. A small panel counts the attempts while you watch. When the trade comes up, everything stops, a sound plays and the trade window stays open so you can buy it.
