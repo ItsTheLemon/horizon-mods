@@ -1,0 +1,37 @@
+id = "betterhurtcam"
+kind = "native-mod"
+name = "BetterHurtCam"
+summary = "Tones down, changes or turns off the camera tilt when you get hurt."
+description = """
+An unofficial port of the Fabric mod [BetterHurtCam](https://modrinth.com/mod/betterhurtcam) by uku3lig ([source](https://github.com/uku3lig/betterhurtcam), MIT). The idea, the design and the original code are theirs. Not made or endorsed by BetterHurtCam's author.
+
+- **Set the strength** of the hurt tilt, or turn it off. It starts at 0.3 of the normal strength.
+- **Two tilt types**: the modern one that follows the hit's direction, or the old straight one.
+- **Stop the hearts from blinking** if that bothers you.
+- **Keys**: F8 turns it on or off, F7 and F6 change the strength.
+
+**How to use it.** Open **Options > Mods > BetterHurtCam > Config**.
+
+**Good to know.** The `/ukulib` menu isn't included. Use the Mods page instead.
+
+Ported along with it: [ukulib](https://github.com/uku3lig/ukulib) by uku3lig (MPL-2.0), [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).
+
+**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+"""
+authors = ["uku3lig", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "MIT"
+source = "https://github.com/ItsTheLemon/horizon-better-hurt-cam"
+icon = "icons/betterhurtcam.png"
+categories = ["utility"]
+tags = ["camera", "accessibility", "pvp", "port"]
+screenshots = ["screenshots/betterhurtcam/hurt.jpg", "screenshots/betterhurtcam/config.jpg"]
+
+[[versions]]
+version = "1.15.0"
+published = "2026-12-24"
+game = "26.4.1"
+file = "betterhurtcam-1.15.0.hmod"
+sha256 = "c46987888c6a9a31bf900fe4973250ab36ece6bb94464188e4a0e2fb03d34838"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

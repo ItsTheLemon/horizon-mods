@@ -1,0 +1,37 @@
+id = "chatshot"
+kind = "native-mod"
+name = "ChatShot"
+summary = "Copy a chat message as text, or as a picture that looks just like the chat."
+description = """
+An unofficial port of the Fabric mod [ChatShot](https://modrinth.com/mod/chatshot) by DeDiamondPro ([source](https://github.com/DeDiamondPro/ChatShot), LGPL-3.0). The idea, the design and the original code are theirs. Not made or endorsed by ChatShot's author.
+
+- **A copy button** next to a message when you hover over it in the open chat.
+- **Text or picture.** Choose what a click and a shift-click do.
+- **Pictures look like the game**, with colours, and can be saved to your screenshots folder.
+- **A button for the whole visible chat** in the corner.
+
+**How to use it.** Open chat, point at a message, and click the button. Settings: **Options > Mods > ChatShot > Config**.
+
+**Good to know.** Copying a picture to the clipboard works on macOS only for now. On Windows and Linux, turn on *Save Image* instead.
+
+Ported along with it: [YetAnotherConfigLib](https://github.com/isXander/YetAnotherConfigLib) by isXander (LGPL-3.0).
+
+**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+"""
+authors = ["DeDiamondPro", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "LGPL-3.0"
+source = "https://github.com/ItsTheLemon/horizon-chatshot"
+icon = "icons/chatshot.png"
+categories = ["social", "utility"]
+tags = ["chat", "screenshot", "clipboard", "port"]
+screenshots = ["screenshots/chatshot/chat.jpg"]
+
+[[versions]]
+version = "1.0.11"
+published = "2026-12-24"
+game = "26.4.1"
+file = "chatshot-1.0.11.hmod"
+sha256 = "dccc85f3db89b5ccfa526c46f91168d8e23a96aaffbad3bd39132122cef5dc04"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
