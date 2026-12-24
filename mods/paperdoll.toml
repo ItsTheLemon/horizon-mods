@@ -5,6 +5,8 @@ summary = "A small live model of your player on the HUD while you sprint, swim, 
 description = """
 A port of the Fabric mod [Paper Doll](https://modrinth.com/mod/paper-doll) by Fuzss ([source](https://github.com/Fuzss/paperdoll), MPL-2.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 In first person you never see your own player. You can't check your armor, your cape or what your pose looks like without switching the camera. The game also gives you little sign that you are still sprinting or crouching.
 
 Paper Doll puts a small live model of you in a corner of the screen. Start to sprint, crouch, swim or glide and the doll shows up, doing the same thing. Stop, and it goes away again less than a second later. Its head turns a little as you look around.

@@ -5,6 +5,8 @@ summary = "Pose armor stands from a screen: arms, legs, rotation, size, presets 
 description = """
 A port of the Fabric mod [Armor Poser](https://modrinth.com/mod/armor-poser) by Mrbysco ([source](https://github.com/Mrbysco/Armor-Poser), MIT). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 Armor stands in Java Edition only stand straight, with no arms. To pose one you need long commands and a lot of trial and error. So most stands in most builds look the same.
 
 Armor Poser gives every armor stand its own screen. Sneak, right-click a stand, and set the angle of each arm and leg while you watch it move. Pick one of 24 ready poses or save your own. You can turn, resize and move the stand, hide it, and line up the item it holds so that it lies flat on a table.
