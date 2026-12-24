@@ -3,22 +3,47 @@ kind = "native-mod"
 name = "BetterHurtCam"
 summary = "Tones down, changes or turns off the camera tilt when you get hurt."
 description = """
-An unofficial port of the Fabric mod [BetterHurtCam](https://modrinth.com/mod/betterhurtcam) by uku3lig ([source](https://github.com/uku3lig/betterhurtcam), MIT). The idea, the design and the original code are theirs. Not made or endorsed by BetterHurtCam's author.
+A port of the Fabric mod [BetterHurtCam](https://modrinth.com/mod/betterhurtcam) by uku3lig ([source](https://github.com/uku3lig/betterhurtcam), MIT). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
-- **Set the strength** of the hurt tilt, or turn it off. It starts at 0.3 of the normal strength.
-- **Two tilt types**: the modern one that follows the hit's direction, or the old straight one.
-- **Stop the hearts from blinking** if that bothers you.
-- **Keys**: F8 turns it on or off, F7 and F6 change the strength.
+Every time you take damage, the camera jerks to the side. In a fight with many small hits this makes it hard to aim, and some players feel sick from it. The game gives you no key to change it while you play.
 
-**How to use it.** Open **Options > Mods > BetterHurtCam > Config**.
+BetterHurtCam softens the tilt to about a third as soon as you install it. You can set any strength, turn it off, or bring back the tilt from older versions. Keys let you change it in the middle of a fight.
 
-**Multiplayer.** Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+## Features
 
-**Good to know.** The `/ukulib` menu isn't included. Use the Mods page instead.
+- **Set the strength.** The multiplier starts at 0.30, so the tilt is 30% of the normal strength. 1 is the normal tilt, 0 is none, and more than 1 is stronger.
+- **Turn it off.** Switch the tilt off in the settings or with a key. The camera then stays still when you are hit.
+- **Two kinds of tilt.** **Yaw-based** leans according to where the damage came from. **Old** always leans the same way, as in 1.19.3 and earlier.
+- **No blinking hearts.** The health bar flashes when you lose or gain health. You can stop that.
+- **Change it while you play.** Three keys turn the tilt on or off and make it stronger or weaker by 0.1. The new value shows above your hotbar.
+- **Covers the death tilt.** When you die, the camera falls over to the side. The same strength counts for that, and turning the mod's tilt off removes it.
+
+## Getting started
+
+1. Take some damage, for example from a short fall. The tilt is already softer.
+2. Press **F7** or **F6** to make it stronger or weaker, and **F8** to turn it on or off.
+3. For an exact number and the other options, open **Options > Mods > BetterHurtCam > Config**.
+
+## Keys
+
+- **Toggle HurtCam** (`F8`): Turns the tilt on or off and says so on screen.
+- **Increase HurtCam Strength** (`F7`): Adds 0.1 to the multiplier.
+- **Decrease HurtCam Strength** (`F6`): Takes 0.1 off the multiplier.
+
+## Multiplayer
+
+Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- The `/ukulib` menu isn't included. Use the Mods page instead.
+- The config file has the same name and options as the Fabric mod: `config/betterhurtcam.toml`.
 
 Ported along with it: [ukulib](https://github.com/uku3lig/ukulib) by uku3lig (MPL-2.0), [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).
 
-**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-better-hurt-cam#readme).
+
+**Build requirement.** 1.15.0 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
 """
 authors = ["uku3lig", "ItsTheLemon"]
 owners = ["ItsTheLemon"]
