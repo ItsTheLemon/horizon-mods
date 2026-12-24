@@ -1,0 +1,35 @@
+id = "jeremyseqsdamageindicators"
+kind = "native-mod"
+name = "JeremySeq's Damage Indicators"
+summary = "Damage numbers, a hit marker, and an arrow that shows where the damage came from."
+description = """
+An unofficial port of the Fabric mod [JeremySeq's Damage Indicators](https://github.com/JeremySeq/DamageIndicators) by JeremySeq ([source](https://github.com/JeremySeq/DamageIndicators), MIT). The idea, the design and the original code are theirs. Not made or endorsed by JeremySeq's Damage Indicators's author.
+
+- **Damage numbers** pop up on everything you hurt.
+- **Directional arrow** around the crosshair, pointing to whatever hit you.
+- **Hit marker** when your attack lands.
+- **Health bars** over mobs and a **blood overlay** when you are hurt.
+
+**How to use it.** Switches for each part are in **Options > Mods**.
+
+**Multiplayer.** It shows other creatures' damage and health, which some servers don't allow. Check the rules of a server before you use it there. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+"""
+authors = ["JeremySeq", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "MIT"
+source = "https://github.com/ItsTheLemon/horizon-damage-indicators"
+icon = "icons/jeremyseqsdamageindicators.png"
+categories = ["utility"]
+tags = ["hud", "combat", "damage", "port"]
+screenshots = ["screenshots/jeremyseqsdamageindicators/hit.jpg", "screenshots/jeremyseqsdamageindicators/hurt.jpg", "screenshots/jeremyseqsdamageindicators/blood.jpg"]
+
+[[versions]]
+version = "2.3.1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "jeremyseqsdamageindicators-2.3.1.hmod"
+sha256 = "91d526b3e1ebd8c8d9f6e19e2789ed18f0fbb8cbfb2560c48a159ce553551b50"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

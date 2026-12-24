@@ -1,0 +1,36 @@
+id = "mobnumericalindicator"
+kind = "native-mod"
+name = "Mob Numerical Indicator"
+summary = "Health and armor of mobs as clear numbers above their heads."
+description = """
+An unofficial port of the Fabric mod [Mob Numerical Indicator](https://modrinth.com/mod/mob-numerical-indicator) by Armaninyow ([source](https://github.com/armaninyow/Mob-Numerical-Indicator), CC0-1.0). The idea, the design and the original code are theirs. Not made or endorsed by Mob Numerical Indicator's author.
+
+- **Health and armor as numbers** over every mob, with the matching icons. Air and effects show when they apply.
+- **Pick when they show**: always, or only for aggressive, damaged, invisible or looked-at mobs.
+- **Size, height, distance and text shadow** can be set.
+
+**How to use it.** Open **Options > Mods > Mob Numerical Indicator > Config**.
+
+**Multiplayer.** It shows the health of other creatures, which some servers don't allow. Check the rules of a server before you use it there. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+Ported along with it: [YetAnotherConfigLib](https://github.com/isXander/YetAnotherConfigLib) by isXander (LGPL-3.0).
+
+**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+"""
+authors = ["Armaninyow", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "CC0-1.0"
+source = "https://github.com/ItsTheLemon/horizon-mob-numerical-indicator"
+icon = "icons/mobnumericalindicator.png"
+categories = ["utility", "mobs"]
+tags = ["hud", "health", "mobs", "port"]
+screenshots = ["screenshots/mobnumericalindicator/close.jpg", "screenshots/mobnumericalindicator/mobs.jpg", "screenshots/mobnumericalindicator/config.jpg"]
+
+[[versions]]
+version = "2.2.0"
+published = "2026-12-24"
+game = "26.4.1"
+file = "mobnumericalindicator-2.2.0.hmod"
+sha256 = "54f6be751747308e8bdb14fcd6a6ca40e4c4b9977f22a4340f5f7a230380dc0b"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

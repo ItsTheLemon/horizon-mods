@@ -1,0 +1,40 @@
+id = "itemswapper"
+kind = "native-mod"
+name = "ItemSwapper"
+summary = "Hold R to swap the held block for a related one, from your inventory or shulker boxes."
+description = """
+An unofficial port of the Fabric mod [ItemSwapper](https://modrinth.com/mod/itemswapper) by tr7zw ([source](https://github.com/tr7zw/ItemSwapper), LGPL-3.0). The idea, the design and the original code are theirs. Not made or endorsed by ItemSwapper's author.
+
+- **A palette for what you hold.** Hold R with a block and pick a stair, slab, wall or other variant.
+- **Linked palettes** on the side, for example from stone bricks to mossy ones.
+- **Takes from shulker boxes** in your inventory where the world or server allows it.
+- **Any item in Creative.**
+- **Whitelist and blacklist** servers in the settings.
+
+**How to use it.** Hold **R**, move the mouse to an item, let go. Open **Options > Mods > ItemSwapper > Config**.
+
+**Multiplayer.** It moves inventory items for you. Some servers don't allow that. Check the rules first. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+**Good to know.** No controller, ViveCraft, Amecs or Litematica support. Using shulker boxes on a Fabric server with ItemSwapper may not work.
+
+Ported along with it: [TRender](https://github.com/tr7zw/TRender) by tr7zw (MIT).
+
+**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+"""
+authors = ["tr7zw", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "LGPL-3.0"
+source = "https://github.com/ItsTheLemon/horizon-item-swapper"
+icon = "icons/itemswapper.png"
+categories = ["utility", "storage"]
+tags = ["inventory", "building", "hotbar", "port"]
+screenshots = ["screenshots/itemswapper/wheel2.jpg", "screenshots/itemswapper/wheel.jpg", "screenshots/itemswapper/config.jpg"]
+
+[[versions]]
+version = "1.0.0-horizon.1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "itemswapper-1.0.0-horizon.1.hmod"
+sha256 = "4cb40e65bd0b2c29f12d88288106ac0356706aed8f463d7e28d3236ff32a74e6"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
