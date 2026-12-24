@@ -14,7 +14,7 @@ An unofficial port of the Fabric mod [BactroMod](https://modrinth.com/mod/bactro
 
 **How to use it.** Open **Options > Mods > BactroMod > Config**.
 
-**Multiplayer.** More brightness and less fog can be against a server's rules. Check them first. Both are off until you turn them on.
+**Multiplayer.** More brightness and less fog can be against a server's rules. Check them first. Both are off until you turn them on. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
 
 **Good to know.** The original starts with brightness at 15 and all fog off. This port starts with the normal brightness and fog, because some servers don't allow that.
 

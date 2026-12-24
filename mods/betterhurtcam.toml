@@ -12,6 +12,8 @@ An unofficial port of the Fabric mod [BetterHurtCam](https://modrinth.com/mod/be
 
 **How to use it.** Open **Options > Mods > BetterHurtCam > Config**.
 
+**Multiplayer.** Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
 **Good to know.** The `/ukulib` menu isn't included. Use the Mods page instead.
 
 Ported along with it: [ukulib](https://github.com/uku3lig/ukulib) by uku3lig (MPL-2.0), [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).

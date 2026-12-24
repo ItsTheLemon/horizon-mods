@@ -12,6 +12,8 @@ An unofficial port of the Fabric mod [ChatShot](https://modrinth.com/mod/chatsho
 
 **How to use it.** Open chat, point at a message, and click the button. Settings: **Options > Mods > ChatShot > Config**.
 
+**Multiplayer.** Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
 **Good to know.** Copying a picture to the clipboard works on macOS only for now. On Windows and Linux, turn on *Save Image* instead.
 
 Ported along with it: [YetAnotherConfigLib](https://github.com/isXander/YetAnotherConfigLib) by isXander (LGPL-3.0).
