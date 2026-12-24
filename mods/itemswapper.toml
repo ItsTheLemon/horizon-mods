@@ -5,6 +5,8 @@ summary = "Hold R to swap the held block for a related one, from your inventory 
 description = """
 A port of the Fabric mod [ItemSwapper](https://modrinth.com/mod/itemswapper) by tr7zw ([source](https://github.com/tr7zw/ItemSwapper), LGPL-3.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 When you build, you change blocks all the time: planks, stairs, slabs, a trapdoor, back to planks. The hotbar has nine slots, so you keep opening the inventory to move things around. With shulker boxes it is worse. You have to place one, open it, take the block and break the box again.
 
 With ItemSwapper you hold R. A palette opens around what is in your hand. With oak planks you see logs, stairs, slabs, doors, fences and everything else made of oak. Move the mouse to the one you want, let go of R, and it is in your hand. The old item goes to where the new one was. You can keep walking while the palette is open.

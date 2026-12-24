@@ -5,6 +5,8 @@ summary = "Health and armor of mobs as clear numbers above their heads."
 description = """
 A port of the Fabric mod [Mob Numerical Indicator](https://modrinth.com/mod/mob-numerical-indicator) by Armaninyow ([source](https://github.com/armaninyow/Mob-Numerical-Indicator), CC0-1.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 Minecraft shows your own hearts, but not those of the mob in front of you. You can't tell if a zombie needs one more hit or five, or how much its armor helps it. Rows of small hearts over every head would be hard to read.
 
 This mod uses short numbers instead: a heart with the health next to it, and an armor icon with the armor points. By default you see them when you look at a mob or when it is hurt, so a peaceful field of cows stays clean. Hit something and a small red number shows how much health it lost.

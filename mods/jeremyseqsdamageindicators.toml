@@ -5,6 +5,8 @@ summary = "Damage numbers, a hit marker, and an arrow that shows where the damag
 description = """
 A port of the Fabric mod [JeremySeq's Damage Indicators](https://github.com/JeremySeq/DamageIndicators) by JeremySeq ([source](https://github.com/JeremySeq/DamageIndicators), MIT). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 In a fight Minecraft tells you very little. Something hits you from behind and you have to turn around to find it. You hit a mob and don't know if that was a weak hit or a strong one, or if your arrow landed at all.
 
 This mod answers those questions on your screen. A red arrow around the crosshair points to where the damage came from. A small X shows when your hit lands. Numbers rise from whatever got hurt. You can also turn on a health readout over mobs and a red edge around the screen when you are hit. Every part can be switched off or changed.
