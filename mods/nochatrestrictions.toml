@@ -5,6 +5,8 @@ summary = "Lets you use chat and multiplayer even if your Microsoft account sett
 description = """
 A port of the Fabric mod [No Chat Restrictions](https://modrinth.com/mod/no-chat-restrictions) by Aizistral ([source](https://github.com/Aizistral-Studios/No-Chat-Restrictions), WTFPL). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 A Microsoft account can carry settings that switch off chat, limit it to friends, or grey out the Multiplayer button. This often happens with child accounts and family groups. The game checks those settings when it starts and takes the features away, even on a server you run yourself.
 
 No Chat Restrictions makes your own game skip those checks. You join a server, press the chat key and type as usual. There is no menu, no key and nothing on the screen. You only notice it because chat and multiplayer work.

@@ -5,6 +5,8 @@ summary = "Place blocks past the edge you stand on, like in Bedrock Edition."
 description = """
 A port of the Fabric mod [Reacharound](https://modrinth.com/mod/reacharound) by spAnser ([source](https://github.com/spAnser/reacharound), CC-BY-NC-SA-3.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 In Java Edition you cannot place a block in front of the one you stand on unless you can see its side. So to build a bridge you sneak, lean over the edge and aim at a thin strip of block. Bedrock Edition lets you stand at the edge and just place the next one.
 
 Reacharound brings that to Java. Walk to the edge, look at the empty space just past it, and an outline shows where the next block will go. Click, step forward and click again. It also works straight down, under the block you stand on, and straight up, on top of a ceiling above you.

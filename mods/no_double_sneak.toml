@@ -5,6 +5,8 @@ summary = "Fixes the sneak animation playing twice on laggy servers (MC-159163).
 description = """
 A port of the Fabric mod [No Double Sneak](https://modrinth.com/mod/no-double-sneak) by Blackilykat ([source](https://github.com/Blackilykat/no_double_sneak), MIT). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 On a server with some lag, sneaking can look broken. You press sneak, your player goes down, pops up again, and goes down a second time. The game changes your pose at once, but a moment later the server sends back an older pose, and the game shows that one too. This is a known Minecraft bug, MC-159163.
 
 With this mod the game keeps the pose you already have. You sneak once and you see it once. There is nothing to press or set, and you see the difference when you look at yourself in third person.
