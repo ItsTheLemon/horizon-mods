@@ -267,7 +267,7 @@ asker to where the other player is when the warmup ends; `/tpaccept` while the a
 seconds left, and the request stays for a new `/tpaccept`. `/tpahere` takes the one who accepts to the asker, with the
 accepter's own warmup and cooldown (refused, the request staying, while that cooldown runs). Homes grow with the time played on the server since the mod
 was on (`homes`: `[hours, homes]`, by default 2 to start, one more every 10 hours played, up to 7). `rules` holds `/rules`'
-lines; a server still on the old default rules, never edited, gets today's at its next start, and edited rules are kept. `/spawn` lands on a random safe column within `spawn_radius` (250) blocks of the spawn point, like vanilla's `respawn_radius` for a first join or a respawn: after the `tp`, vanilla's `spreadplayers` moves the player off fluid, fire and magma onto solid ground (0: exactly the spawn point; if no column is found the player stays at the spawn point). Teleports are vanilla's `tp`, run as the server (`execute in <level> run tp`), so they cross levels and land
+lines. `/spawn` lands on a random safe column within `spawn_radius` (250) blocks of the spawn point, like vanilla's `respawn_radius` for a first join or a respawn: after the `tp`, vanilla's `spreadplayers` moves the player off fluid, fire and magma onto solid ground (0: exactly the spawn point; if no column is found the player stays at the spawn point). Teleports are vanilla's `tp`, run as the server (`execute in <level> run tp`), so they cross levels and land
 as any teleport does.
 
 `/rtp` (or `/wild`) opens a 3-row chest menu with two choices: **Near the spawn** (`/rtp near`: within `rtp_near_distance`,
