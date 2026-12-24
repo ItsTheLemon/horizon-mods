@@ -5,6 +5,8 @@ summary = "Load, place and build from schematics: ghost blocks, material lists, 
 description = """
 A port of the Fabric mod [Litematica](https://modrinth.com/mod/litematica) by masa and sakura-ryoko ([source](https://github.com/sakura-ryoko/litematica), LGPL-3.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 Building from a picture or a video is slow. You count blocks, look away, lose your place, and find a mistake three layers later. Litematica puts the plan into your world, so you build on top of it.
 
 You load a schematic file, which is a saved build, and it stands in front of you as ghost blocks. As you place real blocks, the matching ghosts disappear. Blocks you got wrong get a red tint, and blocks that should not be there get a pink one. A list tells you how many of each item you still need. You can also mark your own builds and save them as files to share or to build again.

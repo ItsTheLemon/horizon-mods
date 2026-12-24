@@ -5,6 +5,8 @@ summary = "Fly the elytra like a plane: the mouse rolls and pitches, and the vie
 description = """
 A port of the Fabric mod [Do a Barrel Roll](https://modrinth.com/mod/do-a-barrel-roll) by enjarai ([source](https://codeberg.org/enjarai/do-a-barrel-roll), GPL-3.0-only). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 In the normal game, an elytra flies like a walking player looks around: you can turn and look up or down, but you never tilt. Loops and rolls are not possible, because the view stops when you look straight up.
 
 With this mod you fly more like a small plane. Move the mouse sideways and the whole view rolls. Pull the mouse back while you are tilted and you go through a curve. Keep pulling and you fly a loop. You steer left and right with A and D. When you land, the view levels out and everything is normal again.

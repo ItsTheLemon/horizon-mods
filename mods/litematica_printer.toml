@@ -5,6 +5,8 @@ summary = "Places the blocks of your Litematica schematic for you as you walk pa
 description = """
 A port of the Fabric mod [Litematica Printer](https://github.com/aria1th/litematica-printer) by aria1th and EatMyVenom ([source](https://github.com/aria1th/litematica-printer), CC0-1.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 Litematica shows you a build as ghost blocks, but you still place every block by hand. For a big wall or a floor of a thousand blocks, that is a lot of clicking.
 
 This add-on places the blocks for you. You hold the use key and walk along the schematic, and the ghost blocks around you turn into real ones, taken from your inventory. It turns stairs, repeaters and observers the right way, sets repeater delays, and waits with redstone parts that would fire too early. You still bring the materials and move around. It needs Litematica.
