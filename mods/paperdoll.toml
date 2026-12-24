@@ -3,23 +3,45 @@ kind = "native-mod"
 name = "Paper Doll"
 summary = "A small live model of your player on the HUD while you sprint, swim, crawl, crouch, fly or glide."
 description = """
-An unofficial port of the Fabric mod [Paper Doll](https://modrinth.com/mod/paper-doll) by Fuzss ([source](https://github.com/Fuzss/paperdoll), MPL-2.0). The idea, the design and the original code are theirs. Not made or endorsed by Paper Doll's author.
+A port of the Fabric mod [Paper Doll](https://modrinth.com/mod/paper-doll) by Fuzss ([source](https://github.com/Fuzss/paperdoll), MPL-2.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
-- **A live doll of your player** in the corner, with your skin, armor and held items, moving as you move.
-- **Shows when it matters.** Sprinting, swimming, crawling, crouching, creative flight and elytra gliding turn it on. Riding, spin attacks and item use can be switched on too.
-- **The head follows your view**, sideways, up and down, or both.
-- **Place it anywhere.** Nine anchor points, offsets, size, transparency, and how long it stays.
-- **The original's config file.** `paperdoll-client.toml` has the same keys and defaults, so your Fabric file works.
+In first person you never see your own player. You can't check your armor, your cape or what your pose looks like without switching the camera. The game also gives you little sign that you are still sprinting or crouching.
 
-**How to use it.** Open **Options > Mods > Paper Doll > Config**. To keep the doll on screen all the time, set *Display Time* to 0.
+Paper Doll puts a small live model of you in a corner of the screen. Start to sprint, crouch, swim or glide and the doll shows up, doing the same thing. Stop, and it goes away again less than a second later. Its head turns a little as you look around.
 
-**Multiplayer.** Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+## Features
 
-**Good to know.** Transparency below 100% may blend a little differently from the original.
+- **Live model of your player.** The doll wears your skin, armor, head item, cape and elytra, and holds what you hold. Parrots on your shoulders and fire show up on it too.
+- **Shows only when you do something.** Creative flight, sprinting, swimming, gliding, crouching and crawling bring it up. Each one can be switched off on its own.
+- **Three more actions.** Riding, using an item and the spin attack of a riptide trident can bring up the doll as well. These three start off.
+- **Stays as long as you like.** The doll stays for 15 ticks after the action ends, which is under a second. Make it longer, or set **Display Time** to 0 to keep the doll on screen all the time.
+- **Nine places on the screen.** Pick a corner, the middle of an edge or the center. Then move the doll with **Offset X** and **Offset Y** so it doesn't cover other parts of the HUD.
+- **Size and transparency.** **Scale** goes from 1 to 24. **Model Transparency** makes the doll see-through.
+- **Head follows your view.** The head turns when you look around and then slowly eases back. Choose sideways, up and down, or both, and set how far it may turn.
+- **Knows when to hide.** The doll is hidden with the rest of the HUD (F1), in spectator mode and while you are invisible. It also stays hidden in third person unless you change that.
+
+## Getting started
+
+1. Join a world and sprint. The doll appears at the top left.
+2. Crouch, swim or glide to see it change pose.
+3. Open **Options > Mods > Paper Doll > Config** to move it, resize it or choose which actions show it.
+4. To have it on screen all the time, set **Display Time** to 0.
+
+## Multiplayer
+
+Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+## Differences from the Fabric mod
+
+- Transparency below 100% may blend a little differently from the original.
+- The settings open from **Options > Mods**, so you need no extra menu mod.
+- The config file has the same name, options and defaults as the Fabric mod: `config/paperdoll-client.toml`.
 
 Ported along with it: [Puzzles Lib and Forge Config API Port](https://github.com/Fuzss/puzzleslib) by Fuzss (MPL-2.0), [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).
 
-**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+All settings with their defaults are in the [README](https://github.com/ItsTheLemon/horizon-paper-doll#readme).
+
+**Build requirement.** 26.3.0-horizon.2 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-24 (`ee172b7`). It works only on that build.
 """
 authors = ["Fuzss", "ItsTheLemon"]
 owners = ["ItsTheLemon"]
