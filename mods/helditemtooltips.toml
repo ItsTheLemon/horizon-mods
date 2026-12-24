@@ -5,6 +5,8 @@ summary = "Shows enchantments, potion effects and other tooltip lines above the 
 description = """
 A port of the Fabric mod [Held Item Tooltips](https://modrinth.com/mod/held-item-tooltips) by Fuzss ([source](https://github.com/Fuzss/held-item-tooltips), MPL-2.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 When you switch to another item, Minecraft shows its name above the hotbar for a moment. That is all. If you carry two diamond pickaxes, one with Silk Touch and one with Fortune, you have to open the inventory to know which one is in your hand.
 
 This mod adds the rest of the tooltip under the name. Scroll to a sword and you read its enchantments. Scroll to a potion and you see the effect and how long it lasts. Scroll to a shulker box and you see what is inside. After about two seconds the text fades out again, so your screen stays clear.

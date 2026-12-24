@@ -5,6 +5,8 @@ summary = "Swap between your elytra and chestplate with one key."
 description = """
 A port of the Fabric mod [Elytra Chestplate Swapper](https://modrinth.com/mod/elytra-chestplate-swapper) by Saphjyr ([source](https://github.com/Saphjyr/ElytraChestplateSwapper2), CC0-1.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 An elytra and a chestplate use the same armor slot. So every flight starts and ends in the inventory: open it, find the other item, put it on, put the old one away. That is slow, and it is dangerous when you land next to a fight.
 
 This mod does the whole change with one key. Press it before you jump and the elytra is on. Press it again after you land and the chestplate is back on. The item you took off goes into the slot the other one came from, so your inventory stays in order.

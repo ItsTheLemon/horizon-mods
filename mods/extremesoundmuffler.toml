@@ -5,6 +5,8 @@ summary = "Mute or lower almost any single sound, everywhere or only around a pl
 description = """
 A port of the Fabric mod [Extreme Sound Muffler](https://modrinth.com/mod/extreme_sound_muffler) by LeoBeliik ([source](https://github.com/LeoBeliik/ExtremeSoundMuffler), LGPL-3.0). The idea, the design and the original code are theirs. They don't make or endorse this port.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed below.
+
 Some sounds in Minecraft are fine once and terrible after an hour. The villagers in your trading hall, the pistons of a farm, the rain on the roof. The game only has sliders for whole groups, so to quiet one noisy mob you would lose others you need to hear.
 
 With this mod you pick single sounds. When something annoys you, open the list of recent sounds. The culprit is near the top. Mute it or turn it down, and everything else stays as loud as it was. If a sound only bothers you in one place, set an anchor there and it is quiet only around that spot.
