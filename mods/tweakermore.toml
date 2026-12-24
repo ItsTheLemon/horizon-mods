@@ -1,0 +1,41 @@
+id = "tweakermore"
+kind = "native-mod"
+name = "TweakerMore"
+summary = "A big box of tweaks: container helpers, info overlays, render switches and small fixes, each with its own hotkey."
+description = """
+An unofficial port of the Fabric mod [TweakerMore](https://modrinth.com/mod/tweakermore) by Fallen_Breath ([source](https://github.com/Fallen-Breath/tweakermore), LGPL-3.0). The idea, the design and the original code are theirs. Not made or endorsed by TweakerMore's author.
+
+- **Info views** over hoppers, comparators, beacons, command blocks, plants and more.
+- **Shulker box hints** that show the content on the item's icon.
+- **Container helpers** that collect missing schematic items, fill or empty containers.
+- **Render switches** for beams, fog, particles, sign text, entities and more.
+- **Works with Litematica**, with extra schematic options.
+- **The original's settings file** `tweakermore.json` works.
+
+**How to use it.** Press **K + C** for the settings. Every tweak has its own switch and hotkey.
+
+**Multiplayer.** Some tweaks act for you or show more than the normal game does. All of them start off. Check a server's rules before you turn one on there. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+**Good to know.** Seven options are marked *Not available on Horizon yet* in the settings. Options for mods that don't exist on Horizon, such as OptiFine or ReplayMod, do nothing. *particleLimit* can only lower the limit.
+
+Ported along with it: [MaLiLib](https://github.com/sakura-ryoko/malilib) by masa and sakura-ryoko (LGPL-3.0).
+
+**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+"""
+authors = ["Fallen_Breath", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "LGPL-3.0"
+source = "https://github.com/ItsTheLemon/horizon-tweakermore"
+icon = "icons/tweakermore.png"
+categories = ["utility"]
+tags = ["tweaks", "hotkeys", "overlay", "port"]
+screenshots = ["screenshots/tweakermore/inv.jpg", "screenshots/tweakermore/world.jpg", "screenshots/tweakermore/config.jpg"]
+
+[[versions]]
+version = "3.34.0-h1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "tweakermore-3.34.0-h1.hmod"
+sha256 = "b978becd58c8f680d3f000a81b5506e2935ce470d86b4ee51988b6fecc7c8afa"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

@@ -1,0 +1,39 @@
+id = "bobby"
+kind = "native-mod"
+name = "Bobby"
+summary = "See farther than the server allows: chunks you have visited are saved and shown again beyond its view distance."
+description = """
+An unofficial port of the Fabric mod [Bobby](https://modrinth.com/mod/bobby) by Johni0702 ([source](https://github.com/Johni0702/bobby), LGPL-3.0-or-later). The idea, the design and the original code are theirs. Not made or endorsed by Bobby's author.
+
+- **Remembers the land you have seen** and shows it past the server's view distance.
+- **Works in singleplayer too**, with a lower server view distance.
+- **Cache tools**: clean old regions, merge caches with `/bobby upgrade`, and separate worlds with the same name.
+- **The original's settings file** `bobby.conf` works.
+
+**How to use it.** Open **Options > Mods > Bobby > Config**. Then raise the render distance in the video settings.
+
+**Multiplayer.** Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+**Good to know.** Saved chunks show how the land looked when you last saw it. A change is saved about one second after it happens.
+
+Ported along with it: [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).
+
+**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+"""
+authors = ["Johni0702", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "LGPL-3.0-or-later"
+source = "https://github.com/ItsTheLemon/horizon-bobby"
+icon = "icons/bobby.png"
+categories = ["optimization", "utility"]
+tags = ["render-distance", "chunks", "multiplayer", "port"]
+screenshots = ["screenshots/bobby/before.jpg", "screenshots/bobby/after.jpg", "screenshots/bobby/config.jpg"]
+
+[[versions]]
+version = "5.2.17"
+published = "2026-12-24"
+game = "26.4.1"
+file = "bobby-5.2.17.hmod"
+sha256 = "d5248f6ccfee0fa0933bf77eaaf234b95dea6dee3a2c3a87b69ad67be4726536"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."

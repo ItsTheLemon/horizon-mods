@@ -1,0 +1,42 @@
+id = "eg_particle_interactions"
+kind = "native-mod"
+name = "Particle Interactions"
+summary = "New particles when you place, break and use blocks and items, from falling petals to sparks."
+description = """
+An unofficial port of the Fabric mod [Particle Interactions](https://modrinth.com/mod/particle-interactions) by Enchanted_Games ([source](https://github.com/Enchanted-Games/block-place-particles), CC-BY-NC-4.0). The idea, the design and the original code are theirs. Not made or endorsed by Particle Interactions's author.
+
+- **Placing blocks** throws out bits of the block, and leaves drop leaves or petals.
+- **Using items** such as axes, hoes, flint and steel and buckets has its own particles.
+- **Sparks and flames** from furnaces, campfires, minecarts and more.
+- **Particles bounce and react to water.**
+- **Switches for each kind**, with lists of blocks and items to change.
+
+**How to use it.** Open **Options > Mods > Particle Interactions > Config**.
+
+**Multiplayer.** Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+**Good to know.** The z-fighting and firefly fixes do not reach the game's own particles. Some crumbs are not lined up to pixels as in the original.
+
+The original's licence, CC BY-NC 4.0, does not allow commercial use, so neither does this port.
+
+Ported along with it: [YetAnotherConfigLib](https://github.com/isXander/YetAnotherConfigLib) by isXander (LGPL-3.0).
+
+**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+"""
+authors = ["Enchanted_Games", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "CC-BY-NC-4.0"
+source = "https://github.com/ItsTheLemon/horizon-particle-interactions"
+icon = "icons/eg_particle_interactions.png"
+categories = ["decoration", "atmosphere"]
+tags = ["particles", "visual", "effects", "port"]
+screenshots = ["screenshots/eg_particle_interactions/leaves.jpg", "screenshots/eg_particle_interactions/place.jpg", "screenshots/eg_particle_interactions/break.jpg", "screenshots/eg_particle_interactions/config.jpg"]
+
+[[versions]]
+version = "0.10.5"
+published = "2026-12-24"
+game = "26.4.1"
+file = "eg_particle_interactions-0.10.5.hmod"
+sha256 = "9767abeeaa7e1233df0f081dbd1c0fd8ceabc6653d702c1552ba972db42512c2"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
