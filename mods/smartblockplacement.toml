@@ -1,0 +1,38 @@
+id = "smartblockplacement"
+kind = "native-mod"
+name = "Smart Block Placement"
+summary = "Hold the use key to place clean lines of blocks, without stray blocks towards you."
+description = """
+An unofficial port of the Fabric mod [Smart Block Placement](https://modrinth.com/mod/smartblockplacement) by Enderium ([source](https://github.com/Ender-Fake/SmartBlockPlacement), MIT). The idea, the design and the original code are theirs. Not made or endorsed by Smart Block Placement's author.
+
+- **Hold and sweep.** Hold the use key and move your view: blocks go down one after another along the line you started.
+- **No accidents.** It keeps you from stacking blocks towards yourself by mistake.
+- **Set the delay** between blocks, or use it in Creative only.
+
+**How to use it.** **Turn it on first**: **Options > Mods > Smart Block Placement > Config**, then *Smart Placement*.
+
+**Multiplayer.** Placement helpers can be against a server's rules or set off its anticheat. Check the rules first. It is off until you turn it on. Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+**Good to know.** The original starts turned on. This port starts turned off, because some servers don't allow it. *Usage Delay* goes back to 4 ticks at each start, as in the original.
+
+Ported along with it: [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).
+
+**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+"""
+authors = ["Enderium", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "MIT"
+source = "https://github.com/ItsTheLemon/horizon-smart-block-placement"
+icon = "icons/smartblockplacement.png"
+categories = ["game-mechanics", "utility"]
+tags = ["building", "placement", "port"]
+screenshots = ["screenshots/smartblockplacement/wall.jpg", "screenshots/smartblockplacement/start.jpg", "screenshots/smartblockplacement/config.jpg"]
+
+[[versions]]
+version = "2.1.0"
+published = "2026-12-24"
+game = "26.4.1"
+file = "smartblockplacement-2.1.0.hmod"
+sha256 = "f9ed4f26cc452d62a23e63dec7d1f5096dec7296f3776dc7f80cbe6380952d2d"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
