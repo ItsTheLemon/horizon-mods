@@ -1,0 +1,36 @@
+id = "helditemtooltips"
+kind = "native-mod"
+name = "Held Item Tooltips"
+summary = "Shows enchantments, potion effects and other tooltip lines above the hotbar when you switch items."
+description = """
+An unofficial port of the Fabric mod [Held Item Tooltips](https://modrinth.com/mod/held-item-tooltips) by Fuzss ([source](https://github.com/Fuzss/held-item-tooltips), MPL-2.0). The idea, the design and the original code are theirs. Not made or endorsed by Held Item Tooltips's author.
+
+- **More than the name.** Switch to an item and its enchantments, potion effects, contents and other tooltip lines show above the hotbar.
+- **Long tooltips stay short.** After the line limit it says how many more there are.
+- **Make it yours.** Line limit, size, position, background, time on screen, and what kinds of lines to show.
+
+**How to use it.** Open **Options > Mods > Held Item Tooltips > Config**.
+
+**Multiplayer.** Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+Ported along with it: [Puzzles Lib and Forge Config API Port](https://github.com/Fuzss/puzzleslib) by Fuzss (MPL-2.0), [Cloth Config](https://github.com/shedaniel/cloth-config) by shedaniel (LGPL-3.0).
+
+**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+"""
+authors = ["Fuzss", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "MPL-2.0"
+source = "https://github.com/ItsTheLemon/horizon-held-item-tooltips"
+icon = "icons/helditemtooltips.png"
+categories = ["utility", "equipment"]
+tags = ["hud", "tooltip", "hotbar", "port"]
+screenshots = ["screenshots/helditemtooltips/slot1.jpg", "screenshots/helditemtooltips/slot3.jpg", "screenshots/helditemtooltips/slot4.jpg", "screenshots/helditemtooltips/slot5.jpg", "screenshots/helditemtooltips/config.jpg"]
+
+[[versions]]
+version = "26.3.0-horizon.1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "helditemtooltips-26.3.0-horizon.1.hmod"
+sha256 = "cc82e1362429afadbea2bc48f3ba925ccfd7f4a29b92f74971ffb8e05a7cc052"
+changelog = "First release, made for Horizon Nightly 2026-12-24 (ee172b7)."
