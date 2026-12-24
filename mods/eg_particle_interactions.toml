@@ -58,7 +58,7 @@ owner_ids = [177478058]
 license = "CC-BY-NC-4.0"
 source = "https://github.com/ItsTheLemon/horizon-particle-interactions"
 icon = "icons/eg_particle_interactions.png"
-categories = ["decoration", "atmosphere"]
+categories = ["decoration"]
 tags = ["particles", "visual", "effects", "port"]
 screenshots = ["screenshots/eg_particle_interactions/leaves.jpg", "screenshots/eg_particle_interactions/place.jpg", "screenshots/eg_particle_interactions/break.jpg", "screenshots/eg_particle_interactions/config.jpg"]
 
