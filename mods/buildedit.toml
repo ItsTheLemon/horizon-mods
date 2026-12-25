@@ -63,7 +63,7 @@ license = "LGPL-3.0-or-later AND LGPL-3.0-only AND MIT"
 source = "https://github.com/ItsTheLemon/BuildEdit"
 icon = "icons/buildedit.png"
 categories = ["utility"]
-tags = ["building", "world editor", "terrain", "schematics"]
+tags = ["building", "world-editor", "terrain", "schematics"]
 screenshots = ["screenshots/buildedit/gradient.jpg", "screenshots/buildedit/paste.jpg", "screenshots/buildedit/noise.jpg", "screenshots/buildedit/path.jpg"]
 
 [[versions]]
