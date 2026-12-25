@@ -1,0 +1,34 @@
+id = "simpleblood"
+kind = "native-mod"
+name = "Simple Blood"
+summary = "Pixel blood that sprays, lands on blocks, runs down walls, leaves footprints and clouds up under water."
+description = """
+An unofficial port of the Fabric mod [Simple Blood](https://modrinth.com/mod/simple-blood) by Lythroo ([source](https://github.com/Lythroo/Simple-Blood), LicenseRef-Simple-Blood). The idea, the design and the original code are theirs. Not made or endorsed by Simple Blood's author.
+
+- See the README.
+
+**How to use it.** Click the **Blood** button in the pause menu for the settings.
+
+**Multiplayer.** Some servers may not allow some of these features, and an anticheat may flag them. Check the server's rules before you use it there.
+
+Simple Blood is all rights reserved. Lythroo [gave permission](https://github.com/Lythroo/Simple-Blood/issues/39#issuecomment-8064329275) to release this port for free, with credit and a link. **Network:** it reads your own skin from Mojang to look for a saved blood color. The *Upload* and *Remove* buttons change your skin through Mojang's own service, only when you press them and confirm.
+
+**Build requirement.** Made for Horizon Nightly 2026-12-24 (`ee172b7`), Minecraft 26.4.1. Each new Nightly needs a new version.
+"""
+authors = ["Lythroo", "ItsTheLemon"]
+owners = ["ItsTheLemon"]
+owner_ids = [177478058]
+license = "LicenseRef-Simple-Blood"
+source = "https://github.com/ItsTheLemon/horizon-simple-blood"
+icon = "icons/simpleblood.png"
+categories = ["decoration", "utility"]
+tags = ["blood", "particles", "combat", "visual", "port"]
+screenshots = ["screenshots/simpleblood/mobs.jpg", "screenshots/simpleblood/wall.jpg", "screenshots/simpleblood/water.jpg", "screenshots/simpleblood/config.jpg", "screenshots/simpleblood/compare.jpg"]
+
+[[versions]]
+version = "1.4.0"
+published = "2026-12-25"
+game = "26.4.1"
+file = "simpleblood-1.4.0.hmod"
+sha256 = "d57e53803c86e172e70d906188c8671e5ffcc1a4737c633b3f1baa9387650459"
+changelog = "Made for Horizon Nightly 2026-12-24 (ee172b7)."
