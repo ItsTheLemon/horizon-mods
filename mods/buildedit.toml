@@ -1,11 +1,11 @@
 id = "buildedit"
 kind = "native-mod"
 name = "BuildEdit"
-summary = "A full-screen world editor inspired by Axiom: select, copy, paint and shape terrain, with undo for everything."
+summary = "A building tool written in Rust, inspired by Axiom: select, copy, paint and shape, with undo for everything."
 description = """
-A full-screen world editor for your own worlds, inspired by [Axiom](https://axiom.moulberry.com). Press **Right Shift**, then select, copy, paint and shape your world while you fly through it. Undo takes back every step.
+A building tool written in Rust, inspired by [Axiom](https://axiom.moulberry.com). It opens as a full-screen editor in your own worlds. Press **Right Shift**, then select, copy, paint and shape your world while you fly through it. Undo takes back every step.
 
-**This is not a port of Axiom.** It is an independent mod written in Rust for Horizon. None of the Axiom mod's code or assets are in it, and it is not affiliated with or endorsed by Axiom or Moulberry.
+**This is not a port of Axiom.** It is an independent mod. None of the Axiom mod's code or assets are in it, and it is not affiliated with or endorsed by Axiom or Moulberry.
 
 ## Getting started
 
@@ -16,7 +16,7 @@ A full-screen world editor for your own worlds, inspired by [Axiom](https://axio
 5. Use the tool with the **right mouse button** in the world. On a trackpad, that is a two-finger click.
 6. **Ctrl+Z** undoes. **Ctrl+K** searches all tools, blocks and settings.
 
-The [guide](https://github.com/ItsTheLemon/horizon-buildedit/blob/main/docs/GUIDE.md) explains every tool, with moving pictures.
+The [guide](https://github.com/ItsTheLemon/BuildEdit/blob/main/docs/GUIDE.md) explains every tool, with moving pictures.
 
 ## Features
 
@@ -52,7 +52,7 @@ Free and open source under the GNU LGPL, version 3. Use it, share it and change 
 - The layout of `.bp` files follows Moulberry's open-source [AxiomPaperPlugin](https://github.com/Moulberry/AxiomPaperPlugin) (MIT).
 - Lua runs on [piccolo](https://github.com/kyren/piccolo) by kyren (MIT). The font is Archivo (OFL-1.1).
 
-[NOTICE](https://github.com/ItsTheLemon/horizon-buildedit/blob/main/NOTICE) lists every part with its licence.
+[NOTICE](https://github.com/ItsTheLemon/BuildEdit/blob/main/NOTICE) lists every part with its licence.
 
 **Build requirement.** 0.1.0 is for Minecraft 26.4.1 on Horizon Nightly 2026-12-25 (`0342a42`). It works only on that build.
 """
@@ -60,7 +60,7 @@ authors = ["ItsTheLemon"]
 owners = ["ItsTheLemon"]
 owner_ids = [177478058]
 license = "LGPL-3.0-or-later AND LGPL-3.0-only AND MIT"
-source = "https://github.com/ItsTheLemon/horizon-buildedit"
+source = "https://github.com/ItsTheLemon/BuildEdit"
 icon = "icons/buildedit.png"
 categories = ["utility"]
 tags = ["building", "world editor", "terrain", "schematics"]
@@ -71,5 +71,5 @@ version = "0.1.0"
 published = "2026-12-26"
 game = "26.4.1"
 file = "buildedit-0.1.0.hmod"
-sha256 = "932ff4f9b3810b5dec1f90ff264d05e1a5673b9f1a7bd6e39fcec4e87c8ffccc"
+sha256 = "97659daf0c16730be346546d5329c2d9a8d4873eb025c0277c50f02689c64856"
 changelog = "First release. Made for Horizon Nightly 2026-12-25 (0342a42)."
